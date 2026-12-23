@@ -1,3 +1,4 @@
+import { attachWebSocketServer } from './websocket/websocketServer.js'
 import { startSimulator } from './services/ballSimulator.js'
 import { app } from './app.js'
 import { connectDatabase } from './config/db.js'
@@ -11,4 +12,5 @@ try {
 }
 
 if (process.env.MONGODB_URI) await startSimulator()
-app.listen(port, () => console.log('Krikbuzz Live listening on port', port))
+const server = app.listen(port, () => console.log('Krikbuzz Live listening on port', port))
+attachWebSocketServer(server)

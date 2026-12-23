@@ -1,3 +1,4 @@
+import { broadcastBall } from '../websocket/matchHub.js'
 import { initializeDemo, recordDelivery } from './matchService.js'
 
 const outcomes = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 3, 4, 4, 6, 'wicket', 'wide', 'noBall']
@@ -6,7 +7,11 @@ let queue = Promise.resolve()
 // Serialize admin and automatic deliveries, even after a failed write.
 export function simulate(matchId) {
   const outcome = outcomes[Math.floor(Math.random() * outcomes.length)]
-  const pending = queue.then(() => recordDelivery(matchId, outcome))
+  const pending = queue.then(async () => {
+    const event = await recordDelivery(matchId, outcome)
+    if (event) broadcastBall(event)
+    return event
+  })
   queue = pending.catch(() => {})
   return pending
 }

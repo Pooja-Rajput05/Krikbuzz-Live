@@ -28,3 +28,8 @@ Phase 6 backend implemented. Read the latest 50 messages via GET and post with
 Bearer auth. Rate limiting is process-local. Testing and deployment deferred.
 Phase 7 requires approval for moderation before publishChat, AI commentary and
 grounded match Q&A. Chat currently accepts unmoderated text.
+
+Phase 7 backend implemented. Supersedes Phase 6 unmoderated chat. Configure
+GROQ_API_KEY privately and verify model availability, quotas, response quality,
+moderation, replay and latency during testing. No inference or runtime checks yet.
+Next approval required for Phase 8 responsive frontend and backend integration.

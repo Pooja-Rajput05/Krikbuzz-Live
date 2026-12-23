@@ -59,3 +59,16 @@ history across demo loops. Only persisted messages reach the match room.
 Chat history is independent of ball sequence replay. The per-account sliding
 window runs in memory on one process and resets on restart. Multiple instances
 would require shared limits. Moderation belongs before the database insert.
+
+## AI boundaries
+
+The single simulator process runs an independent worker over balls with missing
+commentary. It checks batch length and sequence alignment, saves each line
+conditionally and publishes the update. Failures back off to 60 seconds. The
+oldest pending batch is retried first, so persistent failures delay newer lines.
+The prompt restricts content to delivery facts. Text accuracy needs evaluation.
+
+Chat requires an explicit allow decision before insertion. The question model
+can select only a validated intent. Server code computes and formats the answer
+from a match snapshot and caps delivery queries at its sequence. No generated
+queries or free-form model statistics execute or appear in answers.

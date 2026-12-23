@@ -32,3 +32,9 @@ rank aggregation, live leaderboard updates and documentation. Testing deferred.
 
 Codex implemented chat storage, history, validation, rate limiting and WebSocket
 broadcasts. No AI moderation or runtime verification was performed in this phase.
+
+## Phase 7
+
+Codex implemented a Groq client, moderation, a persistent commentary worker
+and intent-based Q&A. Runtime AI uses Groq for text generation and classification.
+No provider inference, application tests or deployment performed during development.

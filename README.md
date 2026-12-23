@@ -93,4 +93,24 @@ seconds across matches. HTTP 429 includes Retry-After in seconds.
 
 GET /api/matches/demo/chat returns the latest 50 messages oldest first in
 `messages`. Merge WebSocket events of type `chat` using message._id to avoid
-duplicates. Reload history on reconnect. AI moderation is pending Phase 7.
+duplicates. Reload history on reconnect. Moderation requires Groq.
+
+## Groq configuration
+
+Set GROQ_API_KEY privately in server/.env. GROQ_MODEL defaults to
+llama-3.1-8b-instant and must support JSON object output. Verify availability
+and account limits at https://console.groq.com/settings/limits before deployment.
+Chat text, questions and delivery details are sent to Groq for processing.
+Blocked chat returns 422. Missing credentials or invalid provider responses
+disable posting and Q&A with HTTP 503. The ball simulator remains independent.
+
+POST /api/matches/demo/ask with JSON `{"question":"Who is the top scorer?"}`
+returns an answer string under the answer key. Supported topics include match
+leaders, total fours or sixes, score, target, rates and the last completed over
+of the current innings. Unsupported questions receive a refusal.
+
+COMMENTARY_BATCH_SIZE accepts 1–12 and defaults to 4. At 2.5 seconds per
+delivery expect about 8,640 commentary requests daily for full batches of four,
+plus chat, Q&A, retries and backlog. Allow for token limits too. A partial batch
+becomes eligible after ten seconds. Merge commentary events by matchId and seq
+without advancing the ball cursor. History includes saved commentary.

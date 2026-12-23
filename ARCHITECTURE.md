@@ -50,3 +50,12 @@ writes conflict and retry against current eligibility. This trades write through
 for a clear lock boundary. The final delivery settles pending predictions in its
 transaction. Rankings aggregate settled points per game after commit, outside the
 delivery queue. WebSocket updates are snapshots. HTTP recovers missed snapshots.
+
+## Fan chat
+
+Each message stores the authenticated account ID, display name at send time,
+match ID, text and timestamp. The match, timestamp and ID index supports recent
+history across demo loops. Only persisted messages reach the match room.
+Chat history is independent of ball sequence replay. The per-account sliding
+window runs in memory on one process and resets on restart. Multiple instances
+would require shared limits. Moderation belongs before the database insert.

@@ -27,3 +27,8 @@ broadcasting, heartbeat cleanup and slow-client handling. Runtime checks deferre
 
 Codex implemented prediction validation, transactional locking and settlement,
 rank aggregation, live leaderboard updates and documentation. Testing deferred.
+
+## Phase 6
+
+Codex implemented chat storage, history, validation, rate limiting and WebSocket
+broadcasts. No AI moderation or runtime verification was performed in this phase.

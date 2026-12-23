@@ -23,3 +23,8 @@ Next approval required for Phase 5 predictions and leaderboard.
 Phase 5 backend implemented. Predictions lock on first delivery including extras.
 Ranks reset per game. Frontend and concurrency checks pending. No runtime tests
 or deployment. Phase 6 chat and rate limiting require separate approval.
+
+Phase 6 backend implemented. Read the latest 50 messages via GET and post with
+Bearer auth. Rate limiting is process-local. Testing and deployment deferred.
+Phase 7 requires approval for moderation before publishChat, AI commentary and
+grounded match Q&A. Chat currently accepts unmoderated text.

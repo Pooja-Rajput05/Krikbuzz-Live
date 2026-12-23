@@ -83,3 +83,14 @@ GET /api/matches/demo/leaderboard returns the current game's leaderboard.
 Refresh it on reconnect. Live leaderboard messages include gameId and throughSeq.
 Only ball messages advance your replay cursor. Exact predictions earn 10 points,
 adjacent buckets earn 3, and others earn 0. Equal points share a rank.
+
+## Fan chat
+
+POST /api/matches/demo/chat with a Bearer token and JSON `{"text":"Great catch!"}`.
+Trimmed messages must contain 1–300 characters. A successful post returns 201
+with a message object. Each account can submit five messages per rolling ten
+seconds across matches. HTTP 429 includes Retry-After in seconds.
+
+GET /api/matches/demo/chat returns the latest 50 messages oldest first in
+`messages`. Merge WebSocket events of type `chat` using message._id to avoid
+duplicates. Reload history on reconnect. AI moderation is pending Phase 7.

@@ -1,0 +1,27 @@
+import { initializeDemo, recordDelivery } from './matchService.js'
+
+const outcomes = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 3, 4, 4, 6, 'wicket', 'wide', 'noBall']
+let queue = Promise.resolve()
+
+// Serialize admin and automatic deliveries, even after a failed write.
+export function simulate(matchId) {
+  const outcome = outcomes[Math.floor(Math.random() * outcomes.length)]
+  const pending = queue.then(() => recordDelivery(matchId, outcome))
+  queue = pending.catch(() => {})
+  return pending
+}
+
+export async function startSimulator() {
+  await initializeDemo()
+  async function tick() {
+    const started = Date.now()
+    try {
+      await simulate('demo')
+    } catch (error) {
+      console.error('Demo delivery failed', error.code ?? error.name)
+    } finally {
+      setTimeout(tick, Math.max(0, 2500 - (Date.now() - started)))
+    }
+  }
+  void tick()
+}

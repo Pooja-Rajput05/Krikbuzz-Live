@@ -12,3 +12,8 @@ commits. Application testing and deployment were deferred at the user's request.
 Codex installed bcryptjs, jsonwebtoken and Zod, implemented the user model,
 auth routes, role guards, error handling and admin script, and updated setup
 documentation. No application tests or account provisioning were performed.
+
+## Phase 3
+
+Codex wrote the T20 scoring engine, fictional team rosters, transaction-backed
+simulator, match API and documentation. Runtime verification remains deferred.

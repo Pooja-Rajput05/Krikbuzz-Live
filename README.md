@@ -43,4 +43,19 @@ To provision a new admin, set ADMIN_EMAIL and ADMIN_PASSWORD privately, run
 `npm run seed:admin -w server`, then remove those two variables. Existing
 accounts cannot be promoted through this script.
 
-Application checks, test accounts, match features and the login UI are pending.
+Application checks, test accounts, WebSockets and the login UI are pending.
+
+## Demo match
+
+Use a transaction-capable MongoDB replica set (such as Atlas) and one server
+process. With MONGODB_URI configured, the server automatically resumes demo
+and schedules a delivery every 2.5 seconds. Without MongoDB, match routes return 503.
+
+- GET /api/matches returns a matches array with current game IDs and scorecards.
+- GET /api/matches/demo/balls?since=0 returns a balls array in ascending sequence
+  order. Pass the last seen sequence to avoid downloading the entire history.
+- POST /api/matches/demo/simulate with an admin Bearer token adds one random ball.
+
+Overs are numbered 1–20. The final delivery retains the completed scorecard
+until the next ball starts innings two or a new game. Ties stand. The demo
+models wides and no-balls as one extra each with no additional bat runs.

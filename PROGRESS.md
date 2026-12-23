@@ -10,3 +10,8 @@ Phase 2 implemented. Signup and login issue 24-hour tokens. Use authenticate
 then requireAdmin on the future simulate route. Configure MongoDB and JWT_SECRET
 before runtime verification. Admin seeding, app tests and deployment deferred.
 Next approval required for Phase 3 cricket engine, storage and demo simulator.
+
+Phase 3 implemented. Demo uses a single timer, MongoDB replica set transactions
+and permanent sequence numbers. No runtime checks or deployment yet. Next up
+after approval is Phase 4. Broadcast only committed events from the simulation
+queue and use deliveries() for ordered reconnect history.

@@ -6,7 +6,7 @@ import { askJSON } from './aiClient.js'
 const size = Number(process.env.COMMENTARY_BATCH_SIZE || 4)
 const batchSize = Number.isInteger(size) && size >= 1 && size <= 12 ? size : 4
 
-async function generateBatch() {
+export async function generateBatch() {
   const balls = await Ball.find({ commentary: null }).sort({ seq: 1 }).limit(batchSize).lean()
   if (!balls.length) return false
   if (balls.length < batchSize && Date.now() - balls[0].timestamp.getTime() < 10000) return false

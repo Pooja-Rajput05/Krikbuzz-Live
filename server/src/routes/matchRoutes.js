@@ -1,3 +1,6 @@
+import { getChat, postChat, requireChatMatch } from '../controllers/chatController.js'
+import { chatRateLimiter } from '../middleware/chatRateLimiter.js'
+import { validateChat } from '../validators/chatValidator.js'
 import { predict, leaderboard } from '../controllers/predictionController.js'
 import { Router } from 'express'
 import { Match } from '../models/Match.js'
@@ -15,3 +18,5 @@ matchRoutes.get('/:id/balls', getBalls)
 matchRoutes.post('/:id/simulate', authenticate, requireAdmin, simulateBall)
 matchRoutes.post('/:id/predictions', authenticate, predict)
 matchRoutes.get('/:id/leaderboard', leaderboard)
+matchRoutes.get('/:id/chat', requireChatMatch, getChat)
+matchRoutes.post('/:id/chat', authenticate, validateChat, requireChatMatch, chatRateLimiter, postChat)

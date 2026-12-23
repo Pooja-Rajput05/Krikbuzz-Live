@@ -55,3 +55,15 @@ export function broadcastLeaderboard(board, seq) {
     })
   }
 }
+
+export function broadcastChat(message) {
+  const room = rooms.get(message.matchId)
+  if (!room) return
+  const payload = JSON.stringify({ type: 'chat', matchId: message.matchId, message })
+  for (const { socket } of room) {
+    if (socket.readyState !== WebSocket.OPEN || socket.bufferedAmount > 1024 * 1024) continue
+    socket.send(payload, error => {
+      if (error) socket.terminate()
+    })
+  }
+}

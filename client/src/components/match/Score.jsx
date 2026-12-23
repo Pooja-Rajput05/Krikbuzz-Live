@@ -1,0 +1,30 @@
+import { useMatchData } from '../../context/MatchContext'
+import { outcome, resultText } from '../../utils/cricket'
+
+export function Chip({ ball }) {
+  return <span className={'chip ball' + outcome(ball)}>{outcome(ball)}</span>
+}
+
+export default function Score() {
+  const { match, balls, status } = useMatchData()
+  const card = match.cards.at(-1)
+  const last = balls.at(-1)
+  const score = last?.seq > match.seq ? last.score : card
+  const team = last?.seq > match.seq && last.innings !== match.innings
+    ? (last.innings === 1 ? 'Mumbai' : 'Chennai') : card.team
+  const recent = balls.filter(b => b.gameId === (last?.gameId ?? match.gameId) && b.innings === (last?.innings ?? match.innings)).slice(-6)
+  const result = last?.seq > match.seq ? last.result : match.result
+  return <section className="hero panel">
+    <div className="row"><small className="live">{status === 'Connected' ? '● LIVE' : status}</small>
+      <small>T20 · GAME {match.gameId}</small></div>
+    <div className="teams"><b className="crest">M</b>Mumbai <i>vs</i> Chennai<b className="crest gold">C</b></div>
+    <div className="score" aria-live="polite" aria-atomic="true">
+      <span>{team}</span> {score.runs}/{score.wickets} <em>{score.overs} ov</em>
+    </div>
+    <div className="rates">CRR <strong>{score.runRate?.toFixed(2) ?? '—'}</strong>
+      {score.target && <>Target <strong>{score.target}</strong> RRR <strong>{score.requiredRate?.toFixed(2) ?? '—'}</strong></>}
+    </div>
+    <div className="recent"><small>LAST SIX</small>{recent.map(b => <Chip key={b.seq} ball={b} />)}</div>
+    {result && <strong>{resultText(result)}</strong>}
+  </section>
+}

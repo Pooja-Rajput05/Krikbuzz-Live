@@ -81,3 +81,14 @@ over HTTP. Reconnect with exponential backoff from the last processed ball.
 Refresh chat, rankings and recent commentary on subscription. The browser keeps
 320 deliveries and 50 messages. History remains in MongoDB. Per-ball snapshot
 requests trade additional API reads for keeping scoring rules on the server.
+
+## Voice, offline scorecards and summaries
+
+Speech recognition fills an editable field. Only submission invokes match Q&A.
+Workbox precaches build assets and excludes API and socket navigation fallbacks.
+IndexedDB stores one demo scorecard. The online event remounts the live session.
+
+A completed innings triggers asynchronous fact extraction from sequenced balls.
+Groq selects a lead and three distinct highlight indices. The server formats the
+recap from the selected facts. A unique match/game/innings index prevents duplicate
+records. Failed jobs retry three times. Startup revisits the last four innings.

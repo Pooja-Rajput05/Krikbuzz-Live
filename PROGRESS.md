@@ -38,3 +38,8 @@ Phase 8 frontend implemented. React Router and Lucide installed. Prediction
 estimates are session-local. Verify layouts, API contracts, reconnection, AI
 and 50-client latency during testing. Build and deployment remain deferred.
 Phase 9 optional features require approval or can be skipped for Phase 10.
+
+Phase 9 Option A implemented. Phase 8 desktop/mobile screenshots captured before
+changes with a temporary local replica set. Phase 10 requires approval. Verify
+production offline reload, voice permissions, Groq outputs, API contracts,
+scoring and 50-client replay. No public deployment.

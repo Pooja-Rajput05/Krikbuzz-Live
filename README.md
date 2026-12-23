@@ -126,3 +126,20 @@ Express serves the built client and supports direct page links.
 The browser tab retains credentials and recent picks in session storage.
 Individual over estimates use recent deliveries and picks made in this tab.
 The server leaderboard provides official totals. Runtime verification is pending.
+
+## Phase 9 enhancements
+
+- Open Ask AI in a compatible browser and allow microphone access to dictate in
+  Indian English. Review the transcript before sending. Speech recognition may
+  use browser-provider services. Speech synthesis can read the latest answer.
+- The production build generates a manifest and service worker. Use HTTPS or
+  localhost. Visit a live match online first. Use the install button where
+  offered or the browser install menu. When offline, the match routes show the
+  last public scorecard saved in IndexedDB, including the device save time.
+  Browser storage eviction can remove this copy. The development server does
+  not enable offline app caching.
+- With Groq configured, GET /api/matches/demo/summaries returns up to four
+  recent recaps. Live summary events contain a summary object. Each recap
+  includes three ranked highlights selected from server-computed facts.
+
+These enhancements await browser and provider verification.

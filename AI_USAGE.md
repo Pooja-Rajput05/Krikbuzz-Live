@@ -44,3 +44,9 @@ No provider inference, application tests or deployment performed during developm
 Codex implemented React navigation, auth forms, session state, match views,
 socket recovery, fan interactions, admin controls and responsive styling.
 No build, browser inspection or application testing was performed.
+
+## Phase 9
+
+Codex captured the Phase 8 match UI with local MongoDB and implemented browser
+speech, PWA caching, IndexedDB and recap delivery. Groq selects verified facts
+for summaries. Phase 9 functionality has not been tested.

@@ -1,12 +1,25 @@
 {
   "name": "krikbuzz-live",
   "private": true,
-  "workspaces": ["client", "server"],
-  "engines": {"node": ">=24"},
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
-    "start": "npm start -w server"
+    "start": "npm start -w server",
+    "test": "node --test server/tests/helpers/suite.js",
+    "test:browser": "playwright test",
+    "test:load": "node server/tests/websocket-load.js"
   },
-  "devDependencies": {"concurrently": "^9.2.1"}
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^9.2.1",
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.3.2"
+  }
 }

@@ -9,8 +9,9 @@ export async function requireChatMatch(req, res, next) {
 }
 
 export async function postChat(req, res) {
-  const message = await publishChat(req.params.id, req.user, req.body.text)
-  res.status(201).json({ message })
+  const result = await publishChat(req.params.id, req.user, req.body.text)
+  if (result.error) return res.status(result.status).json({ error: result.error })
+  res.status(201).json(result)
 }
 
 export async function getChat(req, res) {

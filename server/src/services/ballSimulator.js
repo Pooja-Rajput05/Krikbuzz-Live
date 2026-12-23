@@ -1,4 +1,5 @@
-import { broadcastBall } from '../websocket/matchHub.js'
+import { getLeaderboard } from './leaderboardService.js'
+import { broadcastBall, broadcastLeaderboard } from '../websocket/matchHub.js'
 import { initializeDemo, recordDelivery } from './matchService.js'
 
 const outcomes = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 3, 4, 4, 6, 'wicket', 'wide', 'noBall']
@@ -10,6 +11,11 @@ export function simulate(matchId) {
   const pending = queue.then(async () => {
     const event = await recordDelivery(matchId, outcome)
     if (event) broadcastBall(event)
+    if (event?.overComplete || event?.inningsComplete || event?.gameStarted) {
+      getLeaderboard(matchId, event.gameId)
+        .then(board => broadcastLeaderboard(board, event.seq))
+        .catch(() => console.error("Leaderboard refresh failed"))
+    }
     return event
   })
   queue = pending.catch(() => {})

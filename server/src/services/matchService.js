@@ -27,6 +27,7 @@ export async function recordDelivery(matchId, outcome) {
     }
     await Match.updateOne({ _id: matchId }, { $set: { state, seq } }, { session })
     await Ball.create([event], { session })
+    if (match.state.result || seq === 1) event.gameStarted = true
     return event
   })
 }

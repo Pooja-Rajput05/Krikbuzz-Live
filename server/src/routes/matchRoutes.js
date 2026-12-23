@@ -1,3 +1,4 @@
+import { predict, leaderboard } from '../controllers/predictionController.js'
 import { Router } from 'express'
 import { Match } from '../models/Match.js'
 import { authenticate, requireAdmin } from '../middleware/authMiddleware.js'
@@ -12,3 +13,5 @@ matchRoutes.use((req, res, next) => {
 matchRoutes.get('/', listMatches)
 matchRoutes.get('/:id/balls', getBalls)
 matchRoutes.post('/:id/simulate', authenticate, requireAdmin, simulateBall)
+matchRoutes.post('/:id/predictions', authenticate, predict)
+matchRoutes.get('/:id/leaderboard', leaderboard)

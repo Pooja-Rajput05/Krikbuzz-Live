@@ -41,3 +41,17 @@ export function broadcastBall(ball) {
     }
   }
 }
+
+export function broadcastLeaderboard(board, seq) {
+  const room = rooms.get(board.matchId)
+  if (!room) return
+  const message = JSON.stringify({ type: 'leaderboard', ...board, throughSeq: seq })
+  for (const fan of room) {
+    if (fan.socket.readyState !== WebSocket.OPEN || fan.socket.bufferedAmount > 1024 * 1024) continue
+    if ((fan.boardSeq ?? 0) >= seq) continue
+    fan.boardSeq = seq
+    fan.socket.send(message, error => {
+      if (error) fan.socket.terminate()
+    })
+  }
+}

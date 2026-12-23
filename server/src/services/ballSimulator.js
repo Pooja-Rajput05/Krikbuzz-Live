@@ -1,3 +1,4 @@
+import { startCommentary } from './ai/commentaryService.js'
 import { getLeaderboard } from './leaderboardService.js'
 import { broadcastBall, broadcastLeaderboard } from '../websocket/matchHub.js'
 import { initializeDemo, recordDelivery } from './matchService.js'
@@ -24,6 +25,7 @@ export function simulate(matchId) {
 
 export async function startSimulator() {
   await initializeDemo()
+  startCommentary()
   async function tick() {
     const started = Date.now()
     try {

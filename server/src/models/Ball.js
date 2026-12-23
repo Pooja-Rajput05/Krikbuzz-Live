@@ -8,8 +8,10 @@ const schema = new mongoose.Schema({
   wicket: Boolean, freeHit: Boolean, batter: String, bowler: String,
   overComplete: Boolean, inningsComplete: Boolean,
   score: mongoose.Schema.Types.Mixed, result: mongoose.Schema.Types.Mixed,
+  commentary: String,
   timestamp: Date
 }, { versionKey: false })
 schema.index({ matchId: 1, seq: 1 }, { unique: true })
 
+schema.index({ commentary: 1, seq: 1 })
 export const Ball = mongoose.model('Ball', schema)

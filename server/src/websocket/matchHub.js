@@ -67,3 +67,16 @@ export function broadcastChat(message) {
     })
   }
 }
+
+export function broadcastCommentary(matchId, seq, commentary) {
+  const room = rooms.get(matchId)
+  if (!room) return
+  const payload = JSON.stringify({ type: 'commentary', matchId, seq, commentary })
+  for (const { socket } of room) {
+    if (socket.readyState === WebSocket.OPEN && socket.bufferedAmount < 1024 * 1024) {
+      socket.send(payload, error => {
+        if (error) socket.terminate()
+      })
+    }
+  }
+}

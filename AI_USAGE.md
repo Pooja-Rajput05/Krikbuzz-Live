@@ -17,3 +17,8 @@ documentation. No application tests or account provisioning were performed.
 
 Codex wrote the T20 scoring engine, fictional team rosters, transaction-backed
 simulator, match API and documentation. Runtime verification remains deferred.
+
+## Phase 4
+
+Codex installed ws and implemented server-side match rooms, replay, post-commit
+broadcasting, heartbeat cleanup and slow-client handling. Runtime checks deferred.

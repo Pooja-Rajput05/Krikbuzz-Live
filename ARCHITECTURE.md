@@ -27,3 +27,17 @@ increments on restart of play after a result. Sequence numbers never reset.
 History reads capture an upper sequence and stream through it in index order.
 Keeping all deliveries supports replay but storage grows continuously. Run one
 simulator instance to avoid multiplying the delivery rate.
+
+## WebSocket replay
+
+The simulator publishes after the transaction returns. The single Node process
+serializes each live ball once and shares it within its match room. A new fan
+buffers live events before reading the current committed sequence. An indexed
+cursor replays the missing range through that cutoff. The server skips duplicate
+sequences, drains buffered events synchronously, then switches to live mode.
+A gap forces reconnection. The browser must retain its last processed sequence.
+
+Replay pauses above 256 KiB queued for up to ten seconds. More than 512 pending
+live events or a send queue above 1 MiB triggers a reconnect. Every 30 seconds
+the server pings fans and terminates those that missed the previous pong.
+The in-memory hub only covers one server instance.

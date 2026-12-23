@@ -43,7 +43,7 @@ To provision a new admin, set ADMIN_EMAIL and ADMIN_PASSWORD privately, run
 `npm run seed:admin -w server`, then remove those two variables. Existing
 accounts cannot be promoted through this script.
 
-Application checks, test accounts, WebSockets and the login UI are pending.
+Application checks, test accounts and the login UI are pending.
 
 ## Demo match
 
@@ -59,3 +59,14 @@ and schedules a delivery every 2.5 seconds. Without MongoDB, match routes return
 Overs are numbered 1–20. The final delivery retains the completed scorecard
 until the next ball starts innings two or a new game. Ties stand. The demo
 models wides and no-balls as one extra each with no additional bat runs.
+
+## Live delivery stream
+
+Connect directly to the API server at `ws://localhost:3000/ws?matchId=demo&since=0`
+in development. Use wss over HTTPS. Each JSON ball has type "ball" and an
+increasing integer seq. For a fresh scoreboard, fetch /api/matches first and
+use its seq to skip old games. Zero or omitted since requests all history.
+
+On disconnect, reconnect with the last sequence processed by the client.
+Close code 1008 indicates an invalid match or cursor. Refresh the snapshot
+before retrying. Use backoff on temporary failures (1011 or 1013).

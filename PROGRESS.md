@@ -15,3 +15,7 @@ Phase 3 implemented. Demo uses a single timer, MongoDB replica set transactions
 and permanent sequence numbers. No runtime checks or deployment yet. Next up
 after approval is Phase 4. Broadcast only committed events from the simulation
 queue and use deliveries() for ordered reconnect history.
+
+Phase 4 server implementation complete. /ws shares the API port. Client reconnect
+logic belongs to Phase 8. Replay correctness and 50-client latency remain untested.
+Next approval required for Phase 5 predictions and leaderboard.

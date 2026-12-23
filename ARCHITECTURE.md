@@ -41,3 +41,12 @@ Replay pauses above 256 KiB queued for up to ten seconds. More than 512 pending
 live events or a send queue above 1 MiB triggers a reconnect. Every 30 seconds
 the server pings fans and terminates those that missed the previous pong.
 The in-memory hub only covers one server instance.
+
+## Predictions
+
+A unique index covers match, game, innings, over and user. A prediction transaction
+increments a version on the match document shared with the simulator. Concurrent
+writes conflict and retry against current eligibility. This trades write throughput
+for a clear lock boundary. The final delivery settles pending predictions in its
+transaction. Rankings aggregate settled points per game after commit, outside the
+delivery queue. WebSocket updates are snapshots. HTTP recovers missed snapshots.

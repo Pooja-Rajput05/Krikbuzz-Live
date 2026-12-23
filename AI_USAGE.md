@@ -22,3 +22,8 @@ simulator, match API and documentation. Runtime verification remains deferred.
 
 Codex installed ws and implemented server-side match rooms, replay, post-commit
 broadcasting, heartbeat cleanup and slow-client handling. Runtime checks deferred.
+
+## Phase 5
+
+Codex implemented prediction validation, transactional locking and settlement,
+rank aggregation, live leaderboard updates and documentation. Testing deferred.

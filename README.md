@@ -70,3 +70,16 @@ use its seq to skip old games. Zero or omitted since requests all history.
 On disconnect, reconnect with the last sequence processed by the client.
 Close code 1008 indicates an invalid match or cursor. Refresh the snapshot
 before retrying. Use backoff on temporary failures (1011 or 1013).
+
+## Predictions and rankings
+
+POST /api/matches/demo/predictions with a Bearer token and JSON such as
+`{"innings":1,"over":3,"bucket":"6-10"}` during over 2. Choose 0-5, 6-10 or 11+.
+Only the next unstarted over is open. A first wide or no-ball locks it.
+Duplicate or closed submissions return 409. The final partial over counts,
+including extras. Unplayed overs are void.
+
+GET /api/matches/demo/leaderboard returns the current game's leaderboard.
+Refresh it on reconnect. Live leaderboard messages include gameId and throughSeq.
+Only ball messages advance your replay cursor. Exact predictions earn 10 points,
+adjacent buckets earn 3, and others earn 0. Equal points share a rank.

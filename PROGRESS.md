@@ -19,3 +19,7 @@ queue and use deliveries() for ordered reconnect history.
 Phase 4 server implementation complete. /ws shares the API port. Client reconnect
 logic belongs to Phase 8. Replay correctness and 50-client latency remain untested.
 Next approval required for Phase 5 predictions and leaderboard.
+
+Phase 5 backend implemented. Predictions lock on first delivery including extras.
+Ranks reset per game. Frontend and concurrency checks pending. No runtime tests
+or deployment. Phase 6 chat and rate limiting require separate approval.

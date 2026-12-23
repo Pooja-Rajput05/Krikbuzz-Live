@@ -1,3 +1,4 @@
+import { matchRoutes } from './routes/matchRoutes.js'
 import express from 'express'
 import { fileURLToPath } from 'node:url'
 import { authRoutes } from './routes/authRoutes.js'
@@ -12,5 +13,6 @@ app.get('/api/health', (_request, response) => {
 })
 
 app.use('/api/auth', authRoutes)
+app.use('/api/matches', matchRoutes)
 app.use(express.static(fileURLToPath(new URL('../../client/dist/', import.meta.url))))
 app.use(errorMiddleware)

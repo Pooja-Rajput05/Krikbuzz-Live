@@ -1,3 +1,4 @@
+import VoiceInput from './VoiceInput'
 import { useState } from 'react'
 import { ArrowUp, Sparkles } from 'lucide-react'
 import { api, demo } from '../../services/api'
@@ -20,6 +21,7 @@ export default function Ask() {
     <h2><Sparkles/>Ask the match</h2>
     <div className="flex flex-wrap gap-2">{['Who is the top scorer?', 'How many sixes?', 'Runs in the previous over?'].map(q =>
       <button key={q} disabled={busy} onClick={() => ask(q)}>{q}</button>)}</div>
+    <VoiceInput onText={setQuestion} answer={history[0]?.answer} busy={busy}/>
     <form className="inlineForm" onSubmit={e => { e.preventDefault(); ask(question) }}>
       <input aria-label="Match question" placeholder="Ask about this game…" value={question} disabled={busy}
         onChange={e => setQuestion(e.target.value)} maxLength={400}/>

@@ -1,3 +1,4 @@
+import InningsSummary from '../components/ai/InningsSummary'
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useMatchData } from '../context/MatchContext'
@@ -40,6 +41,6 @@ export default function MatchCentre() {
         {name === 'Chat' ? tab === name && <Chat/> : <View key={name === 'Ask AI' ? match.gameId : name}/>}
       </div>)}
     </section>
-    <aside className="stack"><Rankings/>{user?.role === 'admin' && <Admin/>}</aside>
+    <aside className="stack"><InningsSummary/><Rankings/>{user?.role === 'admin' && <Admin/>}</aside>
   </div>
 }

@@ -8,7 +8,13 @@ function merge(old, incoming, key, limit) {
     a.timestamp.localeCompare(b.timestamp) || a._id.localeCompare(b._id)).slice(-limit)
 }
 
+function mergeSummaries(old, incoming) {
+  const items = new Map([...old, ...incoming].map(item => [item.seq, item]))
+  return [...items.values()].sort((a, b) => b.seq - a.seq).slice(0, 4)
+}
+
 export function useMatchSocket() {
+  const [summaries, setSummaries] = useState([])
   const [match, setMatch] = useState()
   const [balls, setBalls] = useState([])
   const [messages, setMessages] = useState()
@@ -65,6 +71,9 @@ export function useMatchSocket() {
           api(demo + '/chat').then(data => {
             if (valid()) setMessages(old => merge(data.messages, old || [], '_id', 50))
           }).catch(failed)
+          api(demo + '/summaries').then(data => {
+            if (valid()) setSummaries(old => mergeSummaries(old, data.summaries))
+          }).catch(failed)
           const baseline = cursor
           api(demo + '/leaderboard').then(data => {
             if (valid()) setBoard(old => old?.throughSeq > baseline ? old : data)
@@ -73,6 +82,7 @@ export function useMatchSocket() {
         active.onmessage = ({ data }) => {
           if (stopped || active !== socket) return
           const event = JSON.parse(data)
+          if (event.type === 'summary') setSummaries(old => mergeSummaries(old, [event.summary]))
           if (event.type === 'chat') setMessages(old => merge(old || [], [event.message], '_id', 50))
           if (event.type === 'leaderboard') setBoard(event)
           if (event.type === 'commentary') {
@@ -98,5 +108,5 @@ export function useMatchSocket() {
       socket?.close()
     }
   }, [retry])
-  return { match, balls, messages, board, status, issue, retry: () => restart(n => n + 1) }
+  return { match, balls, summaries, messages, board, status, issue, retry: () => restart(n => n + 1) }
 }

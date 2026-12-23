@@ -15,4 +15,7 @@ app.get('/api/health', (_request, response) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/matches', matchRoutes)
 app.use(express.static(fileURLToPath(new URL('../../client/dist/', import.meta.url))))
+app.get(['/login', '/signup', '/match', '/leaderboard'], (req, res) => {
+  res.sendFile(fileURLToPath(new URL('../../client/dist/index.html', import.meta.url)))
+})
 app.use(errorMiddleware)

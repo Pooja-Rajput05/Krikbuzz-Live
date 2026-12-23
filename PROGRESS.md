@@ -33,3 +33,8 @@ Phase 7 backend implemented. Supersedes Phase 6 unmoderated chat. Configure
 GROQ_API_KEY privately and verify model availability, quotas, response quality,
 moderation, replay and latency during testing. No inference or runtime checks yet.
 Next approval required for Phase 8 responsive frontend and backend integration.
+
+Phase 8 frontend implemented. React Router and Lucide installed. Prediction
+estimates are session-local. Verify layouts, API contracts, reconnection, AI
+and 50-client latency during testing. Build and deployment remain deferred.
+Phase 9 optional features require approval or can be skipped for Phase 10.

@@ -43,7 +43,7 @@ To provision a new admin, set ADMIN_EMAIL and ADMIN_PASSWORD privately, run
 `npm run seed:admin -w server`, then remove those two variables. Existing
 accounts cannot be promoted through this script.
 
-Application checks, test accounts and the login UI are pending.
+Application checks and test accounts are pending.
 
 ## Demo match
 
@@ -114,3 +114,15 @@ delivery expect about 8,640 commentary requests daily for full batches of four,
 plus chat, Q&A, retries and backlog. Allow for token limits too. A partial batch
 becomes eligible after ten seconds. Merge commentary events by matchId and seq
 without advancing the ball cursor. History includes saved commentary.
+
+## Browser application
+
+The home page shows the demo match. Open /match for live scores, batting and
+bowling tables, predictions, fan chat and Ask AI. Visit /leaderboard for the
+current game's standings. Use /signup or /login to post messages or predict.
+Admin accounts also see the simulation button. Vite proxies /api and /ws.
+Express serves the built client and supports direct page links.
+
+The browser tab retains credentials and recent picks in session storage.
+Individual over estimates use recent deliveries and picks made in this tab.
+The server leaderboard provides official totals. Runtime verification is pending.

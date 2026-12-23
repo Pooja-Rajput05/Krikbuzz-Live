@@ -72,3 +72,12 @@ Chat requires an explicit allow decision before insertion. The question model
 can select only a validated intent. Server code computes and formats the answer
 from a match snapshot and caps delivery queries at its sequence. No generated
 queries or free-form model statistics execute or appear in answers.
+
+## React client
+
+Live pages share a connection. Start with the demo snapshot and subscribe from
+its sequence. Apply ball scores immediately and refresh detailed player totals
+over HTTP. Reconnect with exponential backoff from the last processed ball.
+Refresh chat, rankings and recent commentary on subscription. The browser keeps
+320 deliveries and 50 messages. History remains in MongoDB. Per-ball snapshot
+requests trade additional API reads for keeping scoring rules on the server.

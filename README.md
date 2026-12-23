@@ -43,7 +43,7 @@ To provision a new admin, set ADMIN_EMAIL and ADMIN_PASSWORD privately, run
 `npm run seed:admin -w server`, then remove those two variables. Existing
 accounts cannot be promoted through this script.
 
-Application checks and test accounts are pending.
+Local results are in [TEST_REPORT.md](TEST_REPORT.md). Evaluator accounts are pending.
 
 ## Demo match
 
@@ -125,7 +125,7 @@ Express serves the built client and supports direct page links.
 
 The browser tab retains credentials and recent picks in session storage.
 Individual over estimates use recent deliveries and picks made in this tab.
-The server leaderboard provides official totals. Runtime verification is pending.
+The server leaderboard provides official totals. Hosted verification is pending.
 
 ## Phase 9 enhancements
 
@@ -142,4 +142,4 @@ The server leaderboard provides official totals. Runtime verification is pending
   recent recaps. Live summary events contain a summary object. Each recap
   includes three ranked highlights selected from server-computed facts.
 
-These enhancements await browser and provider verification.
+Offline reload passed in Chromium. Live speech and Groq checks remain pending.

@@ -1,0 +1,53 @@
+# Krikbuzz Live verification · 23 December 2026
+
+## Reproduction
+
+Use Node 24, npm ci and Chromium. Install Chromium with npx playwright install chromium
+if /usr/bin/chromium is unavailable. The tests create isolated MongoDB replica
+sets with mongodb-memory-server. Set MONGOMS_SYSTEM_BINARY to a local mongod
+8.0.12 executable to skip its download. Never supply production credentials.
+
+- npm test runs the backend suite.
+- npm run build generates the client and service worker.
+- npm run test:browser uses a dedicated server on port 4188.
+- npm run test:load starts a local server on 4189, restarts it and measures 50 clients.
+  TEST_ORIGIN can target an authorized deployed instance instead. Only compare
+  timestamps between hosts after verifying clock synchronization.
+
+## WebSocket delivery
+
+| Local run | Clients | Balls per client | Received | Median | p95 | Max | Longest delivery interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Initial | 50 | 12 | 600/600 | 22 ms | 138 ms | 139 ms | 2591 ms |
+| After process restart | 50 | 12 | 600/600 | 14 ms | 33 ms | 38 ms | 2509 ms |
+
+Each client received the same ordered sequence as stored history with no gaps
+or duplicates. Timing starts at the server's pre-commit ball timestamp and ends
+at the local client's message handler. The second run resumed from seq 2 at 3.
+These short local runs cannot establish performance over a public network.
+
+## Security and limitations
+
+Production npm audit reported zero known vulnerabilities. The development
+dependency tree reported four moderate findings through vite-plugin-pwa,
+workbox-build, glob and minimatch. npm recommended a breaking downgrade,
+which was not applied. A targeted Git patch scan for obvious Groq/GitHub
+tokens, embedded MongoDB credentials, private keys and populated secret
+assignments found no matches. This limited scan cannot guarantee absence of secrets.
+
+No live Groq inference, real microphone or speaker, device installation, hosted
+MongoDB, public URL or uptime verification. Provider responses in tests are
+fixtures. Validate real moderation, quota, commentary accuracy and speech on
+target devices before submission.
+
+## Final local results
+
+- 16/16 Node tests passed. Coverage includes auth and role checks, legal balls,
+  extras and free hits, tie and chase, rollover, REST history, prediction races,
+  ranking ties, chat limits, moderation decisions, summary deduplication,
+  stalled AI, unsupported questions and WebSocket replay after five missed balls.
+- Production build passed with eight precached entries.
+- 8/8 Chromium tests passed including signup, login, prediction submission,
+  navigation, live score changes, offline reload, reconnect and layout widths
+  320, 390, 768 and 1280 px. A synthetic transcript exposed an error treated as
+  a spoken answer. The fix retains the question and separates errors from answers.

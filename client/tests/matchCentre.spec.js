@@ -17,3 +17,25 @@ test('real feed, scorecard, anonymous chat, Q&A failure state and ranks', async 
   await page.getByText('Ranks',{exact:true}).click()
   await expect(page.getByText('Fan rankings')).toBeVisible()
 })
+
+test('voice transcript stays editable and failed requests are not spoken as answers',async ({page}) => {
+  await page.addInitScript(() => {
+    window.SpeechRecognition = class {
+      start() {
+        this.onresult({results:[[{transcript:'How many sixes?'}]]})
+        this.onend()
+      }
+      abort() {}
+    }
+  })
+  await page.goto('/match')
+  await page.getByText('Ask AI').click()
+  await page.getByText('Dictate question').click()
+  const input = page.getByLabel('Match question')
+  await expect(input).toHaveValue('How many sixes?')
+  await input.fill('How many fours?')
+  await page.getByLabel('Ask question').click()
+  await expect(page.getByText('Match Q&A unavailable')).toBeVisible()
+  await expect(page.getByText('Read answer')).toHaveCount(0)
+  await expect(input).toHaveValue('How many fours?')
+})

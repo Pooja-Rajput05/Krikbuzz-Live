@@ -1,3 +1,4 @@
+import InstallPrompt from './components/common/InstallPrompt'
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { MatchProvider, useMatchData } from './context/MatchContext'
@@ -21,6 +22,7 @@ export default function App() {
   return <BrowserRouter><AuthProvider>
     <Header/>
     <main className="wrap">
+      <InstallPrompt/>
       <Routes>
         <Route path="/login" element={<Login/>}/>
         <Route path="/signup" element={<Signup/>}/>

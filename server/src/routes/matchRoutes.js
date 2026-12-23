@@ -1,3 +1,4 @@
+import { summaries } from '../controllers/summaryController.js'
 import { askMatch } from '../controllers/askController.js'
 import { getChat, postChat, requireChatMatch } from '../controllers/chatController.js'
 import { chatRateLimiter } from '../middleware/chatRateLimiter.js'
@@ -22,3 +23,4 @@ matchRoutes.get('/:id/leaderboard', leaderboard)
 matchRoutes.get('/:id/chat', requireChatMatch, getChat)
 matchRoutes.post('/:id/chat', authenticate, validateChat, requireChatMatch, chatRateLimiter, postChat)
 matchRoutes.post('/:id/ask', askMatch)
+matchRoutes.get('/:id/summaries', summaries)

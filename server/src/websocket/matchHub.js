@@ -80,3 +80,14 @@ export function broadcastCommentary(matchId, seq, commentary) {
     }
   }
 }
+
+export function broadcastSummary(summary) {
+  const payload = JSON.stringify({ type: 'summary', summary })
+  for (const { socket } of rooms.get(summary.matchId) ?? []) {
+    if (socket.readyState === WebSocket.OPEN && socket.bufferedAmount < 1024 * 1024) {
+      socket.send(payload, error => {
+        if (error) socket.terminate()
+      })
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { queueSummary, resumeSummaries } from './ai/inningsSummaryService.js'
 import { startCommentary } from './ai/commentaryService.js'
 import { getLeaderboard } from './leaderboardService.js'
 import { broadcastBall, broadcastLeaderboard } from '../websocket/matchHub.js'
@@ -12,6 +13,7 @@ export function simulate(matchId) {
   const pending = queue.then(async () => {
     const event = await recordDelivery(matchId, outcome)
     if (event) broadcastBall(event)
+    if (event?.inningsComplete) queueSummary(event)
     if (event?.overComplete || event?.inningsComplete || event?.gameStarted) {
       getLeaderboard(matchId, event.gameId)
         .then(board => broadcastLeaderboard(board, event.seq))
@@ -26,6 +28,7 @@ export function simulate(matchId) {
 export async function startSimulator() {
   await initializeDemo()
   startCommentary()
+  resumeSummaries().catch(() => console.warn("Summary recovery unavailable"))
   async function tick() {
     const started = Date.now()
     try {

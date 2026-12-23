@@ -19,7 +19,15 @@ export async function recordDelivery(matchId, outcome) {
     const seq = match.seq + 1
     const event = { type: 'ball', matchId, seq, ...ball, timestamp: new Date() }
     const key = [ball.gameId, ball.innings, ball.over].join("-")
-    const prior = match.state.overKey === key ? match.state.overRuns : 0
+    let prior = match.state.overKey === key ? match.state.overRuns : 0
+    // Recover an in-progress over saved before the running total was introduced.
+    if (!match.state.overKey && match.seq) {
+      const previous = Ball.find({ matchId, seq: { $lte: match.seq } }).sort({ seq: -1 }).session(session)
+      for await (const item of previous.cursor()) {
+        if (item.gameId !== ball.gameId || item.innings !== ball.innings || item.over !== ball.over) break
+        prior += item.runs
+      }
+    }
     state.overKey = key
     state.overRuns = prior + ball.runs
     if (ball.overComplete || ball.inningsComplete) {
@@ -27,7 +35,7 @@ export async function recordDelivery(matchId, outcome) {
     }
     await Match.updateOne({ _id: matchId }, { $set: { state, seq } }, { session })
     await Ball.create([event], { session })
-    if (match.state.result || seq === 1) event.gameStarted = true
+    if (match.state.result || seq === 1) Object.defineProperty(event, 'gameStarted', { value: true })
     return event
   })
 }

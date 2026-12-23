@@ -12,11 +12,12 @@ export default function Score() {
   const score = last?.seq > match.seq ? last.score : card
   const team = last?.seq > match.seq && last.innings !== match.innings
     ? (last.innings === 1 ? 'Mumbai' : 'Chennai') : card.team
-  const recent = balls.filter(b => b.gameId === (last?.gameId ?? match.gameId) && b.innings === (last?.innings ?? match.innings)).slice(-6)
+  const latest = last?.seq > match.seq ? last : match
+  const recent = balls.filter(b => b.gameId === latest.gameId && b.innings === latest.innings).slice(-6)
   const result = last?.seq > match.seq ? last.result : match.result
   return <section className="hero panel">
     <div className="row"><small className="live">{status === 'Connected' ? '● LIVE' : status}</small>
-      <small>T20 · GAME {match.gameId}</small></div>
+      <small>T20 · GAME {latest.gameId}</small></div>
     <div className="teams"><b className="crest">M</b>Mumbai <i>vs</i> Chennai<b className="crest gold">C</b></div>
     <div className="score" aria-live="polite" aria-atomic="true">
       <span>{team}</span> {score.runs}/{score.wickets} <em>{score.overs} ov</em>

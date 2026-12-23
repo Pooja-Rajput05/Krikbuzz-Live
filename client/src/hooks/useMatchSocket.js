@@ -60,7 +60,7 @@ export function useMatchSocket() {
           const valid = () => !stopped && active === socket
           const failed = () => { if (valid()) setIssue('Some match data could not load.') }
           api(demo + '/balls?since=' + since).then(data => {
-            if (valid()) setBalls(old => merge(data.balls, old, 'seq', 320))
+            if (valid()) setBalls(old => merge(old, data.balls, 'seq', 320))
           }).catch(failed)
           api(demo + '/chat').then(data => {
             if (valid()) setMessages(old => merge(data.messages, old || [], '_id', 50))

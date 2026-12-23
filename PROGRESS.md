@@ -5,4 +5,8 @@ esbuild's postinstall script. No build, startup, application tests or deployment
 per user request. MongoDB URI remains unset.
 
 Phase 1 commits pushed to GitHub on main.
-Next phase requires explicit approval for authentication and server-side roles.
+
+Phase 2 implemented. Signup and login issue 24-hour tokens. Use authenticate
+then requireAdmin on the future simulate route. Configure MongoDB and JWT_SECRET
+before runtime verification. Admin seeding, app tests and deployment deferred.
+Next approval required for Phase 3 cricket engine, storage and demo simulator.

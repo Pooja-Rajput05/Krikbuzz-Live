@@ -6,3 +6,9 @@ OpenAI Codex reviewed the challenge, proposed the stack and wrote the npm
 workspace configuration, Express API, MongoDB connection, React interface,
 Vite proxy and documentation. Codex handled dependency installation and Git
 commits. Application testing and deployment were deferred at the user's request.
+
+## Phase 2
+
+Codex installed bcryptjs, jsonwebtoken and Zod, implemented the user model,
+auth routes, role guards, error handling and admin script, and updated setup
+documentation. No application tests or account provisioning were performed.

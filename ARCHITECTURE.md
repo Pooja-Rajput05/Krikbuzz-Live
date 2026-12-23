@@ -11,5 +11,8 @@ require separate hosting.
 
 ## Data model
 
-No collections exist yet. Authentication will introduce users. Match storage
-will follow in the cricket engine phase. Health reports HTTP availability only.
+Users have a unique normalized email, display name, bcrypt password hash,
+role (fan or admin) and timestamps. MongoDB enforces uniqueness on concurrent
+signups. JWTs carry a user ID. The authentication middleware reads the current
+role from MongoDB on each protected request. This adds a lookup but makes role
+changes effective without waiting for token expiry.

@@ -22,9 +22,25 @@ For a single server, run `npm run build` followed by `npm start`.
 ## Feature status
 
 Phase 1 includes the React shell and `GET /api/health` returning `{"status":"ok"}`.
-Application checks are deferred. Authentication, matches, WebSockets, predictions,
-chat and AI are pending. Test logins will be documented after authentication.
 
 ## AI usage log
 
 [Development assistance by phase](AI_USAGE.md) · [Architecture](ARCHITECTURE.md)
+
+## Authentication
+
+Set MONGODB_URI and a private random JWT_SECRET of at least 32 characters in
+server/.env. Authentication returns HTTP 503 without both a connected database
+and signing configuration. The health endpoint remains a process check.
+
+- POST /api/auth/signup accepts JSON with name, email and password. Passwords
+  require at least 8 characters and at most 72 UTF-8 bytes. Signup creates fans.
+- POST /api/auth/login accepts email and password. Both routes return a token
+  and user profile. Send the token as `Authorization: Bearer <token>` for
+  protected requests. Tokens expire after 24 hours.
+
+To provision a new admin, set ADMIN_EMAIL and ADMIN_PASSWORD privately, run
+`npm run seed:admin -w server`, then remove those two variables. Existing
+accounts cannot be promoted through this script.
+
+Application checks, test accounts, match features and the login UI are pending.

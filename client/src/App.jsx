@@ -1,30 +1,36 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import { MatchProvider, useMatchData } from './context/MatchContext'
+import Header from './components/layout/Header'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
+import Home from './pages/Home'
+import MatchCentre from './pages/MatchCentre'
+import Leaderboard from './pages/Leaderboard'
+
+function LivePages() {
+  const { match, issue, retry, status } = useMatchData()
+  return <>
+    {(issue || status === 'Reconnecting') && <div className="panel row mb-4" role="alert">
+      {issue || 'Reconnecting to live scores…'}<button onClick={retry}>Retry</button></div>}
+    {match ? <Outlet/> : <div className="panel h-64 motion-safe:animate-pulse" role="status">Loading match…</div>}
+  </>
+}
 
 export default function App() {
-  const [status, setStatus] = useState('Checking API connection…')
-
-  useEffect(() => {
-    async function checkHealth() {
-      try {
-        const response = await fetch('/api/health', { signal: AbortSignal.timeout(8000) })
-        const healthy = response.ok && (await response.json()).status === 'ok'
-        setStatus(healthy ? 'API connected' : 'API unavailable')
-      } catch {
-        setStatus('API unavailable')
-      }
-    }
-    checkHealth()
-  }, [])
-
-  return (
-    <main className="grid min-h-dvh place-items-center bg-slate-950 px-6 text-white">
-      <section className="w-full max-w-xl border-l-4 border-emerald-400 pl-6">
-        <p className="text-xs font-bold uppercase tracking-[.25em] text-emerald-300">Cricket match centre</p>
-        <h1 className="my-5 text-5xl font-black tracking-tight sm:text-7xl">
-          Krikbuzz <span className="italic text-emerald-400">Live</span>
-        </h1>
-        <p role="status" className="text-sm text-slate-300">{status}</p>
-      </section>
+  return <BrowserRouter><AuthProvider>
+    <Header/>
+    <main className="wrap">
+      <Routes>
+        <Route path="/login" element={<Login/>}/>
+        <Route path="/signup" element={<Signup/>}/>
+        <Route element={<MatchProvider><LivePages/></MatchProvider>}>
+          <Route index element={<Home/>}/>
+          <Route path="/match" element={<MatchCentre/>}/>
+          <Route path="/leaderboard" element={<Leaderboard/>}/>
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace/>}/>
+      </Routes>
     </main>
-  )
+  </AuthProvider></BrowserRouter>
 }

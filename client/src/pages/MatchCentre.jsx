@@ -1,0 +1,45 @@
+import { useState } from 'react'
+import { useAuth } from '../context/AuthContext'
+import { useMatchData } from '../context/MatchContext'
+import { api, demo } from '../services/api'
+import Score from '../components/match/Score'
+import { Feed, Scorecard } from '../components/match/Details'
+import Predict from '../components/predictions/Predict'
+import Rankings from '../components/leaderboard/Rankings'
+import Chat from '../components/chat/Chat'
+import Ask from '../components/ai/Ask'
+
+const views = { Feed, Scorecard, Chat, 'Ask AI': Ask }
+
+function Admin() {
+  const [busy, setBusy] = useState(false)
+  const [note, setNote] = useState('')
+  async function simulate() {
+    setBusy(true)
+    try {
+      const ball = await api(demo + '/simulate', {})
+      setNote('Delivery ' + ball.seq + ' saved')
+    } catch (e) { setNote(e.message) }
+    finally { setBusy(false) }
+  }
+  return <div className="row"><button disabled={busy} onClick={simulate}>Simulate ball</button><p role="status">{note}</p></div>
+}
+
+export default function MatchCentre() {
+  const [tab, setTab] = useState('Feed')
+  const { user } = useAuth()
+  const { match } = useMatchData()
+  return <div className="centre">
+    <h1 className="sr-only">Match centre</h1>
+    <Score/>
+    <Predict key={user?.id}/>
+    <section className="panel stack details">
+      <div className="tabs" role="group" aria-label="Match views">{Object.keys(views).map(name =>
+        <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}</div>
+      {Object.entries(views).map(([name, View]) => <div hidden={name !== tab} key={name}>
+        {name === 'Chat' ? tab === name && <Chat/> : <View key={name === 'Ask AI' ? match.gameId : name}/>}
+      </div>)}
+    </section>
+    <aside className="stack"><Rankings/>{user?.role === 'admin' && <Admin/>}</aside>
+  </div>
+}

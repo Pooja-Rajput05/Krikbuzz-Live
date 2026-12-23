@@ -45,3 +45,23 @@ test('one recap per innings with exactly three highlights',async t=>{
   }
   assert.fail('No summary')
 })
+
+test('stalled commentary does not prevent new delivery commits',async t=>{
+  for(let i=0;i<4;i++) await recordDelivery('demo',1)
+  const pending = Promise.withResolvers()
+  const started = Promise.withResolvers()
+  process.env.GROQ_API_KEY = 'fixture'
+  t.after(()=>{delete process.env.GROQ_API_KEY})
+  t.mock.method(globalThis,'fetch',()=>{
+    started.resolve()
+    return pending.promise
+  })
+  const generation = generateBatch()
+  await started.promise
+  const next = await recordDelivery('demo',4)
+  assert.equal(next.seq,5)
+  pending.resolve(new Response(null,{status:429}))
+  await assert.rejects(generation,/429/)
+  const {body} = await api.get(demo+'/balls?since=0')
+  assert.ok(body.balls.every(ball=>!ball.commentary))
+})

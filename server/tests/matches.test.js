@@ -14,3 +14,13 @@ test('health, demo, initialization recovery, admin simulation and exclusive sinc
   await api.get(demo+'/balls?since=-1').expect(400)
   await api.get('/api/matches/missing/balls').expect(404)
 })
+
+test('loop retains history while resetting game and innings', async () => {
+  for (let n = 0; n < 10; n++) await recordDelivery('demo','wicket')
+  const finish = await recordDelivery('demo','wide')
+  assert.equal(finish.result.byWickets,10)
+  const next = await recordDelivery('demo',4)
+  assert.deepEqual([next.seq,next.gameId,next.innings,next.score.runs],[12,2,1,4])
+  const {body} = await api.get(demo+'/balls?since=10').expect(200)
+  assert.deepEqual(body.balls.map(b=>b.gameId),[1,2])
+})

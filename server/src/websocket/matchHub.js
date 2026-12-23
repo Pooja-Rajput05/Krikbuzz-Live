@@ -1,0 +1,43 @@
+import WebSocket from 'ws'
+
+const rooms = new Map()
+
+export function subscribe(socket, matchId, since) {
+  const room = rooms.get(matchId) ?? new Set()
+  rooms.set(matchId, room)
+  const fan = { socket, last: since, pending: [] }
+  room.add(fan)
+  socket.once('close', () => {
+    room.delete(fan)
+    if (!room.size) rooms.delete(matchId)
+  })
+  return fan
+}
+
+export function sendBall(fan, seq, message) {
+  const { socket } = fan
+  if (socket.readyState !== WebSocket.OPEN || seq <= fan.last) return
+  if (seq !== fan.last + 1 || socket.bufferedAmount > 1024 * 1024) {
+    socket.close(1013, 'Reconnect from last received sequence')
+    return
+  }
+  socket.send(message, error => {
+    if (error) socket.terminate()
+  })
+  fan.last = seq
+}
+
+export function broadcastBall(ball) {
+  const room = rooms.get(ball.matchId)
+  if (!room) return
+  const message = JSON.stringify(ball)
+  for (const fan of room) {
+    if (fan.socket.readyState !== WebSocket.OPEN) continue
+    if (fan.pending) {
+      if (fan.pending.length >= 512) fan.socket.close(1013, 'Replay backlog exceeded')
+      else fan.pending.push({ seq: ball.seq, message })
+    } else {
+      sendBall(fan, ball.seq, message)
+    }
+  }
+}

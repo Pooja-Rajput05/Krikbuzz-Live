@@ -159,3 +159,21 @@ td:first-child,th:first-child {text-align:left}
   html {scroll-padding:210px 0 95px}
 }
 @media(max-height:600px) { .hero {position:static} }
+
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  button,a,nav a:after,.primary svg {transition:color .18s,background-color .18s,transform .25s,border-color .18s}
+  .primary:hover svg {transform:translateX(4px)}
+  @keyframes enter {from {opacity:0;transform:translateY(10px)}}
+  @keyframes update {from {opacity:.7;transform:translateY(3px)}}
+  @keyframes focus-cover {from {transform:scale(1.045)}}
+  .intro,.auth,.centre,.narrow,.details>div:not([hidden]),.answer:first-child {animation:enter .38s ease-out}
+  .score b,.numbers b,.delivery:first-child,.recent .chip:last-child,.chat>div:last-child {animation:update .22s ease-out}
+  .cover img {animation:focus-cover .85s ease-out}
+  @supports (animation-timeline:view()) {
+    @keyframes reveal {from {opacity:.45; transform:translateY(18px)} to {opacity:1; transform:none}}
+    @keyframes crop {from {transform:scale(1)} to {transform:scale(1.08)}}
+    .latest h2,.latest ol {animation:reveal linear both; animation-timeline:view(); animation-range:entry 0% entry 80%}
+    .cover img {animation:crop linear both; animation-timeline:view(); animation-range:exit 0% exit 100%}
+  }
+}

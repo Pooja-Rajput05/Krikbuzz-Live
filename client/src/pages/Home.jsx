@@ -13,7 +13,7 @@ export default function Home() {
       <div className="intro">
         <div className="kicker"><small className="live">{status === 'Connected' ? '● Live' : status}</small>
           <small>T20 &nbsp; / &nbsp; {team} v {opponent}</small></div>
-        <h1>{team}<br/><i>{result ? 'at full time.' : 'at the crease.'}</i></h1>
+        <h1>{team}<br/><i>{result ? 'innings over.' : 'at the crease.'}</i></h1>
         <div className="numbers" aria-live="polite" aria-atomic="true">
           <b key={latest.seq}>{score.runs}/{score.wickets}</b>
           <span><small>Overs</small>{score.overs}</span>

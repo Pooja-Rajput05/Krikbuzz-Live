@@ -47,12 +47,12 @@ small {color:var(--muted)}
 .intro {padding:32px 0}
 .kicker {gap:18px}
 .kicker .live {border-right:1px solid var(--line); padding-right:18px}
-.cover h1:not(.sr-only) {font-size:clamp(46px,7.5vw,104px); letter-spacing:-.065em; line-height:.97; margin:32px 0 38px}
-.cover h1 i {font-weight:400; color:var(--green); white-space:nowrap}
+.cover h1:not(.sr-only) {font-size:clamp(46px,7.5vw,104px); letter-spacing:-.045em; line-height:.97; margin:32px 0 38px}
+.cover h1 i {word-spacing:.045em; font-weight:400; color:var(--green); white-space:nowrap}
 .cover figure {overflow:hidden; height:clamp(440px,68svh,710px)}
 .cover img {width:100%; height:100%; object-fit:cover; object-position:50% 53%}
 .numbers {gap:clamp(16px,2.3vw,38px)}
-.numbers b,.score b {font:bold clamp(48px,5.5vw,76px)/1 var(--serif); letter-spacing:-.055em}
+.numbers b,.score b {font:bold clamp(48px,5.5vw,76px)/1 var(--serif); letter-spacing:-.035em}
 .numbers span {display:grid; gap:4px; padding-left:clamp(12px,2vw,30px); border-left:1px solid var(--line); font:600 26px/1.1 var(--serif)}
 .intro .primary {margin-top:36px; width:fit-content; gap:32px; padding:17px 24px}
 .down {margin:24px 0 0; width:fit-content; gap:8px; min-height:44px}
@@ -155,6 +155,7 @@ td:first-child,th:first-child {text-align:left}
   .tabs button {font-size:14px; padding:8px 1px}
   h2 {font-size:26px}
   .scroll {max-height:none; overflow:visible}
+  .details ol.scroll {max-height:62svh; overflow:auto}
   .chat {height:42svh; overflow:auto}
   html {scroll-padding:210px 0 95px}
 }

@@ -9,8 +9,8 @@ export default function Rankings({ full = false }) {
   const rows = board?.gameId === match.gameId ? board.leaderboard : []
   const me = rows.find(row => row.userId === user?.id)
   return <section className="panel stack">
-    <div className="row"><h2><Trophy/>Leaderboard</h2>{!full && <Link to="/leaderboard">View all →</Link>}</div>
-    {!board ? <p>Loading rankings…</p> : !rows.length ? <p>Rankings appear after predictions are scored.</p> :
+    {!full && <div className="row"><h2><Trophy/>Leaderboard</h2><Link to="/leaderboard">View all →</Link></div>}
+    {!board ? <p>Loading rankings…</p> : !rows.length ? <div className="stack"><p>Rankings appear after predictions are scored.</p>{full && <><p>Pick the next over’s runs. Earn 10 points for an exact bucket or 3 for a neighbouring one.</p><Link to="/match">Make a prediction →</Link></>}</div> :
       <>
         {full && <div className="podium">{rows.slice(0,3).map(row =>
           <div key={row.userId}><small>#{row.rank}</small><strong>{row.name}</strong>{row.points} pts</div>)}</div>}

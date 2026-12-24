@@ -10,14 +10,14 @@ export default defineConfig(({ mode }) => {
       registerType: 'autoUpdate',
       manifest: {
         name: 'Krikbuzz Live', short_name: 'Krikbuzz', display: 'standalone',
-        start_url: '/match', theme_color: '#081220', background_color: '#081220',
+        start_url: '/match', theme_color: '#113d30', background_color: '#113d30',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
-      workbox: { navigateFallbackDenylist: [/^\/api/, /^\/ws/] }
+      workbox: { globPatterns: ['**/*.{js,css,html,webp,png,webmanifest}'], navigateFallbackDenylist: [/^\/api/, /^\/ws/] }
     })],
     server: { proxy: {
       '/api': 'http://127.0.0.1:' + (PORT || 3000),

@@ -1,0 +1,9 @@
+# Krikbuzz Live · Match edition
+
+The front page answers three questions in order. Who is batting? What is the score? Where can I follow the next ball?
+
+- Print on warm paper (#f8f5ec) with dark ink (#17221c), forest green (#113d30) and red (#aa3024) for live play and wickets.
+- Use serif display type for the masthead, team names and score. Keep labels, controls and tables in a system sans. Reserve uppercase for short captions.
+- One cover image per page at most. The image is illustrative. All scores and deliveries come from the simulator.
+- Separate sections with space and fine rules. Give the home page one primary match action. Show three recent deliveries below the fold.
+- Keep the score visible on mobile during play. Use native scrolling, small motion distances and reduced-motion overrides. Never delay a score update for an animation.

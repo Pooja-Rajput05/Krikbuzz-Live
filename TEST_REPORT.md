@@ -51,3 +51,11 @@ target devices before submission.
   navigation, live score changes, offline reload, reconnect and layout widths
   320, 390, 768 and 1280 px. A synthetic transcript exposed an error treated as
   a spoken answer. The fix retains the question and separates errors from answers.
+
+## Editorial redesign · 24 December
+
+Production build succeeded. All 10 Chromium checks passed, including new homepage
+coverage at 390 and 1366 pixels and match layouts at 320, 390, 768 and 1280.
+The browser fixture logged a local MongoDB connection refusal after the last
+test during shutdown. The existing backend and load suites were unchanged
+and were not rerun for this frontend revision.

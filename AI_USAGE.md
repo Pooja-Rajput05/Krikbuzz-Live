@@ -56,3 +56,10 @@ for summaries. Phase 9 functionality has not been tested.
 Codex authored and ran local Node, Supertest, Chromium and WebSocket checks,
 fixed the Ask AI failure state and recorded observed results in TEST_REPORT.md.
 AI provider and microphone inputs were simulated in tests.
+
+## Editorial redesign · 24 December
+
+The user selected the cream and forest-green editorial concept. Codex implemented
+the homepage, typography, responsive views and motion. OpenAI image generation
+produced the cricket cover art. It illustrates the sport and does not depict a
+live event. Score and delivery data continue to come from the simulator.

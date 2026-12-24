@@ -48,3 +48,8 @@ Phase 10 local verification complete. Build, 16 Node tests, 8 browser tests and
 two 50-client runs passed. See TEST_REPORT.md for open checks and audit findings.
 Live Groq and hosting checks remain. All commits so far are dated 23 December.
 Phase 11 requires approval. No deployment or submission performed.
+
+24 December · Option A implemented across the frontend. Home now shows one match
+action, current score and three deliveries below the cover. Native scrolling and
+CSS motion respect reduced motion. See DESIGN.md and TEST_REPORT.md. Production
+build and 10 browser checks passed. Live Groq checks and hosting remain pending.

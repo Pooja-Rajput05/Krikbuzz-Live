@@ -1,9 +1,9 @@
 import { useMatchData } from '../../context/MatchContext'
 import { Chip } from './Score'
 
-export function Feed() {
+export function Feed({ limit = 320 }) {
   const { balls, match } = useMatchData()
-  const events = balls.filter(b => b.gameId === match.gameId).reverse()
+  const events = balls.filter(b => b.gameId === match.gameId).reverse().slice(0, limit)
   if (!events.length) return <p>Waiting for the first delivery…</p>
   return <ol className="scroll">{events.map(b => <li className="delivery" key={b.seq}>
     <span>{b.score.overs}</span><Chip ball={b}/>

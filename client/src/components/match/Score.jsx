@@ -5,7 +5,7 @@ export function Chip({ ball }) {
   return <span className={'chip ball' + outcome(ball)}>{outcome(ball)}</span>
 }
 
-export default function Score() {
+export function useScore() {
   const { match, balls, status } = useMatchData()
   const card = match.cards.at(-1)
   const last = balls.at(-1)
@@ -15,17 +15,26 @@ export default function Score() {
   const latest = last?.seq > match.seq ? last : match
   const recent = balls.filter(b => b.gameId === latest.gameId && b.innings === latest.innings).slice(-6)
   const result = last?.seq > match.seq ? last.result : match.result
+  return { score, team, recent, result, status, latest }
+}
+
+export default function Score() {
+  const { score, team, recent, result, status, latest } = useScore()
   return <section className="hero panel">
-    <div className="row"><small className="live">{status === 'Connected' ? '● LIVE' : status}</small>
-      <small>T20 · GAME {latest.gameId}</small></div>
-    <div className="teams"><b className="crest">M</b>Mumbai <i>vs</i> Chennai<b className="crest gold">C</b></div>
+    <div className="row">
+      <small className="live">{status === 'Connected' ? '● LIVE' : status}</small>
+      <small>T20 · Innings {latest.innings}</small>
+    </div>
     <div className="score" aria-live="polite" aria-atomic="true">
-      <span>{team}</span> {score.runs}/{score.wickets} <em>{score.overs} ov</em>
+      <span>{team}</span> <b key={latest.seq}>{score.runs}/{score.wickets}</b> <em>{score.overs} ov</em>
     </div>
-    <div className="rates">CRR <strong>{score.runRate?.toFixed(2) ?? '—'}</strong>
-      {score.target && <>Target <strong>{score.target}</strong> RRR <strong>{score.requiredRate?.toFixed(2) ?? '—'}</strong></>}
+    <div className="rates">
+      <span>vs {team === 'Mumbai' ? 'Chennai' : 'Mumbai'}</span>
+      <span>CRR <strong>{score.runRate?.toFixed(2) ?? '—'}</strong></span>
+      {score.target && <><span>Target <strong>{score.target}</strong></span>
+        <span>RRR <strong>{score.requiredRate?.toFixed(2) ?? '—'}</strong></span></>}
     </div>
-    <div className="recent"><small>LAST SIX</small>{recent.map(b => <Chip key={b.seq} ball={b} />)}</div>
+    <div className="recent"><small>Last six</small>{recent.map(b => <Chip key={b.seq} ball={b}/>)}</div>
     {result && <strong>{resultText(result)}</strong>}
   </section>
 }

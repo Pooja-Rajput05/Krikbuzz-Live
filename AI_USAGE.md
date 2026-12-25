@@ -77,3 +77,7 @@ connection remains unverified. No credential values included in documentation.
 25 December · Codex reviewed the challenge contract, reproduced and fixed a
 commentary timing bug, expanded replay, ranking and accessibility tests, ran
 a live Gemini spot check with synthetic data and prepared a local launcher.
+
+25 December · Codex implemented Redis fan-out, rate limiting and wicket
+notifications, ran local two-server load and simulated push tests, and
+documented configuration and operational limits.

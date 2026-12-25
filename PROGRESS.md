@@ -70,3 +70,9 @@ live capacity, hosting, final checks and submission remain pending.
 50-client replay and Gemini spot checks passed locally. See TEST_REPORT.md.
 Pending approval for deployment, then hosted load, incognito, quota and
 capacity checks. Confirm Atlas database casing matches the laptop (Krikbuzz).
+
+25 December · Phase 9 extension completed. Redis Pub/Sub, shared chat limits,
+single scheduled simulator and opt-in wicket push implemented. Build, 19 Node
+tests, 13 Chromium tests and two-instance load/reconnect passed. See README
+for server roles and VAPID configuration. Physical push delivery, production
+resources and deployment pending. Existing Windows downloads predate this change.

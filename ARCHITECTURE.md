@@ -43,7 +43,7 @@ simulator instance to avoid multiplying the delivery rate.
 
 ## WebSocket replay
 
-The simulator publishes after the transaction returns. The single Node process
+The simulator publishes after the transaction returns. Each Node process
 serializes each live ball once and shares it within its match room. A new fan
 buffers live events before reading the current committed sequence. An indexed
 cursor replays the missing range through that cutoff. The server skips duplicate
@@ -53,7 +53,24 @@ A gap forces reconnection. The browser must retain its last processed sequence.
 Replay pauses above 256 KiB queued for up to ten seconds. More than 512 pending
 live events or a send queue above 1 MiB triggers a reconnect. Every 30 seconds
 the server pings fans and terminates those that missed the previous pong.
-The in-memory hub only covers one server instance.
+With REDIS_URL, each local hub also publishes to a namespaced Redis channel.
+A process UUID suppresses echoes. A subscriber reconnect closes its existing
+sockets so clients replay durable MongoDB history. Chat, rankings, commentary
+and summaries use the same channel and refresh via HTTP on reconnect.
+Only the configured primary schedules simulation and AI jobs. A short Redis
+SET NX lease suppresses overlapping timer ticks. Administrative deliveries
+still run on demand. A Redis outage can pause scheduled ticks in cluster mode.
+Promoting a secondary requires stopping the old primary and changing its role.
+
+## Wicket notifications
+
+Only the instance committing a wicket triggers Web Push. A unique browser
+endpoint and atomic lastSeq update suppress duplicate attempts. The worker
+also tags notifications by match and sequence. At most ten sends per wicket
+run concurrently outside the simulator queue. Alerts expire after 60 seconds.
+Failures are best effort and 404/410 responses retire a subscription.
+The public match alert persists on this device until turned off or revoked.
+Protect subscription records as sensitive data.
 
 ## Predictions
 
@@ -70,8 +87,8 @@ Each message stores the authenticated account ID, display name at send time,
 match ID, text and timestamp. The match, timestamp and ID index supports recent
 history across demo loops. Only persisted messages reach the match room.
 Chat history is independent of ball sequence replay. The per-account sliding
-window runs in memory on one process and resets on restart. Multiple instances
-would require shared limits. Moderation belongs before the database insert.
+window runs locally in standalone mode. Cluster mode uses Redis TIME and an
+atomic sorted-set script with a ten-second expiry. Moderation belongs before the database insert.
 
 ## AI boundaries
 
@@ -116,6 +133,5 @@ expire history while clients rely on replay.
 At 100,000 fans the current scorecard refresh after every ball averages
 40,000 snapshot requests per second, with higher synchronized peaks. Socket
 buffers and bandwidth also grow with audience size. A scaled deployment would
-push scorecard changes, cache snapshots by sequence, elect a single simulator,
-and distribute committed events across gateways with shared rate limiting.
-The current build uses one instance and has been measured with 50 local clients.
+push scorecard changes, cache snapshots by sequence, automate primary failover
+and shard the gateways. Two local instances were measured with 50 clients.

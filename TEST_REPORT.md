@@ -104,3 +104,20 @@ result was refused, friendly chat returned 201, abuse returned 422 and the
 innings recap had three highlights. Automated suites isolate the provider.
 These measurements do not cover public hosting, Atlas latency or sustained
 Gemini quota. Redis multi-instance support and wicket push are absent.
+
+## Phase 9 extension · 25 December
+
+Production build passed. 19 Node tests and 13 Chromium tests passed.
+Redis 7.2.12 on loopback and an isolated MongoDB replica set ran with one
+simulator and two Node servers. After changing the secondary test port from
+4190 (blocked by Node fetch) to 4201, 25 clients per instance received all
+600 expected events for seq 4–15. Median 12 ms, p95 44 ms, worst 46 ms.
+Maximum ball interval 2504 ms. All 50 switched servers on reconnect,
+replayed 16 and 17, and received 18 live. The sixth chat request was limited
+across instances with moderation disabled for the isolated test.
+
+Push tests used temporary VAPID keys, real request encryption, mocked network
+delivery and a simulated Chromium push event. Verified opt-in, unsubscribe,
+duplicate suppression, invalid destination rejection and expiration cleanup.
+Real background delivery on a registered device remains unverified.
+Production npm audit reported zero known vulnerabilities.

@@ -172,3 +172,33 @@ The server leaderboard provides official totals. Hosted verification is pending.
   includes three ranked highlights selected from server-computed facts.
 
 Offline reload passed in Chromium. Live speech and sustained provider capacity remain unverified.
+
+## Optional two-instance setup
+
+Use the same MongoDB replica set, JWT secret, Redis URL and REDIS_PREFIX on
+both servers. Use a distinct prefix per environment. Use private Redis with
+TLS in production. Set SIMULATOR_ENABLED=true on exactly one server and false
+on the other. Give each a different PORT when sharing a host. Route HTTP and
+WebSocket upgrades to both. The simulator role has no automatic failover.
+Omit REDIS_URL for a standalone server.
+
+With a local test Redis running, use
+`TEST_REDIS_URL=redis://127.0.0.1:6379 npm run test:load` in a POSIX shell.
+Leave TEST_ORIGIN unset. This creates an isolated MongoDB replica set and
+splits 50 clients between ports 4189 and 4201, switching servers on reconnect.
+
+## Wicket alerts
+
+Generate a single pair privately with `npx web-push generate-vapid-keys`.
+Keep VAPID_PRIVATE_KEY in server secrets. Configure VAPID_PUBLIC_KEY and
+VAPID_SUBJECT (a real mailto contact or HTTPS address) on both instances.
+Use the same pair on restart. Never commit keys or log subscription endpoints.
+
+Run the built site on HTTPS or localhost, sign in and select Wicket alerts
+on the match page. The toggle appears when push is supported and configured.
+Grant permission only if desired. Toggle again to unsubscribe on this device.
+Alerts can continue after sign-out. On iOS use an installed Home Screen app.
+GET /api/matches/demo/push returns the public key. Authenticated POST to the
+same path accepts a PushSubscription JSON object or {enabled:false, endpoint}.
+For a device check, enable alerts, close the tab, wait for a wicket and tap
+the alert to reopen /match. Delivery depends on OS and browser support.

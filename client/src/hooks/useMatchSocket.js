@@ -49,6 +49,10 @@ export function useMatchSocket() {
         url.search = new URLSearchParams({ matchId: 'demo', since: cursor })
         socket = new WebSocket(url)
         const active = socket
+        // Commentary can beat the initial history request or a replayed ball.
+        const lines = new Map()
+        const withLine = ball => lines.has(ball.seq)
+          ? { ...ball, commentary: lines.get(ball.seq) } : ball
         active.onclose = event => {
           if (event.code === 1008) {
             cursor = undefined
@@ -66,7 +70,9 @@ export function useMatchSocket() {
           const valid = () => !stopped && active === socket
           const failed = () => { if (valid()) setIssue('Some match data could not load.') }
           api(demo + '/balls?since=' + since).then(data => {
-            if (valid()) setBalls(old => merge(old, data.balls, 'seq', 320))
+            if (!valid()) return
+            const history = data.balls.map(withLine)
+            setBalls(old => merge(old, history, 'seq', 320))
           }).catch(failed)
           api(demo + '/chat').then(data => {
             if (valid()) setMessages(old => merge(data.messages, old || [], '_id', 50))
@@ -86,12 +92,15 @@ export function useMatchSocket() {
           if (event.type === 'chat') setMessages(old => merge(old || [], [event.message], '_id', 50))
           if (event.type === 'leaderboard') setBoard(event)
           if (event.type === 'commentary') {
+            lines.set(event.seq, event.commentary)
+            if (lines.size > 320) lines.delete(lines.keys().next().value)
             setBalls(old => old.map(b => b.seq === event.seq ? { ...b, commentary: event.commentary } : b))
           }
           if (event.type !== 'ball' || event.seq <= cursor) return
           if (event.seq !== cursor + 1) return active.close()
           cursor = event.seq
-          setBalls(old => merge(old, [event], 'seq', 320))
+          const ball = withLine(event)
+          setBalls(old => merge(old, [ball], 'seq', 320))
           clearTimeout(refreshTimer)
           refreshTimer = setTimeout(() => snapshot().catch(() => active.close()), 60)
         }

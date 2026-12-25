@@ -39,3 +39,32 @@ test('voice transcript stays editable and failed requests are not spoken as answ
   await expect(page.getByText('Read answer')).toHaveCount(0)
   await expect(input).toHaveValue('How many fours?')
 })
+
+test('commentary arriving before history survives the initial load', async ({page}) => {
+  const ready = Promise.withResolvers()
+  const history = Promise.withResolvers()
+  await page.routeWebSocket('**/ws?**', socket => ready.resolve(socket))
+  await page.route('**/balls?since=*', async route => {
+    const response = await route.fetch()
+    const { balls } = await response.json()
+    const last = balls.at(-1)
+    if (!last) return route.fulfill({response})
+    const socket = await ready.promise
+    socket.send(JSON.stringify({ type:'commentary', seq:last.seq, commentary:'Early commentary line.' }))
+    await history.promise
+    await route.fulfill({response})
+  })
+  await page.addInitScript(() => {
+    const Native = window.WebSocket
+    window.WebSocket = class extends Native {
+      constructor(...args) {
+        super(...args)
+        this.addEventListener('message', () => { window.receivedEvent = true })
+      }
+    }
+  })
+  await page.goto('/match')
+  try { await page.waitForFunction(() => window.receivedEvent, null, {timeout:5000}) }
+  finally { history.resolve() }
+  await expect(page.getByText('Early commentary line.')).toBeVisible()
+})

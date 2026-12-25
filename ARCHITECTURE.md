@@ -1,8 +1,21 @@
 # Architecture
 
-```text
-React browser → Vite /api proxy (development) → Express → Mongoose → MongoDB
-React browser → Express (production assets and API)
+```mermaid
+flowchart LR
+  UI[React client] -->|HTTP| API[Express API]
+  API -->|Authenticated actions| DB[(MongoDB replica set)]
+  Timer[2.5 second timer] --> Queue[Delivery queue]
+  API -->|Admin simulation| Queue
+  Queue -->|Commit ball, score and predictions| DB
+  Queue -->|After commit| Hub[WebSocket rooms]
+  DB -->|Ordered replay| Hub
+  Hub -->|Live events| UI
+  DB --> Worker[Commentary and recap jobs]
+  Worker --> Groq
+  Worker -->|Persist text| DB
+  Worker --> Hub
+  API -->|Moderation and question classification| Groq
+  UI -->|Public scorecard only| Local[(IndexedDB)]
 ```
 
 One Node process serves the built client and API to keep production requests
@@ -92,3 +105,17 @@ A completed innings triggers asynchronous fact extraction from sequenced balls.
 Groq selects a lead and three distinct highlight indices. The server formats the
 recap from the selected facts. A unique match/game/innings index prevents duplicate
 records. Failed jobs retry three times. Startup revisits the last four innings.
+
+
+## Capacity and trade-offs
+
+At 2.5 seconds per delivery the demo stores about 34,560 balls daily.
+Provision for documents, indexes and commentary through 31 January. Do not
+expire history while clients rely on replay.
+
+At 100,000 fans the current scorecard refresh after every ball averages
+40,000 snapshot requests per second, with higher synchronized peaks. Socket
+buffers and bandwidth also grow with audience size. A scaled deployment would
+push scorecard changes, cache snapshots by sequence, elect a single simulator,
+and distribute committed events across gateways with shared rate limiting.
+The current build uses one instance and has been measured with 50 local clients.

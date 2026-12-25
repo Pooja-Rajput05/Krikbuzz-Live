@@ -59,3 +59,13 @@ coverage at 390 and 1366 pixels and match layouts at 320, 390, 768 and 1280.
 The browser fixture logged a local MongoDB connection refusal after the last
 test during shutdown. The existing backend and load suites were unchanged
 and were not rerun for this frontend revision.
+
+## Local follow-up · 24 December
+
+Production build and 10 Chromium tests passed. The previous fixture shutdown
+connection warning did not recur. The first Node run exposed a rounded 11-second
+Retry-After on a ten-second window. With integer milliseconds and exact boundary
+assertions, all 16 Node tests passed. The isolated restart run resumed after
+sequence 2. Fifty clients received sequences 4–15 in order (600/600), median
+15 ms, p95 25 ms, max 28 ms, max delivery interval 2503 ms. Groq responses were
+simulated. No live service acceptance or public deployment took place.

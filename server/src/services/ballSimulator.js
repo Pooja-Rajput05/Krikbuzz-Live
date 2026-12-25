@@ -27,6 +27,7 @@ export function simulate(matchId) {
 
 export async function startSimulator() {
   await initializeDemo()
+  let stopped = false, timer
   startCommentary()
   resumeSummaries().catch(() => console.warn("Summary recovery unavailable"))
   async function tick() {
@@ -36,8 +37,13 @@ export async function startSimulator() {
     } catch (error) {
       console.error('Demo delivery failed', error.code ?? error.name)
     } finally {
-      setTimeout(tick, Math.max(0, 2500 - (Date.now() - started)))
+      if (!stopped) timer = setTimeout(tick, Math.max(0, 2500 - (Date.now() - started)))
     }
   }
   void tick()
+  return async () => {
+    stopped = true
+    clearTimeout(timer)
+    await queue
+  }
 }

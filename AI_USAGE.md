@@ -63,3 +63,9 @@ The user selected the cream and forest-green editorial concept. Codex implemente
 the homepage, typography, responsive views and motion. OpenAI image generation
 produced the cricket cover art. It illustrates the sport and does not depict a
 live event. Score and delivery data continue to come from the simulator.
+
+## Local completion · 24 December
+
+Codex fixed chat retry timing, updated the retired Groq default to the provider's
+recommended replacement, revised local shutdown and documentation and ran local
+checks. No production credentials or real AI calls were used.

@@ -32,4 +32,5 @@ export function attachWebSocketServer(server) {
   }, 30000)
   heartbeat.unref()
   hub.once('close', () => clearInterval(heartbeat))
+  return hub
 }

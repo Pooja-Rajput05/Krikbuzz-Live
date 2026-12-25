@@ -14,7 +14,8 @@
     "start": "npm start -w server",
     "test": "node --test server/tests/helpers/suite.js",
     "test:browser": "playwright test",
-    "test:load": "node server/tests/websocket-load.js"
+    "test:load": "node server/tests/websocket-load.js",
+    "demo": "node server/tests/helpers/browser.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

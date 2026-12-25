@@ -2,7 +2,24 @@
 
 Mobile-first cricket match centre for the AccioJob challenge.
 
-## Local setup
+## Try the app locally without credentials
+
+Use Node 24 and run these commands at the repository root.
+
+```sh
+npm ci
+npm run build
+npm run demo
+```
+
+Open http://127.0.0.1:4188/match. This command starts a private local MongoDB
+replica set and creates a temporary signing key. The first start may download
+MongoDB 8.0.12. To use a local binary, set MONGOMS_SYSTEM_BINARY to its path.
+Register a fan at /signup. The local demo discards its users and scores on exit.
+It deliberately disables external AI calls, so chat submissions and Q&A return
+503. This is also the browser test fixture. Stop it before running Playwright.
+
+## Persistent setup
 
 Use Node.js 24 and npm. Run these commands from the repository root.
 
@@ -21,7 +38,16 @@ For a single server, run `npm run build` followed by `npm start`.
 
 ## Feature status
 
-Phase 1 includes the React shell and `GET /api/health` returning `{"status":"ok"}`.
+| Area | Status |
+| --- | --- |
+| Accounts, server-side roles, T20 engine, reconnect replay, predictions and leaderboard | Implemented with local integration coverage |
+| Chat, moderation, commentary, grounded Q&A and innings recaps | Implemented with provider fixtures. Live Groq checks pending |
+| Mobile and desktop layouts, offline scorecard | Verified in local Chromium |
+| Voice questions and answer playback | Editable transcription tested with a synthetic input. Hardware checks pending |
+| Public URL, evaluator accounts and uptime | Pending deployment |
+
+`GET /api/health` returns `{"status":"ok"}`. Verify the sequence in
+`GET /api/matches` advances before treating a deployment as live.
 
 ## AI usage log
 
@@ -98,7 +124,7 @@ duplicates. Reload history on reconnect. Moderation requires Groq.
 ## Groq configuration
 
 Set GROQ_API_KEY privately in server/.env. GROQ_MODEL defaults to
-llama-3.1-8b-instant and must support JSON object output. Verify availability
+openai/gpt-oss-20b and must support JSON object output. Verify availability
 and account limits at https://console.groq.com/settings/limits before deployment.
 Chat text, questions and delivery details are sent to Groq for processing.
 Blocked chat returns 422. Missing credentials or invalid provider responses
@@ -108,6 +134,10 @@ POST /api/matches/demo/ask with JSON `{"question":"Who is the top scorer?"}`
 returns an answer string under the answer key. Supported topics include match
 leaders, total fours or sixes, score, target, rates and the last completed over
 of the current innings. Unsupported questions receive a refusal.
+
+Capacity warning. The [Groq published free tier](https://console.groq.com/docs/rate-limits)
+listed 100 requests per day for openai/gpt-oss-20b on 24 December. This cannot
+cover a continuous match. Verify the actual organization limits before launch.
 
 COMMENTARY_BATCH_SIZE accepts 1–12 and defaults to 4. At 2.5 seconds per
 delivery expect about 8,640 commentary requests daily for full batches of four,

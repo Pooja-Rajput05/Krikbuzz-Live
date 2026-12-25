@@ -1,3 +1,4 @@
+import { relay, connectBus } from './redisBus.js'
 import WebSocket from 'ws'
 
 const rooms = new Map()
@@ -27,7 +28,7 @@ export function sendBall(fan, seq, message) {
   fan.last = seq
 }
 
-export function broadcastBall(ball) {
+function sendBallEvent(ball) {
   const room = rooms.get(ball.matchId)
   if (!room) return
   const message = JSON.stringify(ball)
@@ -42,7 +43,7 @@ export function broadcastBall(ball) {
   }
 }
 
-export function broadcastLeaderboard(board, seq) {
+function sendLeaderboardEvent(board, seq) {
   const room = rooms.get(board.matchId)
   if (!room) return
   const message = JSON.stringify({ type: 'leaderboard', ...board, throughSeq: seq })
@@ -56,7 +57,7 @@ export function broadcastLeaderboard(board, seq) {
   }
 }
 
-export function broadcastChat(message) {
+function sendChatEvent(message) {
   const room = rooms.get(message.matchId)
   if (!room) return
   const payload = JSON.stringify({ type: 'chat', matchId: message.matchId, message })
@@ -68,7 +69,7 @@ export function broadcastChat(message) {
   }
 }
 
-export function broadcastCommentary(matchId, seq, commentary) {
+function sendCommentaryEvent(matchId, seq, commentary) {
   const room = rooms.get(matchId)
   if (!room) return
   const payload = JSON.stringify({ type: 'commentary', matchId, seq, commentary })
@@ -81,7 +82,7 @@ export function broadcastCommentary(matchId, seq, commentary) {
   }
 }
 
-export function broadcastSummary(summary) {
+function sendSummaryEvent(summary) {
   const payload = JSON.stringify({ type: 'summary', summary })
   for (const { socket } of rooms.get(summary.matchId) ?? []) {
     if (socket.readyState === WebSocket.OPEN && socket.bufferedAmount < 1024 * 1024) {
@@ -90,4 +91,28 @@ export function broadcastSummary(summary) {
       })
     }
   }
+}
+
+const handlers = {
+  ball: sendBallEvent, leaderboard: sendLeaderboardEvent, chat: sendChatEvent,
+  commentary: sendCommentaryEvent, summary: sendSummaryEvent
+}
+
+function broadcast(kind, ...args) {
+  handlers[kind](...args)
+  relay(kind, args)
+}
+
+export const broadcastBall = ball => broadcast('ball', ball)
+export const broadcastLeaderboard = (board, seq) => broadcast('leaderboard', board, seq)
+export const broadcastChat = message => broadcast('chat', message)
+export const broadcastCommentary = (id, seq, text) => broadcast('commentary', id, seq, text)
+export const broadcastSummary = summary => broadcast('summary', summary)
+
+export function startBus() {
+  return connectBus((kind, args) => handlers[kind](...args), () => {
+    for (const room of rooms.values()) {
+      for (const fan of room) fan.socket.close(1013, 'Resume after Redis reconnect')
+    }
+  })
 }

@@ -7,10 +7,15 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 
 const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:4189'
-let db, child
+const peer = !process.env.TEST_ORIGIN && process.env.TEST_REDIS_URL ? 'http://127.0.0.1:4201' : null
+if (peer) {
+  process.env.REDIS_URL = process.env.TEST_REDIS_URL
+  process.env.REDIS_PREFIX = 'test:' + process.pid
+} else delete process.env.REDIS_URL
+let db, child, secondary
 async function start() {
   child = spawn(process.execPath, ['server/src/server.js'], {
-    env: { ...process.env, PORT: '4189' }, stdio: ['ignore','pipe','inherit']
+    env: { ...process.env, PORT: '4189', HOST: '127.0.0.1', SIMULATOR_ENABLED:'true' }, stdio: ['ignore','pipe','inherit']
   })
   for (let i=0;i<150;i++) {
     if (child.exitCode !== null) throw new Error('Test server exited')
@@ -34,7 +39,20 @@ try {
   await measure()
 } finally {
   await stop()
+  if (secondary?.exitCode === null) {
+    const closed = once(secondary, 'exit')
+    secondary.kill()
+    await closed
+  }
   await db?.stop()
+}
+
+async function assertReady(url) {
+  for (let i=0; i<100; i++) {
+    if (await fetch(url + '/api/health').then(r => r.ok).catch(() => false)) return
+    await delay(100)
+  }
+  throw new Error('Secondary startup timed out')
 }
 
 async function measure() {
@@ -48,14 +66,22 @@ async function measure() {
     const last = await client.db().collection('matches').findOne({_id:'demo'})
     await client.close()
     await start()
+    if (peer) {
+      secondary = spawn(process.execPath, ['server/src/server.js'], {
+        env: { ...process.env, PORT:'4201', HOST:'127.0.0.1', SIMULATOR_ENABLED:'false' },
+        stdio: ['ignore','inherit','inherit']
+      })
+      await assertReady(peer)
+    }
     const deadline = Date.now() + 8000
     while (await head() === last.seq && Date.now() < deadline) await delay(100)
     assert.equal(await head(),last.seq + 1)
     console.log('Restart resumed after',last.seq)
   }
   const startSeq = await head()
-  const connect = since => {
-    const socket = new WebSocket(origin.replace(/^http/, 'ws') + '/ws?matchId=demo&since=' + since)
+  const connect = (since, index) => {
+    const endpoint = peer && index % 2 ? peer : origin
+    const socket = new WebSocket(endpoint.replace(/^http/, 'ws') + '/ws?matchId=demo&since=' + since)
     const events = []
     socket.on('message', raw => {
       const event = JSON.parse(raw)
@@ -63,8 +89,22 @@ async function measure() {
     })
     return { socket, events }
   }
-  const clients = Array.from({ length: 50 }, () => connect(startSeq))
+  const clients = Array.from({ length: 50 }, (_, i) => connect(startSeq, i))
   try {
+    if (peer) {
+      const post = (url, path, body, token) => fetch(url + '/api/' + path, {
+        method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + token},
+        body: JSON.stringify(body)
+      })
+      const {token} = await (await post(origin, 'auth/signup', {
+        name:'Test', email:'rate@example.org', password:'example-local-only'
+      })).json()
+      // No provider credentials in the fixture. The sixth request must stop before moderation.
+      for (let i=0; i<6; i++) {
+        const res = await post(i % 2 ? peer : origin, 'matches/demo/chat', {text:'Good shot'}, token)
+        assert.equal(res.status, i === 5 ? 429 : 503)
+      }
+    }
     const deadline = Date.now() + 65000
     while (clients.some(c => c.events.length < 12) && Date.now() < deadline) await delay(100)
     const end = await head()
@@ -81,7 +121,7 @@ async function measure() {
     }
     times.sort((a,b) => a-b)
     const intervals = balls.slice(1).map((b,i) => Date.parse(b.timestamp) - Date.parse(balls[i].timestamp))
-    console.log({ clients: clients.length, startSeq, end, received: times.length, min: times[0],
+    console.log({ instances: peer ? 2 : 1, clients: clients.length, startSeq, end, received: times.length, min: times[0],
       median: times[Math.floor(times.length/2)], p95: times[Math.ceil(times.length*.95)-1],
       max: times.at(-1), maxInterval: Math.max(...intervals) })
     assert.ok(times[0] >= 0 && times.at(-1) < 1000)
@@ -94,7 +134,7 @@ async function measure() {
     const cutoff = await head()
     assert.ok(cutoff >= end + 2)
     const sequence = Array.from({length: cutoff - end + 1}, (_, i) => end + i + 1)
-    for (let i = 0; i < clients.length; i++) clients[i] = connect(end)
+    for (let i = 0; i < clients.length; i++) clients[i] = connect(end, i + 1)
     while (clients.some(c => c.events.length < sequence.length) && Date.now() < timeout) await delay(50)
     for (const { events } of clients) {
       assert.deepEqual(events.map(e => e.seq), sequence)

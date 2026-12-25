@@ -1,3 +1,4 @@
+import { claimTick } from '../websocket/redisBus.js'
 import { queueSummary, resumeSummaries } from './ai/inningsSummaryService.js'
 import { startCommentary } from './ai/commentaryService.js'
 import { getLeaderboard } from './leaderboardService.js'
@@ -33,7 +34,7 @@ export async function startSimulator() {
   async function tick() {
     const started = Date.now()
     try {
-      await simulate('demo')
+      if (await claimTick()) await simulate('demo')
     } catch (error) {
       console.error('Demo delivery failed', error.code ?? error.name)
     } finally {

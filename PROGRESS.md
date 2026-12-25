@@ -59,3 +59,8 @@ request. See TEST_REPORT.md for local results. Next step after user approval
 is private Atlas and Groq configuration plus a generated production JWT secret.
 Confirm sufficient AI quota before enabling the simulator against Groq. Public
 hosting, test logins, live verification and submission remain pending.
+
+Gemini replaces Groq. Live spot checks and 17 local tests recorded in TEST_REPORT.md.
+Cloud MongoDB secret is present but the driver cannot parse the runtime value.
+Verify the private URI and SRV resolution before Atlas testing. Production JWT,
+live capacity, hosting, final checks and submission remain pending.

@@ -41,7 +41,7 @@ For a single server, run `npm run build` followed by `npm start`.
 | Area | Status |
 | --- | --- |
 | Accounts, server-side roles, T20 engine, reconnect replay, predictions and leaderboard | Implemented with local integration coverage |
-| Chat, moderation, commentary, grounded Q&A and innings recaps | Implemented with provider fixtures. Live Groq checks pending |
+| Chat, moderation, commentary, grounded Q&A and innings recaps | Implemented. See TEST_REPORT.md for live checks |
 | Mobile and desktop layouts, offline scorecard | Verified in local Chromium |
 | Voice questions and answer playback | Editable transcription tested with a synthetic input. Hardware checks pending |
 | Public URL, evaluator accounts and uptime | Pending deployment |
@@ -119,14 +119,14 @@ seconds across matches. HTTP 429 includes Retry-After in seconds.
 
 GET /api/matches/demo/chat returns the latest 50 messages oldest first in
 `messages`. Merge WebSocket events of type `chat` using message._id to avoid
-duplicates. Reload history on reconnect. Moderation requires Groq.
+duplicates. Reload history on reconnect. Moderation requires Gemini.
 
-## Groq configuration
+## Gemini configuration
 
-Set GROQ_API_KEY privately in server/.env. GROQ_MODEL defaults to
-openai/gpt-oss-20b and must support JSON object output. Verify availability
-and account limits at https://console.groq.com/settings/limits before deployment.
-Chat text, questions and delivery details are sent to Groq for processing.
+Set GEMINI_API_KEY privately in server/.env. GEMINI_MODEL defaults to
+gemini-3.1-flash-lite and must support JSON object output. Verify availability
+and account limits at https://ai.google.dev/gemini-api/docs/rate-limits before deployment.
+Chat text, questions and delivery details are sent to Gemini for processing.
 Blocked chat returns 422. Missing credentials or invalid provider responses
 disable posting and Q&A with HTTP 503. The ball simulator remains independent.
 
@@ -135,9 +135,8 @@ returns an answer string under the answer key. Supported topics include match
 leaders, total fours or sixes, score, target, rates and the last completed over
 of the current innings. Unsupported questions receive a refusal.
 
-Capacity warning. The [Groq published free tier](https://console.groq.com/docs/rate-limits)
-listed 100 requests per day for openai/gpt-oss-20b on 24 December. This cannot
-cover a continuous match. Verify the actual organization limits before launch.
+Check project quotas in AI Studio before continuous operation. In a managed
+network with an HTTPS proxy, use NODE_USE_ENV_PROXY=1 on Node 24.5+.
 
 COMMENTARY_BATCH_SIZE accepts 1–12 and defaults to 4. At 2.5 seconds per
 delivery expect about 8,640 commentary requests daily for full batches of four,
@@ -168,8 +167,8 @@ The server leaderboard provides official totals. Hosted verification is pending.
   last public scorecard saved in IndexedDB, including the device save time.
   Browser storage eviction can remove this copy. The development server does
   not enable offline app caching.
-- With Groq configured, GET /api/matches/demo/summaries returns up to four
+- With Gemini configured, GET /api/matches/demo/summaries returns up to four
   recent recaps. Live summary events contain a summary object. Each recap
   includes three ranked highlights selected from server-computed facts.
 
-Offline reload passed in Chromium. Live speech and Groq checks remain pending.
+Offline reload passed in Chromium. Live speech and sustained provider capacity remain unverified.

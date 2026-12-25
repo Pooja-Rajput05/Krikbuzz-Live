@@ -11,10 +11,10 @@ flowchart LR
   DB -->|Ordered replay| Hub
   Hub -->|Live events| UI
   DB --> Worker[Commentary and recap jobs]
-  Worker --> Groq
+  Worker --> Gemini
   Worker -->|Persist text| DB
   Worker --> Hub
-  API -->|Moderation and question classification| Groq
+  API -->|Moderation and question classification| Gemini
   UI -->|Public scorecard only| Local[(IndexedDB)]
 ```
 
@@ -102,7 +102,7 @@ Workbox precaches build assets and excludes API and socket navigation fallbacks.
 IndexedDB stores one demo scorecard. The online event remounts the live session.
 
 A completed innings triggers asynchronous fact extraction from sequenced balls.
-Groq selects a lead and three distinct highlight indices. The server formats the
+Gemini selects a lead and three distinct highlight indices. The server formats the
 recap from the selected facts. A unique match/game/innings index prevents duplicate
 records. Failed jobs retry three times. Startup revisits the last four innings.
 

@@ -69,3 +69,7 @@ live event. Score and delivery data continue to come from the simulator.
 Codex fixed chat retry timing, updated the retired Groq default to the provider's
 recommended replacement, revised local shutdown and documentation and ran local
 checks. No production credentials or real AI calls were used.
+
+Codex migrated the server from Groq to Gemini, checked synthetic match data
+with live Gemini, added a bounded retry and tested local persistence. Atlas
+connection remains unverified. No credential values included in documentation.

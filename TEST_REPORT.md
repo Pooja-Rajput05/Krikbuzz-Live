@@ -69,3 +69,14 @@ assertions, all 16 Node tests passed. The isolated restart run resumed after
 sequence 2. Fifty clients received sequences 4–15 in order (600/600), median
 15 ms, p95 25 ms, max 28 ms, max delivery interval 2503 ms. Groq responses were
 simulated. No live service acceptance or public deployment took place.
+
+## Gemini migration
+
+17 Node tests passed with isolated MongoDB, including a bounded 503 retry.
+Live Gemini checks used synthetic deliveries on a temporary replica set. The
+initial run had a timeout and failed the leader check. With minimal reasoning,
+the leader was correctly returned as Aarav with 11 runs, four commentary lines
+were stored and abusive chat was rejected. Friendly chat passed separately,
+including after the retry change. A transient 503 occurred during the checks.
+Atlas ping stopped at MongoParseError before authentication. The cluster SRV
+lookup also returned ENOTFOUND here. No hosted checks or quota test performed.

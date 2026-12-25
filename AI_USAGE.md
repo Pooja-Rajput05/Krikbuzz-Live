@@ -73,3 +73,7 @@ checks. No production credentials or real AI calls were used.
 Codex migrated the server from Groq to Gemini, checked synthetic match data
 with live Gemini, added a bounded retry and tested local persistence. Atlas
 connection remains unverified. No credential values included in documentation.
+
+25 December · Codex reviewed the challenge contract, reproduced and fixed a
+commentary timing bug, expanded replay, ranking and accessibility tests, ran
+a live Gemini spot check with synthetic data and prepared a local launcher.

@@ -80,3 +80,27 @@ were stored and abusive chat was rejected. Friendly chat passed separately,
 including after the retry change. A transient 503 occurred during the checks.
 Atlas ping stopped at MongoParseError before authentication. The cluster SRV
 lookup also returned ENOTFOUND here. No hosted checks or quota test performed.
+
+## 25 December · Local challenge review
+
+Ran the production build, npm test (18/18), npm run test:browser (12/12)
+and npm run test:load against an isolated replica set. Production npm audit
+reported zero known vulnerabilities. The browser regression failed before
+the fix when commentary preceded ball history. It passed after buffering
+lines by sequence. Chromium checks include keyboard focus, pressed state,
+score announcements in markup, mobile layouts and offline scorecard reload.
+No physical microphone or screen reader was exercised.
+
+Initial load run delivered 600/600 updates with 58 ms maximum. The expanded
+test initially had a variable reference error. After correction, restart
+resumed after seq 2. All 50 sockets got seq 4–15 (600/600), median 12 ms,
+p95 23 ms, max 30 ms from event timestamps, max ball interval 2509 ms.
+All disconnected at 15, recovered 16 and 17, then received 18 live.
+A separate test matched the settled WebSocket leaderboard to the HTTP response.
+
+Live Gemini spot checks used synthetic deliveries on local MongoDB. Four
+deliveries received four lines. Top scorer was Aarav with 11 runs, a future
+result was refused, friendly chat returned 201, abuse returned 422 and the
+innings recap had three highlights. Automated suites isolate the provider.
+These measurements do not cover public hosting, Atlas latency or sustained
+Gemini quota. Redis multi-instance support and wicket push are absent.

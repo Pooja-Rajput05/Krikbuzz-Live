@@ -64,3 +64,9 @@ Gemini replaces Groq. Live spot checks and 17 local tests recorded in TEST_REPOR
 Cloud MongoDB secret is present but the driver cannot parse the runtime value.
 Verify the private URI and SRV resolution before Atlas testing. Production JWT,
 live capacity, hosting, final checks and submission remain pending.
+
+25 December · Local M1–M7 review complete. Fixed early commentary loss.
+18 Node and 12 browser checks passed, including offline and keyboard checks.
+50-client replay and Gemini spot checks passed locally. See TEST_REPORT.md.
+Pending approval for deployment, then hosted load, incognito, quota and
+capacity checks. Confirm Atlas database casing matches the laptop (Krikbuzz).

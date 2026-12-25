@@ -68,3 +68,21 @@ test('commentary arriving before history survives the initial load', async ({pag
   finally { history.resolve() }
   await expect(page.getByText('Early commentary line.')).toBeVisible()
 })
+
+test('keyboard navigation exposes the selected match view and named controls', async ({page}) => {
+  await page.goto('/match')
+  const views = page.getByRole('group', {name:'Match views'})
+  const feed = views.getByRole('button', {name:'Feed'})
+  await expect(feed).toHaveAttribute('aria-pressed', 'true')
+  await feed.focus()
+  for (const name of ['Scorecard','Chat','Ask AI']) {
+    await page.keyboard.press('Tab')
+    const button = views.getByRole('button', {name})
+    await expect(button).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(button).toHaveAttribute('aria-pressed','true')
+    await expect(feed).toHaveAttribute('aria-pressed','false')
+  }
+  await expect(page.getByRole('textbox',{name:'Match question'})).toBeVisible()
+  await expect(page.locator('.score')).toHaveAttribute('aria-live','polite')
+})

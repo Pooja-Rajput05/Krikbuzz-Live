@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
           { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,webp,png,webmanifest}'], navigateFallbackDenylist: [/^\/api/, /^\/ws/] }
+      workbox: { importScripts: ['/wicket-alerts.js'], globPatterns: ['**/*.{js,css,html,webp,png,webmanifest}'], navigateFallbackDenylist: [/^\/api/, /^\/ws/] }
     })],
     server: { proxy: {
       '/api': 'http://127.0.0.1:' + (PORT || 3000),

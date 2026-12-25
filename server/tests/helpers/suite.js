@@ -12,6 +12,6 @@ beforeEach(async () => {
   for (const model of Object.values(mongoose.models)) await model.deleteMany({})
   await initializeDemo()
 })
-for (const name of ['cricketEngine','auth','security','matches','predictions','leaderboard','chat','ai','websocket']) {
+for (const name of ['cricketEngine','auth','security','matches','predictions','leaderboard','chat','ai','websocket','push']) {
   await import('../' + name + '.test.js')
 }

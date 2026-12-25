@@ -1,3 +1,4 @@
+import WicketAlerts from './WicketAlerts'
 import { useMatchData } from '../../context/MatchContext'
 import { outcome, resultText } from '../../utils/cricket'
 
@@ -36,5 +37,6 @@ export default function Score() {
     </div>
     <div className="recent"><small>Last six</small>{recent.map(b => <Chip key={b.seq} ball={b}/>)}</div>
     {result && <strong>{resultText(result)}</strong>}
+    <WicketAlerts/>
   </section>
 }

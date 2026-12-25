@@ -29,7 +29,7 @@ export async function generateBatch() {
 }
 
 export function startCommentary() {
-  if (!process.env.GROQ_API_KEY) return
+  if (!process.env.GEMINI_API_KEY) return
   let failures = 0
   async function processQueue() {
     let wait

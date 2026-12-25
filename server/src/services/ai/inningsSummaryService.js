@@ -54,7 +54,7 @@ async function generate(end) {
 
 const pending = new Set()
 export function queueSummary(end) {
-  if (!process.env.GROQ_API_KEY || !end?.inningsComplete || pending.has(end.seq)) return
+  if (!process.env.GEMINI_API_KEY || !end?.inningsComplete || pending.has(end.seq)) return
   pending.add(end.seq)
   async function attempt(retry) {
     try {
@@ -72,7 +72,7 @@ export function queueSummary(end) {
 }
 
 export async function resumeSummaries() {
-  if (!process.env.GROQ_API_KEY) return
+  if (!process.env.GEMINI_API_KEY) return
   await InningsSummary.init()
   const recent = await Ball.find({ matchId: 'demo', inningsComplete: true }).sort({ seq: -1 }).limit(4).lean()
   recent.forEach(queueSummary)

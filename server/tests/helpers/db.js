@@ -7,6 +7,6 @@ export async function database() {
   })
   process.env.MONGODB_URI = db.getUri('test')
   process.env.JWT_SECRET = randomBytes(32).toString('hex')
-  delete process.env.GROQ_API_KEY
+  delete process.env.GEMINI_API_KEY
   return db
 }

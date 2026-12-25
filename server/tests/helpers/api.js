@@ -9,8 +9,8 @@ export async function account(name = 'Fan', role = 'fan') {
   return 'Bearer ' + generateToken(user.id)
 }
 export function provider(t, value) {
-  process.env.GROQ_API_KEY = 'fixture'
-  t.after(() => { delete process.env.GROQ_API_KEY })
+  process.env.GEMINI_API_KEY = 'fixture'
+  t.after(() => { delete process.env.GEMINI_API_KEY })
   t.mock.method(globalThis, 'fetch', async (_, options) => {
     const content = JSON.stringify(typeof value === 'function' ? value(JSON.parse(options.body)) : value)
     return Response.json({ choices: [{ message: { content } }] })

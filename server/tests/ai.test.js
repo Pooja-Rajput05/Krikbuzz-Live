@@ -50,8 +50,8 @@ test('stalled commentary does not prevent new delivery commits',async t=>{
   for(let i=0;i<4;i++) await recordDelivery('demo',1)
   const pending = Promise.withResolvers()
   const started = Promise.withResolvers()
-  process.env.GROQ_API_KEY = 'fixture'
-  t.after(()=>{delete process.env.GROQ_API_KEY})
+  process.env.GEMINI_API_KEY = 'fixture'
+  t.after(()=>{delete process.env.GEMINI_API_KEY})
   t.mock.method(globalThis,'fetch',()=>{
     started.resolve()
     return pending.promise

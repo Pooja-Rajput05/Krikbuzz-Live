@@ -54,15 +54,16 @@ async function measure() {
     console.log('Restart resumed after',last.seq)
   }
   const startSeq = await head()
-  const clients = Array.from({ length: 50 }, () => {
-    const socket = new WebSocket(origin.replace(/^http/, 'ws') + '/ws?matchId=demo&since=' + startSeq)
+  const connect = since => {
+    const socket = new WebSocket(origin.replace(/^http/, 'ws') + '/ws?matchId=demo&since=' + since)
     const events = []
     socket.on('message', raw => {
       const event = JSON.parse(raw)
       if (event.type === 'ball') events.push({ seq: event.seq, ms: Date.now() - Date.parse(event.timestamp) })
     })
     return { socket, events }
-  })
+  }
+  const clients = Array.from({ length: 50 }, () => connect(startSeq))
   try {
     const deadline = Date.now() + 65000
     while (clients.some(c => c.events.length < 12) && Date.now() < deadline) await delay(100)
@@ -71,6 +72,7 @@ async function measure() {
     const { balls } = await json('/demo/balls?since=' + startSeq)
     const expected = balls.filter(b => b.seq <= end).map(b => b.seq)
     assert.ok(expected.length >= 12)
+    assert.deepEqual(expected, Array.from({length: end - startSeq}, (_, i) => startSeq + i + 1))
     const times = []
     for (const { events } of clients) {
       const received = events.filter(e => e.seq <= end)
@@ -84,6 +86,21 @@ async function measure() {
       max: times.at(-1), maxInterval: Math.max(...intervals) })
     assert.ok(times[0] >= 0 && times.at(-1) < 1000)
     assert.ok(Math.max(...intervals) <= 3000)
+
+    // Drop all connections, miss two deliveries, then verify replay and live handoff.
+    for (const client of clients) client.socket.terminate()
+    const timeout = Date.now() + 15000
+    while (await head() < end + 2 && Date.now() < timeout) await delay(150)
+    const cutoff = await head()
+    assert.ok(cutoff >= end + 2)
+    const sequence = Array.from({length: cutoff - end + 1}, (_, i) => end + i + 1)
+    for (let i = 0; i < clients.length; i++) clients[i] = connect(end)
+    while (clients.some(c => c.events.length < sequence.length) && Date.now() < timeout) await delay(50)
+    for (const { events } of clients) {
+      assert.deepEqual(events.map(e => e.seq), sequence)
+      assert.ok(events.at(-1).ms < 1000)
+    }
+    console.log('Ordered replay through', cutoff, 'and next live delivery for all', clients.length, 'clients')
   } finally {
     clients.forEach(c => c.socket.terminate())
   }

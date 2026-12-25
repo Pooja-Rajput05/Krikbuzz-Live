@@ -65,3 +65,13 @@ test('stalled commentary does not prevent new delivery commits',async t=>{
   const {body} = await api.get(demo+'/balls?since=0')
   assert.ok(body.balls.every(ball=>!ball.commentary))
 })
+
+test('Gemini retries an unavailable service once within the same deadline', async t => {
+  const { moderate } = await import('../src/services/ai/moderationService.js')
+  process.env.GEMINI_API_KEY = 'fixture'
+  t.after(() => { delete process.env.GEMINI_API_KEY })
+  const calls = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 503 }))
+  await assert.rejects(moderate('Good over'), /HTTP 503/)
+  assert.equal(calls.mock.callCount(), 2)
+  assert.equal(calls.mock.calls[0].arguments[1].signal, calls.mock.calls[1].arguments[1].signal)
+})

@@ -2,7 +2,7 @@ export async function askJSON(instruction, data, schema, maxTokens = 100) {
   const key = process.env.GEMINI_API_KEY
   if (!key) throw new Error('Gemini unavailable')
   const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite'
-  const response = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
+  const options = {
     method: 'POST',
     redirect: 'error',
     signal: AbortSignal.timeout(8000),
@@ -18,7 +18,15 @@ export async function askJSON(instruction, data, schema, maxTokens = 100) {
         { role: 'user', content: JSON.stringify(data) }
       ]
     })
-  })
+  }
+  const url = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
+  let response = await fetch(url, options)
+  if (response.status === 503) {
+    await response.body?.cancel()
+    await new Promise(resolve => setTimeout(resolve, 500))
+    // Reuse the original deadline so retries cannot double the latency budget.
+    response = await fetch(url, options)
+  }
   if (!response.ok) throw new Error('Gemini HTTP ' + response.status)
   const body = await response.json()
   return schema.parse(JSON.parse(body.choices[0].message.content))

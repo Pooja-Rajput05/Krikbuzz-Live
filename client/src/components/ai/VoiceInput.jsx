@@ -17,6 +17,6 @@ export default function VoiceInput({ onText, answer, busy }) {
       {answer && window.speechSynthesis && <button disabled={listening} onClick={speak}><Volume2/>Read answer</button>}
     </div>
     <p role="status">{error || (listening ? 'Listening… Review the text before sending.' :
-      !supported ? 'Voice input unavailable in this browser. Type below.' : '')}</p>
+      !supported ? 'Voice input unavailable in this browser. Type above.' : '')}</p>
   </div>
 }

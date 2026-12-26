@@ -85,3 +85,7 @@ documented configuration and operational limits.
 26 December · Codex redesigned the landing and account pages, added theme
 persistence, navigation and footer shortcuts, reviewed responsive screenshots
 and extended Chromium tests for the new controls and routing.
+
+26 December · Codex restyled fan messages and match Q&A, verified two real
+Gemini answers and a moderated chat post in the private preview, and checked
+the narrow mobile layout.

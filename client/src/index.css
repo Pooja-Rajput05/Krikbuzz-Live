@@ -86,7 +86,7 @@ small {color:var(--muted)}
 .tabs [aria-pressed=true] {border-color:var(--green); color:var(--green)}
 .scroll {max-height:65svh; overflow:auto; scrollbar-width:thin}
 .delivery,.rank {display:grid; grid-template-columns:40px 32px 1fr auto; gap:14px; align-items:center; padding:18px 0; font-size:15px}
-.delivery,.chat>div,.answer,tr {border-bottom:1px solid var(--line)}
+.delivery,tr {border-bottom:1px solid var(--line)}
 .delivery:first-child {padding-top:5px}
 .delivery>span:first-child {color:var(--muted)}
 .delivery strong {font:700 19px var(--serif)}
@@ -99,8 +99,6 @@ small {color:var(--muted)}
 .podium>div:first-child {background:#19523d; color:white; padding-top:44px; order:1}
 .podium>div:first-child small {color:white}
 .podium>div:nth-child(3) {order:2; padding-top:14px}
-.chat {height:340px}
-.chat>div,.answer {padding:14px 0}
 time {margin-left:10px; font-size:12px}
 table {width:100%; font-size:15px; text-align:right}
 td,th {padding:10px 4px}
@@ -129,7 +127,6 @@ td:first-child,th:first-child {text-align:left}
   h2 {font-size:26px}
   .scroll {max-height:none; overflow:visible}
   .details ol.scroll {max-height:62svh; overflow:auto}
-  .chat {height:42svh; overflow:auto}
   html {scroll-padding:210px 0 95px}
 }
 @media(max-height:600px) { .hero {position:static} }
@@ -141,8 +138,8 @@ td:first-child,th:first-child {text-align:left}
   @keyframes enter {from {opacity:0;transform:translateY(10px)}}
   @keyframes update {from {opacity:.7;transform:translateY(3px)}}
   @keyframes focus-cover {from {transform:scale(1.045)}}
-  .intro,.auth,.centre,.narrow,.details>div:not([hidden]),.answer:first-child {animation:enter .38s ease-out}
-  .score b,.numbers b,.delivery:first-child,.recent .chip:last-child,.chat>div:last-child {animation:update .22s ease-out}
+  .intro,.auth,.centre,.narrow,.details>div:not([hidden]) {animation:enter .38s ease-out}
+  .score b,.numbers b,.delivery:first-child,.recent .chip:last-child {animation:update .22s ease-out}
   .cover img {animation:focus-cover .85s ease-out}
 }
 
@@ -336,4 +333,57 @@ footer button:hover:not(:disabled) {color:#0b2a21}
     @keyframes rise {from {opacity:.25;translate:0 24px} to {opacity:1;translate:0 0}}
     .reveal,.tools>a,.sideplays {animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
   }
+}
+
+/* Match conversations */
+.conversation {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.threadTitle,.reply,.fanLine,.byline,.prompts {display:flex;align-items:center;gap:11px}
+.threadTitle>svg,.reply>svg,.fanLine>span,.welcome svg {background:var(--tint);color:var(--green);border-radius:50%;width:36px;height:36px;padding:9px;flex:none}
+.threadTitle h2 {font-size:23px}
+.threadTitle p,.welcome p,.composer p {font-size:14px;margin-top:4px}
+.threadTitle a {text-decoration:underline;text-underline-offset:3px}
+.thread {height:clamp(225px,35svh,420px);overflow:auto;padding:6px 10px 6px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overflow-wrap:anywhere}
+.thread[aria-label="Fan messages"] {height:clamp(270px,43svh,500px)}
+.welcome {height:100%;display:grid;justify-items:center;text-align:center;align-content:center}
+.welcome svg {width:48px;height:48px;padding:12px;margin-bottom:13px}
+.welcome h3 {font-size:clamp(23px,3vw,30px)}
+.turn+.turn,.fanLine+.fanLine {margin-top:18px}
+.bubble {width:fit-content;max-width:100%;padding:10px 16px;border-radius:3px 19px 19px;background:var(--tint);line-height:1.55}
+.mine {margin-left:auto;border-radius:19px 19px 3px 19px;background:var(--green);color:var(--paper)}
+.turn .mine {max-width:85%}
+.reply,.fanLine {align-items:flex-start}
+.reply {margin-top:14px}
+.reply strong,.byline {font-size:13px;color:var(--green)}
+.reply p:not([role=alert]) {color:var(--ink);font-size:16px;line-height:1.65}
+.fanLine>span {display:grid;place-content:center;font-weight:bold}
+.fanLine>div {max-width:80%}
+.outgoing,.outgoing .byline {justify-content:flex-end}
+.byline {gap:6px;margin-bottom:4px}
+.byline time {margin:0;flex:none}
+.byline svg {width:15px;height:15px}
+.prompts {flex-wrap:wrap;gap:6px}
+.prompts button,.composer>div button {border-radius:24px;padding:7px 12px;min-height:36px;font-size:13px}
+.composer {border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:7px;box-shadow:0 5px 15px #071b1210}
+.composer:focus-within {border-color:var(--green)}
+.composer .inlineForm,.composer.inlineForm {gap:4px}
+.composer input {border:none;padding:8px 10px;outline-offset:-2px;border-radius:18px}
+.composer .primary {width:44px;padding:0;flex:none;border-radius:50%}
+.composer>div button {border:0;gap:6px}
+.composer>div svg {width:16px}
+.composer p:empty {display:none}
+@media(max-width:600px){
+  .prompts {flex-wrap:nowrap;overflow:auto;padding:5px;scrollbar-width:thin}
+  .prompts button {flex:none}
+  .threadTitle p {font-size:13px}
+  .composer>div button {padding:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .turn:last-child,.reply p,.fanLine:last-child {animation:enter .22s ease-out}
+  .thinking {animation:thinking 1s ease-in-out infinite alternate}
+  @keyframes thinking {to{opacity:.55}}
+}
+@media(max-width:879px){
+  .centre:has(.details>div:not([hidden])>.conversation) .hero {position:static}
+  .details:has(>div:not([hidden])>.conversation) {scroll-margin-top:0}
+  .composer {scroll-margin-bottom:85px}
 }

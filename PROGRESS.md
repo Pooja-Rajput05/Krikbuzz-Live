@@ -82,3 +82,8 @@ Redesigned the match home, sign-in and registration. Added persistent light/dark
 themes, responsive navigation, section links and match-view URLs. Build and
 16 Chromium tests passed locally. Windows downloads need a new build to include
 these changes. Public deployment and production verification remain pending.
+
+## 26 December · Conversations
+Fan chat shows sender identity, timestamps and sent checks. Ask AI pairs each
+question with its reply in chronological order, retaining voice controls and
+editable failed questions. The private preview uses an isolated database.

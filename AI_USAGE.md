@@ -98,3 +98,6 @@ rankings. The populated layout used a browser fixture only.
 
 26 December · Codex added the commentary views, updated processing order,
 and verified live Gemini lines and WebSocket updates in the cloud preview.
+
+26 December · Codex revised the home match overview, fan cards and footer.
+Compared chart totals with the simulator score and reviewed both palettes.

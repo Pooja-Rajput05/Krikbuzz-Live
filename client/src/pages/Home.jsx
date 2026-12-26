@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowRight, ArrowUpRight, Target, MessagesSquare, Mic, BellRing, WifiOff, Trophy } from 'lucide-react'
+import { Activity, ArrowDown, ArrowRight, ArrowUpRight, Target, MessagesSquare, Mic, BellRing, WifiOff, Trophy } from 'lucide-react'
 import { useScore, Chip } from '../components/match/Score'
 import { useMatchData } from '../context/MatchContext'
 import { Feed, Commentary } from '../components/match/Details'
@@ -7,18 +7,18 @@ import { resultText } from '../utils/cricket'
 
 function Features() {
   return <section id="features" className="features reveal">
-    <small className="eyebrow">Fan guide</small>
-    <h2>More than <i>the score.</i></h2>
+    <small className="eyebrow">Fan zone</small>
+    <h2>Get in <i>the game.</i></h2>
     <div className="tools">
       <Link className="playbook" to="/match#predict">
         <Target/><h3>Call the next over</h3>
-        <p>Pick a run range before the first ball. Earn 10 points for a perfect call or 3 for a neighbouring range.</p>
+        <p>Choose a range before the over starts. An exact pick earns 10 points.</p>
         <div className="ranges"><span>0–5</span><span>6–10</span><span>11+</span></div>
         <b>Make a prediction <ArrowRight/></b>
       </Link>
       <Link className="askbook" to="/match?view=ask#views">
         <Mic/><h3>Ask the match</h3>
-        <p>Type a question or use your voice on supported browsers. Answers come from the match scorebook.</p>
+        <p>Ask by text or voice. Get answers from this match’s scorecard.</p>
         <div className="voice" aria-hidden="true">{Array.from({length:37},(_,i) =>
           <span key={i} style={{height: 5 + Math.abs(Math.cos(i * .7) * Math.sin(i * .25)) * 40 + 'px'}}/>)}</div>
         <b>Ask a question <ArrowRight/></b>
@@ -29,10 +29,33 @@ function Features() {
       </div>
     </div>
     <div className="extras">
-      <div><BellRing/><p><strong>Wicket alerts</strong> Sign in and switch on the bell in supported browsers.</p></div>
-      <div><WifiOff/><p><strong>Offline scorecard</strong> Revisit the last saved score when your connection drops.</p></div>
+      <div><BellRing/><p><strong>Wicket alerts</strong> Turn on the bell in the match centre.</p></div>
+      <div><WifiOff/><p><strong>Offline scorecard</strong> See your last saved score without a connection.</p></div>
     </div>
   </section>
+}
+
+function OverChart({gameId, innings}) {
+  const { balls } = useMatchData()
+  const totals = new Map()
+  for (const ball of balls) {
+    if (ball.gameId !== gameId || ball.innings !== innings) continue
+    totals.set(ball.over, (totals.get(ball.over) || 0) + ball.runs)
+  }
+  if (!totals.size) return null
+  const peak = Math.max(12, ...totals.values())
+  return <div className="overChart">
+    <div className="row"><strong>Runs per over</strong><small>Innings {innings}</small></div>
+    <ol aria-label="Runs by over">{Array.from({length:20}, (_,i) => {
+      const runs = totals.get(i+1)
+      return <li key={i} title={'Over '+(i+1)+(runs == null ? ' · Not started' : ' · '+runs+' runs')}>
+        <span className="sr-only">Over {i+1}, </span>
+        <b>{runs ?? ''}</b>
+        <div>{runs != null && <i className={i+1 === totals.size ? 'newest' : ''} style={{height:100*runs/peak+'%'}}/>}</div>
+      </li>
+    })}</ol>
+    <div className="row"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+  </div>
 }
 
 export default function Home() {
@@ -61,24 +84,34 @@ export default function Home() {
       </div>
       <div className="stripBalls"><small>Last six</small><div>{recent.length ? recent.map(b => <Chip key={b.seq} ball={b}/>) : 'Waiting for play'}</div></div>
     </section>
-    <section id="latest" className="latest reveal">
-      <div><small className="eyebrow">Ball by ball</small><h2>From the <i>middle.</i></h2>
-        <Link className="textlink" to="/match?view=feed#views">Full feed <ArrowRight/></Link>
-      </div>
-      <Feed limit={3}/>
-    </section>
-    <section className="onAir">
-      <div className="row"><h2><Mic/> AI commentary</h2>
-        <Link className="textlink" to="/match?view=commentary#views">Full commentary <ArrowRight/></Link>
-      </div>
-      <Commentary limit={1}/>
-    </section>
-    <section className="crease reveal">
-      <div><small>{card.team} · Batting</small><h2>{card.finished ? 'Top scorers' : 'At the crease'}</h2></div>
-      {pair.map(p => <div key={p.name}><small>{p.name}{!card.finished && card.batting[card.striker] === p ? ' *' : ''}</small>
-        <strong>{p.runs} <em>({p.balls})</em></strong></div>)}
-      <Link to="/match?view=scorecard#views">Scorecard <ArrowUpRight/></Link>
-    </section>
+    <div id="latest" className="desk">
+      <section className="scoresheet">
+        <div className="row"><h2><Activity/>Ball by ball</h2>
+          <Link className="textlink" to="/match?view=feed#views">Full feed <ArrowRight/></Link>
+        </div>
+        <Feed limit={3}/>
+        <OverChart gameId={latest.gameId} innings={latest.innings}/>
+      </section>
+      <section className="onAir">
+        <div className="row"><h2><Mic/> AI commentary</h2>
+          <Link className="textlink" to="/match?view=commentary#views">Full commentary <ArrowRight/></Link>
+        </div>
+        <Commentary limit={1}/>
+      </section>
+      <section className="batters">
+        <div className="row"><h2>{card.finished ? 'Top scorers' : 'At the crease'}</h2>
+          <Link className="textlink" to="/match?view=scorecard#views">Scorecard <ArrowUpRight/></Link>
+        </div>
+        <table>
+          <thead><tr><th>{card.team}</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th title="Strike rate">SR</th></tr></thead>
+          <tbody>{pair.map(p => <tr key={p.name}>
+            <th scope="row">{p.name}{!card.finished && card.batting[card.striker] === p && <span aria-label="on strike"> *</span>}</th>
+            <td><b>{p.runs}</b></td><td>{p.balls}</td><td>{p.fours}</td><td>{p.sixes}</td>
+            <td>{p.balls ? (p.runs*100/p.balls).toFixed(1) : '—'}</td>
+          </tr>)}</tbody>
+        </table>
+      </section>
+    </div>
     <Features/>
   </article>
 }

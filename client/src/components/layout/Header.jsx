@@ -49,11 +49,11 @@ export function Footer() {
   const { user } = useAuth()
   return <footer><div className="wrap">
     <div className="footgrid">
-      <div><Brand/><p>A live T20 simulator for the fans who follow every ball.</p><InstallPrompt/></div>
-      <div><small>Follow</small><Link to="/match">Live match</Link>
-        <Link to="/match?view=scorecard#views">Full scorecard</Link><Link to="/match?view=ask#views">Ask the match</Link></div>
+      <div><Brand/><p>Live T20 simulation, ball by ball.</p><InstallPrompt/></div>
+      <div><small>Follow</small><Link to="/match?view=feed#views">Ball by ball</Link><Link to="/match">Live match</Link>
+        <Link to="/match?view=scorecard#views">Full scorecard</Link><Link to="/match?view=commentary#views">Commentary</Link></div>
       <div><small>Play</small><Link to="/match#predict">Predict an over</Link>
-        <Link to="/leaderboard">Leaderboard</Link><Link to="/match?view=chat#views">Fan chat</Link></div>
+        <Link to="/leaderboard">Leaderboard</Link><Link to="/match?view=chat#views">Fan chat</Link><Link to="/match?view=ask#views">Ask the match</Link></div>
       <div><small>Krikbuzz</small><Link to="/#features">How it works</Link>
         {!user && <Link to="/signup">Join as a fan</Link>}
         <a href="https://github.com/Pooja-Rajput05/Krikbuzz-Live" target="_blank" rel="noreferrer">GitHub <ArrowUpRight className="inline" size={14}/></a></div>

@@ -101,3 +101,8 @@ Replaced the homepage batter photo and slogan with a match view. The live score,
 Home shows the latest AI line. Match has a dedicated Commentary tab. The
 preview now loads Gemini before simulator startup and prioritizes new balls.
 Older unprocessed deliveries remain queued. Preview sessions need fresh login.
+
+## 26 December · Home match overview
+Grouped the three latest deliveries, current innings runs by over, latest AI
+line and batting figures below the stadium. Updated fan links and footer.
+Checked seven viewport widths from 320 to 1366 px.

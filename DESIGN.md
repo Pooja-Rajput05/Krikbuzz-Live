@@ -7,7 +7,7 @@ The front page answers three questions in order. Who is batting? What is the sco
 - One cover image per page at most. The image is illustrative. All scores and deliveries come from the simulator.
 - Separate sections with space and fine rules. Give the home page one primary match action. Show three recent deliveries below the fold.
 - Keep the score visible on mobile during play. Use native scrolling, small motion distances and reduced-motion overrides. Never delay a score update for an animation.
-- Keep the stadium cover with live scores, latest deliveries, active batters and fan tools in that order. Use the simulator label on the cover.
+- Follow the stadium cover with the match overview (deliveries, over chart, AI line and batting figures), then fan tools. Use the simulator label on the cover.
 - The moon/sun control persists the preferred palette on this browser. Dark mode uses deep green surfaces and lime accents.
 - Use the mobile bottom bar for primary routes. Footer shortcuts should land on the requested match view, including after browser back navigation.
 - Keep the match score on a lightly tinted surface in both themes. Reserve serif type for editorial headlines and use tabular sans-serif numbers for live play.

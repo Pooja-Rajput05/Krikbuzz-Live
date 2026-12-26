@@ -121,3 +121,9 @@ delivery and a simulated Chromium push event. Verified opt-in, unsubscribe,
 duplicate suppression, invalid destination rejection and expiration cleanup.
 Real background delivery on a registered device remains unverified.
 Production npm audit reported zero known vulnerabilities.
+
+## 26 December 2026 · UI refresh
+Production build succeeded. The local Chromium suite passed 16 tests, including
+new 320, 768 and 1366 px cases for theme persistence, password visibility,
+feature navigation, footer links and browser history. These checks use an
+isolated database and do not verify live AI responses or hosted performance.

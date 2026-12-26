@@ -27,3 +27,29 @@ for (const width of [390, 1366]) {
     await expect(page.locator('html')).toHaveCSS('scroll-behavior','auto')
   })
 }
+
+for (const width of [320, 768, 1366]) {
+  test('theme, account controls and match shortcuts at ' + width, async ({page}) => {
+    await page.setViewportSize({width, height:800})
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await page.goto('/')
+    await page.getByLabel('Switch to dark theme').click()
+    await page.locator('header').getByText('Sign in').click()
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+    await page.getByLabel('Show characters').click()
+    await expect(page.locator('#password')).toHaveAttribute('type','text')
+    await page.getByLabel('Hide characters').click()
+    await expect(page.locator('#password')).toHaveAttribute('type','password')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    await page.locator('nav').getByText('Features').click()
+    await expect(page.locator('#features')).toBeInViewport()
+    await page.locator('footer').getByText('Full scorecard').click()
+    await expect(page.locator('#views')).toBeInViewport()
+    await expect(page.locator('.tabs [aria-pressed=true]')).toHaveText('Scorecard')
+    await page.locator('footer').getByText('Fan chat').click()
+    await expect(page.locator('.tabs [aria-pressed=true]')).toHaveText('Chat')
+    await page.goBack()
+    await expect(page.locator('.tabs [aria-pressed=true]')).toHaveText('Scorecard')
+  })
+}

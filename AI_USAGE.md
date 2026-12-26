@@ -81,3 +81,7 @@ a live Gemini spot check with synthetic data and prepared a local launcher.
 25 December · Codex implemented Redis fan-out, rate limiting and wicket
 notifications, ran local two-server load and simulated push tests, and
 documented configuration and operational limits.
+
+26 December · Codex redesigned the landing and account pages, added theme
+persistence, navigation and footer shortcuts, reviewed responsive screenshots
+and extended Chromium tests for the new controls and routing.

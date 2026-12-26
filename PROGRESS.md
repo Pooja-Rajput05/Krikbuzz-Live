@@ -76,3 +76,9 @@ single scheduled simulator and opt-in wicket push implemented. Build, 19 Node
 tests, 13 Chromium tests and two-instance load/reconnect passed. See README
 for server roles and VAPID configuration. Physical push delivery, production
 resources and deployment pending. Existing Windows downloads predate this change.
+
+## 26 December · UI refresh
+Redesigned the match home, sign-in and registration. Added persistent light/dark
+themes, responsive navigation, section links and match-view URLs. Build and
+16 Chromium tests passed locally. Windows downloads need a new build to include
+these changes. Public deployment and production verification remain pending.

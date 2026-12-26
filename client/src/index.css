@@ -458,3 +458,21 @@ footer button:hover:not(:disabled) {color:#0b2a21}
   .hero .score {gap:8px}
   .hero .score span {font-size:21px}
 }
+
+.onAir {padding:20px 3%;background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:24px}
+.onAir>.row,.commentary .row {flex-wrap:wrap;gap:6px}
+.onAir h2 {display:flex;align-items:center;gap:8px;font:600 18px Arial;letter-spacing:-.03em}
+.onAir .textlink {font-size:14px}
+.commentary li {display:grid;grid-template-columns:auto 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.commentary li:last-child {border-bottom:0}
+.commentary .row small {font-size:11px;color:var(--muted);letter-spacing:.04em}
+.commentary p {margin-top:6px;color:var(--ink);line-height:1.55}
+.commentary>p {color:var(--muted);margin-top:16px}
+.onAir li {padding-bottom:0}
+.tabs button:last-child {flex:1.55}
+@media(max-width:1060px){.tabs button svg {display:none}}
+@media(max-width:520px){
+  .tabs {flex-wrap:wrap}
+  .tabs button,.tabs button:nth-child(2),.tabs button:last-child {flex:1 0 30%}
+  .onAir {padding:16px}
+}

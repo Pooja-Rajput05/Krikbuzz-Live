@@ -95,7 +95,7 @@ atomic sorted-set script with a ten-second expiry. Moderation belongs before the
 The single simulator process runs an independent worker over balls with missing
 commentary. It checks batch length and sequence alignment, saves each line
 conditionally and publishes the update. Failures back off to 60 seconds. The
-oldest pending batch is retried first, so persistent failures delay newer lines.
+newest pending deliveries are picked first and ordered by sequence within each batch. Older lines can lag when the provider cannot keep up.
 The prompt restricts content to delivery facts. Text accuracy needs evaluation.
 
 Chat requires an explicit allow decision before insertion. The question model

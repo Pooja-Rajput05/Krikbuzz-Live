@@ -1,6 +1,20 @@
 import { useMatchData } from '../../context/MatchContext'
 import { Chip } from './Score'
 
+export function Commentary({limit = 320}) {
+  const { balls, match } = useMatchData()
+  const lines = balls.filter(b => b.gameId === match.gameId && b.commentary).reverse().slice(0, limit)
+  return <section className="commentary" aria-label="AI commentary">
+    {limit === 320 && <div className="row"><h2>AI commentary</h2><small>Ball by ball</small></div>}
+    {!lines.length ? <p>Waiting for the first AI line. Follow live scores in the feed.</p> :
+      <ol className="scroll">{lines.map(b => <li key={b.seq}>
+        <Chip ball={b}/>
+        <div><div className="row"><strong>{b.bowler} to {b.batter}</strong><small>Innings {b.innings} · {b.score.overs} ov</small></div>
+        <p>{b.commentary}</p></div>
+      </li>)}</ol>}
+  </section>
+}
+
 export function Feed({ limit = 320 }) {
   const { balls, match } = useMatchData()
   const events = balls.filter(b => b.gameId === match.gameId).reverse().slice(0, limit)

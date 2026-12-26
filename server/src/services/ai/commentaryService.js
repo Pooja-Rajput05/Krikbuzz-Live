@@ -7,7 +7,9 @@ const size = Number(process.env.COMMENTARY_BATCH_SIZE || 4)
 const batchSize = Number.isInteger(size) && size >= 1 && size <= 12 ? size : 4
 
 export async function generateBatch() {
-  const balls = await Ball.find({ commentary: null }).sort({ seq: 1 }).limit(batchSize).lean()
+  // Catch up from the live edge after an outage, keeping each batch chronological.
+  const balls = await Ball.find({ commentary: null }).sort({ seq: -1 }).limit(batchSize).lean()
+  balls.reverse()
   if (!balls.length) return false
   if (balls.length < batchSize && Date.now() - balls[0].timestamp.getTime() < 10000) return false
 
@@ -29,12 +31,13 @@ export async function generateBatch() {
 }
 
 export function startCommentary() {
+  const interval = Math.max(250, Number(process.env.COMMENTARY_INTERVAL_MS) || 250)
   if (!process.env.GEMINI_API_KEY) return
   let failures = 0
   async function processQueue() {
     let wait
     try {
-      wait = await generateBatch() ? 250 : 1000
+      wait = await generateBatch() ? interval : 1000
       failures = 0
     } catch {
       wait = Math.min(60000, 1000 * 2 ** Math.min(++failures, 6))

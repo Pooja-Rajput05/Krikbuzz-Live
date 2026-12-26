@@ -96,3 +96,8 @@ tested long names with a browser-only leaderboard fixture.
 
 ## 26 December · Stadium hero
 Replaced the homepage batter photo and slogan with a match view. The live score, teams, current rate, target and last six now share the stadium cover.
+
+## 26 December · Live AI commentary
+Home shows the latest AI line. Match has a dedicated Commentary tab. The
+preview now loads Gemini before simulator startup and prioritizes new balls.
+Older unprocessed deliveries remain queued. Preview sessions need fresh login.

@@ -67,6 +67,9 @@ test('commentary arriving before history survives the initial load', async ({pag
   try { await page.waitForFunction(() => window.receivedEvent, null, {timeout:5000}) }
   finally { history.resolve() }
   await expect(page.getByText('Early commentary line.')).toBeVisible()
+  await page.getByRole('button',{name:'Commentary',exact:true}).click()
+  await expect(page.locator('.commentary')).toHaveText(/Early commentary line/)
+  await expect(page.locator('.commentary')).toBeVisible()
 })
 
 test('keyboard navigation exposes the selected match view and named controls', async ({page}) => {

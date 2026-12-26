@@ -95,3 +95,6 @@ user screenshots, tested narrow widths and inspected empty and populated
 rankings. The populated layout used a browser fixture only.
 
 26 December · Generated an original floodlit stadium illustration with OpenAI image generation. Codex integrated it in the landing hero with scores from the simulator.
+
+26 December · Codex added the commentary views, updated processing order,
+and verified live Gemini lines and WebSocket updates in the cloud preview.

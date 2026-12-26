@@ -138,6 +138,8 @@ of the current innings. Unsupported questions receive a refusal.
 Check project quotas in AI Studio before continuous operation. In a managed
 network with an HTTPS proxy, use NODE_USE_ENV_PROXY=1 on Node 24.5+.
 
+On Home, use Full commentary to open the Commentary tab. The feed updates immediately while AI lines arrive separately. COMMENTARY_INTERVAL_MS controls the pause after a successful batch (minimum and default 250 ms).
+
 COMMENTARY_BATCH_SIZE accepts 1–12 and defaults to 4. At 2.5 seconds per
 delivery expect about 8,640 commentary requests daily for full batches of four,
 plus chat, Q&A, retries and backlog. Allow for token limits too. A partial batch

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUpRight, Target, MessagesSquare, Mic, BellRing, WifiOff, Trophy } from 'lucide-react'
 import { useScore, Chip } from '../components/match/Score'
 import { useMatchData } from '../context/MatchContext'
-import { Feed } from '../components/match/Details'
+import { Feed, Commentary } from '../components/match/Details'
 import { resultText } from '../utils/cricket'
 
 function Features() {
@@ -63,9 +63,15 @@ export default function Home() {
     </section>
     <section id="latest" className="latest reveal">
       <div><small className="eyebrow">Ball by ball</small><h2>From the <i>middle.</i></h2>
-        <Link className="textlink" to="/match">Full commentary <ArrowRight/></Link>
+        <Link className="textlink" to="/match?view=feed#views">Full feed <ArrowRight/></Link>
       </div>
       <Feed limit={3}/>
+    </section>
+    <section className="onAir">
+      <div className="row"><h2><Mic/> AI commentary</h2>
+        <Link className="textlink" to="/match?view=commentary#views">Full commentary <ArrowRight/></Link>
+      </div>
+      <Commentary limit={1}/>
     </section>
     <section className="crease reveal">
       <div><small>{card.team} · Batting</small><h2>{card.finished ? 'Top scorers' : 'At the crease'}</h2></div>

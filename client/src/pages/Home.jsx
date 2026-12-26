@@ -44,26 +44,22 @@ export default function Home() {
   const pair = card.finished ? players.sort((a,b) => b.runs - a.runs).slice(0,2) : players
   return <article className="edition">
     <section className="cover">
-      <figure><img src="/images/cover.webp" width="1254" height="1254" fetchPriority="high" alt="A batter driving through the covers in the late afternoon light"/></figure>
+      <figure><img src="/images/stadium.webp" width="2172" height="724" fetchPriority="high" alt=""/></figure>
       <div className="intro">
         <div className="kicker"><small className="live">{status === 'Connected' ? 'Live' : status}</small>
-          <small>T20 simulator</small></div>
-        <h1>Every ball.<br/><i>Every roar.</i></h1>
-        <p>Follow the action, call the next over and join the conversation with fans across the stands.</p>
+          <small>T20 simulator · Innings {latest.innings}</small></div>
+        <h1>{team} <i>v</i> {opponent}</h1>
+        <div className="matchLine" aria-live="polite" aria-atomic="true">
+          <span className="sr-only">{team} batting</span>
+          <b key={latest.seq}>{score.runs}/{score.wickets}</b>
+          <span>{score.overs} ov</span>
+        </div>
+        <p>{result ? resultText(result) : <>{team} batting · CRR {score.runRate?.toFixed(2) ?? '—'}
+          {score.target != null && <> · Target {score.target}</>}</>}</p>
         <div className="heroLinks"><Link className="primary" to="/match">Open match centre <ArrowRight/></Link>
           <Link className="down" to="/#latest">Latest deliveries <ArrowDown/></Link></div>
       </div>
-    </section>
-    <section className="scorestrip" aria-label="Live match snapshot">
-      <div className="fixture"><small>Innings {latest.innings} · T20</small><strong>{team} <i>v</i> {opponent}</strong></div>
-      <div className="numbers" aria-live="polite" aria-atomic="true">
-        <b key={latest.seq}>{score.runs}/{score.wickets}</b>
-        <span><small>Overs</small>{score.overs}</span>
-        <span><small>{score.target ? 'Target' : 'Run rate'}</small>{score.target ?? score.runRate?.toFixed(2) ?? '—'}</span>
-      </div>
       <div className="stripBalls"><small>Last six</small><div>{recent.length ? recent.map(b => <Chip key={b.seq} ball={b}/>) : 'Waiting for play'}</div></div>
-      <Link to="/match?view=scorecard#views" aria-label="View full scorecard"><ArrowUpRight/></Link>
-      {result && <strong>{resultText(result)}</strong>}
     </section>
     <section id="latest" className="latest reveal">
       <div><small className="eyebrow">Ball by ball</small><h2>From the <i>middle.</i></h2>

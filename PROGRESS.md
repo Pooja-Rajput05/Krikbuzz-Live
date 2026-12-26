@@ -93,3 +93,6 @@ Reduced cover and score sizes, softened match surfaces, reordered Features
 before Ranks, added segmented match controls, batting strike rate, personal
 rank metrics and a scoring guide. Verified light and dark screenshots and
 tested long names with a browser-only leaderboard fixture.
+
+## 26 December · Stadium hero
+Replaced the homepage batter photo and slogan with a match view. The live score, teams, current rate, target and last six now share the stadium cover.

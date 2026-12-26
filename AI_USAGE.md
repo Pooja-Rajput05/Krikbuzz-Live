@@ -93,3 +93,5 @@ the narrow mobile layout.
 26 December · Codex refined responsive match and rankings layouts from
 user screenshots, tested narrow widths and inspected empty and populated
 rankings. The populated layout used a browser fixture only.
+
+26 December · Generated an original floodlit stadium illustration with OpenAI image generation. Codex integrated it in the landing hero with scores from the simulator.

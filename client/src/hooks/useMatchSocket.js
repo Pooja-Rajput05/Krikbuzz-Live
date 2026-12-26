@@ -20,6 +20,7 @@ export function useMatchSocket() {
   const [messages, setMessages] = useState()
   const [board, setBoard] = useState()
   const [status, setStatus] = useState('Connecting')
+  const [siteAccess, setSiteAccess] = useState(false)
   const [issue, setIssue] = useState('')
   const [retry, restart] = useState(0)
 
@@ -63,6 +64,7 @@ export function useMatchSocket() {
         active.onopen = () => {
           if (stopped) return active.close()
           setStatus('Connected')
+          setSiteAccess(false)
           setIssue('')
           attempts = 0
           // Refresh non-replayed data after subscribing, merging any concurrent events.
@@ -105,7 +107,10 @@ export function useMatchSocket() {
           refreshTimer = setTimeout(() => snapshot().catch(() => active.close()), 60)
         }
       } catch (e) {
-        if (!stopped) setIssue(e.message)
+        if (!stopped) {
+          setSiteAccess(Boolean(e.siteAccess))
+          setIssue(e.message)
+        }
         reconnect()
       }
     }
@@ -117,5 +122,5 @@ export function useMatchSocket() {
       socket?.close()
     }
   }, [retry])
-  return { match, balls, summaries, messages, board, status, issue, retry: () => restart(n => n + 1) }
+  return { match, balls, summaries, messages, board, status, issue, siteAccess, retry: () => restart(n => n + 1) }
 }

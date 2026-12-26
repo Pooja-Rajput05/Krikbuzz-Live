@@ -106,3 +106,8 @@ Older unprocessed deliveries remain queued. Preview sessions need fresh login.
 Grouped the three latest deliveries, current innings runs by over, latest AI
 line and batting figures below the stadium. Updated fan links and footer.
 Checked seven viewport widths from 320 to 1366 px.
+
+## 26 December · Preview recovery
+HTML access errors now preserve fan sessions and offer a network reload.
+Verified the local preview API and consecutive live deliveries. The original
+browser response was unavailable, so the exact trigger remains unconfirmed.

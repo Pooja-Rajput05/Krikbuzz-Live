@@ -101,3 +101,6 @@ and verified live Gemini lines and WebSocket updates in the cloud preview.
 
 26 December · Codex revised the home match overview, fan cards and footer.
 Compared chart totals with the simulator score and reviewed both palettes.
+
+26 December · Codex diagnosed a preview loading report and added a browser
+test for a simulated HTML 401 followed by successful match recovery.

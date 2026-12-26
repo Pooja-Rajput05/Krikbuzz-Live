@@ -89,3 +89,16 @@ test('keyboard navigation exposes the selected match view and named controls', a
   await expect(page.getByRole('textbox',{name:'Match question'})).toBeVisible()
   await expect(page.locator('.score')).toHaveAttribute('aria-live','polite')
 })
+
+test('gateway sign-in preserves the fan session and lets the page reopen', async ({page}) => {
+  await page.goto('/login')
+  await page.evaluate(() => sessionStorage.setItem('session', JSON.stringify({token:'test',user:{name:'Fan'}})))
+  await page.route('**/api/matches', route => route.fulfill({status:401,contentType:'text/html',body:'Sign in required'}))
+  await page.goto('/match?view=chat')
+  await expect(page.getByRole('alert')).toContainText('Site access required')
+  await expect(page.getByText('Loading match…')).toHaveCount(0)
+  await expect(page.getByLabel('Sign out')).toBeVisible()
+  await page.unroute('**/api/matches')
+  await page.getByRole('link',{name:'Reopen'}).click()
+  await expect(page.getByLabel('Fan messages')).toBeVisible()
+})

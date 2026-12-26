@@ -36,12 +36,20 @@ function PageStart() {
   return null
 }
 
+function reopenUrl() {
+  const url = new URL(window.location.href)
+  url.searchParams.set('reopen', '1')
+  return url.href
+}
+
 function LivePages() {
-  const { match, issue, retry, status } = useMatchData()
+  const { match, issue, retry, status, siteAccess } = useMatchData()
   return <>
     {(issue || status === 'Reconnecting') && <div className="panel row mb-4" role="alert">
-      {issue || 'Reconnecting to live scores…'}<button onClick={retry}>Retry</button></div>}
-    {match ? <Outlet/> : <div className="panel h-64 motion-safe:animate-pulse" role="status">Loading match…</div>}
+      {issue || 'Reconnecting to live scores…'}{siteAccess
+        ? <a className="primary" href={reopenUrl()}>Reopen</a>
+        : <button onClick={retry}>Retry</button>}</div>}
+    {match ? <Outlet/> : issue ? null : <div className="panel h-64 motion-safe:animate-pulse" role="status">Loading match…</div>}
   </>
 }
 

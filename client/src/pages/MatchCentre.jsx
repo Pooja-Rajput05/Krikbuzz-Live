@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom'
 import InningsSummary from '../components/ai/InningsSummary'
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
@@ -27,16 +28,18 @@ function Admin() {
 }
 
 export default function MatchCentre() {
-  const [tab, setTab] = useState('Feed')
+  const [params, setParams] = useSearchParams()
+  const ids = ['feed', 'scorecard', 'chat', 'ask']
+  const tab = Object.keys(views)[ids.indexOf(params.get('view'))] || 'Feed'
   const { user } = useAuth()
   const { match } = useMatchData()
   return <div className="centre">
     <h1 className="sr-only">Match centre</h1>
     <Score/>
     <Predict key={user?.id}/>
-    <section className="panel stack details">
-      <div className="tabs" role="group" aria-label="Match views">{Object.keys(views).map(name =>
-        <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}</div>
+    <section id="views" className="panel stack details">
+      <div className="tabs" role="group" aria-label="Match views">{Object.keys(views).map((name, i) =>
+        <button key={name} aria-pressed={tab === name} onClick={() => setParams({view:ids[i]}, {preventScrollReset:true})}>{name}</button>)}</div>
       {Object.entries(views).map(([name, View]) => <div hidden={name !== tab} key={name}>
         {name === 'Chat' ? tab === name && <Chat/> : <View key={name === 'Ask AI' ? match.gameId : name}/>}
       </div>)}

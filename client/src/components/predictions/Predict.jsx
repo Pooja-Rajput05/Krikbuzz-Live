@@ -42,7 +42,7 @@ export default function Predict() {
     } catch (e) { setError(e.message) }
     finally { setBusy(false) }
   }
-  return <section className="panel stack">
+  return <section id="predict" className="panel stack">
     <h2><Target/>Predict the over</h2>
     <p>{next ? 'Innings ' + next.innings + ' · Over ' + next.over + ' · How many runs?' : 'Final over in progress'}</p>
     <div className="choices">{buckets.map(bucket => <button key={bucket}

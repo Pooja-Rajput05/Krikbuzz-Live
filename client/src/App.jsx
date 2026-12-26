@@ -1,9 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { MatchProvider, useMatchData } from './context/MatchContext'
-import Header from './components/layout/Header'
+import Header, { Footer } from './components/layout/Header'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Home from './pages/Home'
@@ -11,8 +11,28 @@ import MatchCentre from './pages/MatchCentre'
 import Leaderboard from './pages/Leaderboard'
 
 function PageStart() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo({top: 0, behavior: 'instant'}) }, [pathname])
+  const previous = useRef()
+  const { pathname, hash, key, search } = useLocation()
+  useEffect(() => {
+    const titles = {'/':'Live T20', '/match':'Match centre', '/leaderboard':'Fan rankings', '/login':'Sign in', '/signup':'Join'}
+    document.title = (titles[pathname] || 'Cricket') + ' | Krikbuzz Live'
+    const switchingTab = previous.current === '/match' && pathname === '/match' && search
+    previous.current = pathname
+    if (switchingTab && !hash) return
+    if (!hash) {
+      window.scrollTo({top:0, behavior:'instant'})
+      return
+    }
+    const scroll = () => {
+      const section = document.getElementById(hash.slice(1))
+      section?.scrollIntoView()
+      return !!section
+    }
+    if (scroll()) return
+    const observer = new MutationObserver(() => { if (scroll()) observer.disconnect() })
+    observer.observe(document.querySelector('main'), {childList:true, subtree:true})
+    return () => observer.disconnect()
+  }, [pathname, hash, key, search])
   return null
 }
 
@@ -41,5 +61,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace/>}/>
       </Routes>
     </main>
+    <Footer/>
   </AuthProvider></BrowserRouter>
 }

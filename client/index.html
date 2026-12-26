@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f5ec" />
     <link rel="icon" href="/icons/icon-192.png" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name=theme-color]').content = '#101d19'
+        }
+      } catch {}
+    </script>
     <title>Krikbuzz Live | Match centre</title>
   </head>
   <body>

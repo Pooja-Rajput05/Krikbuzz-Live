@@ -35,8 +35,8 @@ export default function Header() {
     <nav aria-label="Main">
       <Link to="/" aria-current={pathname === '/' && !exploring ? 'page' : undefined}><House/>Home</Link>
       <NavLink to="/match"><Radio/>Match</NavLink>
-      <NavLink to="/leaderboard"><Trophy/>Ranks</NavLink>
       <Link to="/#features" aria-current={exploring ? 'location' : undefined}><Compass/>Features</Link>
+      <NavLink to="/leaderboard"><Trophy/>Ranks</NavLink>
     </nav>
     <div className="actions"><Theme/>
       {user ? <button onClick={logout} aria-label="Sign out" title="Sign out"><span className="truncate max-w-20">{user.name}</span><LogOut/></button>

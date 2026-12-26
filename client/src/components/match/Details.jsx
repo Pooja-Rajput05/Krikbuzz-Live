@@ -18,10 +18,10 @@ export function Scorecard() {
   return <div className="scroll">{[...match.cards].reverse().map(card =>
     <section key={card.team} className="stack">
       <h3>{card.team} · {card.runs}/{card.wickets} ({card.overs})</h3>
-      <table><thead><tr><th>Batting</th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr></thead>
+      <table><thead><tr><th>Batting</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th title="Strike rate">SR</th></tr></thead>
         <tbody>{card.batting.map((p,i) => <tr key={p.name}>
           <td>{p.name} {p.out ? '· out' : !card.finished && card.striker === i ? '*' : ''}</td>
-          <td>{p.runs}</td><td>{p.balls}</td><td>{p.fours}</td><td>{p.sixes}</td>
+          <td>{p.runs}</td><td>{p.balls}</td><td>{p.fours}</td><td>{p.sixes}</td><td>{p.balls ? (100*p.runs/p.balls).toFixed(1) : "—"}</td>
         </tr>)}</tbody></table>
       <p>Extras {card.extras} · * On strike</p>
       <table><thead><tr><th>Bowling</th><th>Ov</th><th>R</th><th>W</th></tr></thead>

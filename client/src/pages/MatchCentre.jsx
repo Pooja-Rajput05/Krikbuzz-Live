@@ -1,3 +1,4 @@
+import { Activity, Table2, MessagesSquare, Sparkles } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import InningsSummary from '../components/ai/InningsSummary'
 import { useState } from 'react'
@@ -11,7 +12,10 @@ import Rankings from '../components/leaderboard/Rankings'
 import Chat from '../components/chat/Chat'
 import Ask from '../components/ai/Ask'
 
+const icons = [Activity, Table2, MessagesSquare, Sparkles]
 const views = { Feed, Scorecard, Chat, 'Ask AI': Ask }
+
+function TabIcon({icon: Icon}) { return <Icon aria-hidden="true" size={16}/> }
 
 function Admin() {
   const [busy, setBusy] = useState(false)
@@ -39,7 +43,7 @@ export default function MatchCentre() {
     <Predict key={user?.id}/>
     <section id="views" className="panel stack details">
       <div className="tabs" role="group" aria-label="Match views">{Object.keys(views).map((name, i) =>
-        <button key={name} aria-pressed={tab === name} onClick={() => setParams({view:ids[i]}, {preventScrollReset:true})}>{name}</button>)}</div>
+        <button key={name} aria-pressed={tab === name} onClick={() => setParams({view:ids[i]}, {preventScrollReset:true})}><TabIcon icon={icons[i]}/>{name}</button>)}</div>
       {Object.entries(views).map(([name, View]) => <div hidden={name !== tab} key={name}>
         {name === 'Chat' ? tab === name && <Chat/> : <View key={name === 'Ask AI' ? match.gameId : name}/>}
       </div>)}

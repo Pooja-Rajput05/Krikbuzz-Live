@@ -11,7 +11,7 @@ for (const [width,height] of [[1280,900],[768,1024],[390,844],[320,680]]) {
   })
 }
 
-for (const width of [390, 1366]) {
+for (const width of [320, 390, 1366]) {
   test('editorial cover and latest deliveries at ' + width, async ({page}) => {
     await page.setViewportSize({width,height:900})
     await page.goto('/')
@@ -53,3 +53,12 @@ for (const width of [320, 768, 1366]) {
     await expect(page.locator('.tabs [aria-pressed=true]')).toHaveText('Scorecard')
   })
 }
+
+test('compact ranks keep the scoring guide and navigation accessible', async ({page}) => {
+  await page.setViewportSize({width:320,height:740})
+  await page.goto('/leaderboard')
+  await expect(page.locator('nav a')).toHaveText(['Home','Match','Features','Ranks'])
+  await expect(page.getByRole('heading',{name:'How to score'})).toBeVisible()
+  await expect(page.getByText('Your game')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})

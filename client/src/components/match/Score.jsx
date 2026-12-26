@@ -35,8 +35,8 @@ export default function Score() {
       {score.target && <><span>Target <strong>{score.target}</strong></span>
         <span>RRR <strong>{score.requiredRate?.toFixed(2) ?? '—'}</strong></span></>}
     </div>
-    <div className="recent"><small>Last six</small>{recent.map(b => <Chip key={b.seq} ball={b}/>)}</div>
+    <div className="scoreFoot"><div className="recent"><small>Last six</small>{recent.map(b => <Chip key={b.seq} ball={b}/>)}</div>
+    <WicketAlerts/></div>
     {result && <strong>{resultText(result)}</strong>}
-    <WicketAlerts/>
   </section>
 }

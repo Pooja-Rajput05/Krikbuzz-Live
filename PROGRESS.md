@@ -87,3 +87,9 @@ these changes. Public deployment and production verification remain pending.
 Fan chat shows sender identity, timestamps and sent checks. Ask AI pairs each
 question with its reply in chronological order, retaining voice controls and
 editable failed questions. The private preview uses an isolated database.
+
+## 26 December · Compact match desk and rankings
+Reduced cover and score sizes, softened match surfaces, reordered Features
+before Ranks, added segmented match controls, batting strike rate, personal
+rank metrics and a scoring guide. Verified light and dark screenshots and
+tested long names with a browser-only leaderboard fixture.

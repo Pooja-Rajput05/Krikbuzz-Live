@@ -89,3 +89,7 @@ and extended Chromium tests for the new controls and routing.
 26 December · Codex restyled fan messages and match Q&A, verified two real
 Gemini answers and a moderated chat post in the private preview, and checked
 the narrow mobile layout.
+
+26 December · Codex refined responsive match and rankings layouts from
+user screenshots, tested narrow widths and inspected empty and populated
+rankings. The populated layout used a browser fixture only.

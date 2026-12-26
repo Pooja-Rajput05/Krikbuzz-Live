@@ -127,3 +127,5 @@ Production build succeeded. The local Chromium suite passed 16 tests, including
 new 320, 768 and 1366 px cases for theme persistence, password visibility,
 feature navigation, footer links and browser history. These checks use an
 isolated database and do not verify live AI responses or hosted performance.
+
+Compact match and rankings update, 26 December. Build passed and all 18 Chromium tests passed, including 320 px landing width and rankings navigation.

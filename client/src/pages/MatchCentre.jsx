@@ -1,53 +1,99 @@
-import { Radio, Activity, Table2, MessagesSquare, Sparkles } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Activity, Table2, ChartNoAxesCombined, Radio, RotateCcw } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
-import InningsSummary from '../components/ai/InningsSummary'
-import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useMatchData } from '../context/MatchContext'
 import { api, demo } from '../services/api'
-import Score from '../components/match/Score'
-import { Feed, Scorecard, Commentary } from '../components/match/Details'
-import Predict from '../components/predictions/Predict'
-import Rankings from '../components/leaderboard/Rankings'
-import Chat from '../components/chat/Chat'
-import Ask from '../components/ai/Ask'
+import Score, { CompactScore } from '../components/match/Score'
+import { Feed, Scorecard, Commentary, Insights } from '../components/match/Details'
+import { CatchUpModal } from '../components/match/MatchPulse'
 
-const icons = [Activity, Table2, MessagesSquare, Sparkles, Radio]
-const views = { Feed, Scorecard, Chat, 'Ask AI': Ask, Commentary }
+const tabs = [
+  { id: 'feed', label: 'Commentary', Icon: Activity, Component: Feed },
+  { id: 'scorecard', label: 'Scorecard', Icon: Table2, Component: Scorecard },
+  { id: 'insights', label: 'Insights', Icon: ChartNoAxesCombined, Component: Insights },
+  { id: 'ai', label: 'AI Feed', Icon: Radio, Component: Commentary },
+]
 
-function TabIcon({icon: Icon}) { return <Icon aria-hidden="true" size={16}/> }
-
-function Admin() {
+function AdminBar() {
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
   async function simulate() {
     setBusy(true)
     try {
       const ball = await api(demo + '/simulate', {})
-      setNote('Delivery ' + ball.seq + ' saved')
+      setNote(`Delivery ${ball.seq} saved`)
     } catch (e) { setNote(e.message) }
     finally { setBusy(false) }
   }
-  return <div className="row"><button disabled={busy} onClick={simulate}>Simulate ball</button><p role="status">{note}</p></div>
+  return (
+    <div className="card panelPad row">
+      <small>Admin simulator control</small>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        {note && <small role="status">{note}</small>}
+        <button className="primary" disabled={busy} onClick={simulate}>Simulate ball</button>
+      </div>
+    </div>
+  )
 }
 
 export default function MatchCentre() {
   const [params, setParams] = useSearchParams()
-  const ids = ['feed', 'scorecard', 'chat', 'ask', 'commentary']
-  const tab = Object.keys(views)[ids.indexOf(params.get('view'))] || 'Feed'
+  const activeTab = tabs.find(t => t.id === params.get('view')) || tabs[0]
+  const [catchUpOpen, setCatchUpOpen] = useState(false)
+  const heroRef = useRef(null)
   const { user } = useAuth()
-  const { match } = useMatchData()
-  return <div className="centre">
-    <h1 className="sr-only">Match centre</h1>
-    <Score/>
-    <Predict key={user?.id}/>
-    <section id="views" className="panel stack details">
-      <div className="tabs" role="group" aria-label="Match views">{Object.keys(views).map((name, i) =>
-        <button key={name} aria-pressed={tab === name} onClick={() => setParams({view:ids[i]}, {preventScrollReset:true})}><TabIcon icon={icons[i]}/>{name}</button>)}</div>
-      {Object.entries(views).map(([name, View]) => <div hidden={name !== tab} key={name}>
-        {['Chat','Commentary'].includes(name) ? tab === name && <View/> : <View key={name === 'Ask AI' ? match.gameId : name}/>}
-      </div>)}
-    </section>
-    <aside className="stack"><InningsSummary/><Rankings/>{user?.role === 'admin' && <Admin/>}</aside>
-  </div>
+  const { match, balls } = useMatchData()
+
+  return (
+    <div className="matchMain">
+      <h1 className="sr-only">Krikbuzz Live · Match centre</h1>
+      <CompactScore targetRef={heroRef} />
+      <Score sectionRef={heroRef} />
+
+      <section id="views" className="card" aria-label="Match details">
+        <div className="detailsHead">
+          <div className="tabs" role="group" aria-label="Match views">
+            {tabs.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={activeTab.id === id}
+                onClick={() => setParams({ view: id }, { preventScrollReset: true })}
+              >
+                <Icon aria-hidden="true" size={16} />
+                {label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="catchPill"
+            onClick={() => setCatchUpOpen(true)}
+            title="Catch up on the last 12 deliveries"
+          >
+            <RotateCcw size={15} aria-hidden="true" />
+            <span>Catch up</span>
+          </button>
+        </div>
+
+        <div className="detailsBody">
+          {tabs.map(({ id, Component }) => (
+            <div hidden={activeTab.id !== id} key={id}>
+              {id === 'ai' ? activeTab.id === id && <Component /> : <Component key={id + '-' + match.gameId} />}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {user?.role === 'admin' && <AdminBar />}
+
+      <CatchUpModal
+        open={catchUpOpen}
+        onClose={() => setCatchUpOpen(false)}
+        balls={balls}
+        gameId={match.gameId}
+      />
+    </div>
+  )
 }

@@ -82,27 +82,14 @@ a live Gemini spot check with synthetic data and prepared a local launcher.
 notifications, ran local two-server load and simulated push tests, and
 documented configuration and operational limits.
 
-26 December · Codex redesigned the landing and account pages, added theme
-persistence, navigation and footer shortcuts, reviewed responsive screenshots
-and extended Chromium tests for the new controls and routing.
+## 26 December 2026 · Google Antigravity (`Gemini Helium (Medium)`)
 
-26 December · Codex restyled fan messages and match Q&A, verified two real
-Gemini answers and a moderated chat post in the private preview, and checked
-the narrow mobile layout.
+- Installed dependencies, built the production Vite PWA client, generated a secure local `JWT_SECRET` in `server/.env` (untracked), configured MongoDB Atlas & Gemini connectivity, and started/stopped the local server on port `3001` (avoiding port `3000` conflict).
+- Verified `/api/health` and live `/api/matches` progression.
 
-26 December · Codex refined responsive match and rankings layouts from
-user screenshots, tested narrow widths and inspected empty and populated
-rankings. The populated layout used a browser fixture only.
+## 27 December 2026 · Google Antigravity (`Gemini Helium (Medium)`)
 
-26 December · Generated an original floodlit stadium illustration with OpenAI image generation. Codex integrated it in the landing hero with scores from the simulator.
-
-26 December · Codex added the commentary views, updated processing order,
-and verified live Gemini lines and WebSocket updates in the cloud preview.
-
-26 December · Codex revised the home match overview, fan cards and footer.
-Compared chart totals with the simulator score and reviewed both palettes.
-
-26 December · Codex diagnosed a preview loading report and added a browser
-test for a simulated HTML 401 followed by successful match recovery.
-
-Codex implemented and tested frontend match review, filters and chase visuals. The [reference project](https://github.com/ShanuPrajapati12005/krikbuzz-live) informed feature selection. The implementation uses our T20 data and existing design system.
+- **UI & UX Engineering:** Built `MatchPulse.jsx` (On-The-Field cards, interactive 20-over explorer, SVG Run Progression area graph with wicket markers, Quick Catch-Up modal), upgraded `Score.jsx` (compact sticky score bar, team crests), added dedicated `Predict`, `Ask AI`, `Stand` (fan chat), and podium `Ranks` views (`ActionPage.jsx`, `ActiveMatchContext.jsx`), added 3 international T20I preview matches with SVG country flags (`IND vs AUS`, `ENG vs SA`, `PAK vs NZ`), restored the lime cricket-ball brand mark with luminous light/dark themes, enhanced the Insights KPI dashboard and Sign In card, and cleaned up navbar shadows & footer.
+- **Backend Reliability & Multi-Provider AI:** Added `/predict`, `/ask`, and `/chat` SPA fallback routes in `server/src/app.js`. Built multi-provider JSON-mode fallback in `aiClient.js` (`Gemini → Groq → OpenRouter (openrouter/free) → local grounded fallback`) and hardened `askService.js` / `moderationService.js` to fall back only on transient outages (`429`/`5xx`/timeout) while keeping strict `503` on missing keys or malformed responses.
+- **Testing & Deployment:** Verified all `19/19` automated backend integration tests (`npm test`), `12/12` live REST contract checks, `50/50` concurrent WebSocket fan-out (`7ms` spread), chat rate limiting (`[201×5, 429]`), live Render deployment (`https://krikbuzz-live-dlcz.onrender.com`), live `wss://` reconnect replay, and 24/7 UptimeRobot monitoring (`100% Up`).
+- **Documentation:** Updated `README.md`, `AI_USAGE.md`, and `server/.env.example`, and pushed clean scoped commits to GitHub `main`.

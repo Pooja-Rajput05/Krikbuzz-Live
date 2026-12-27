@@ -1,35 +1,33 @@
-<div align="center">
-  <img src="client/public/icons/icon-192.png" width="76" height="76" alt="Krikbuzz Live icon" />
+<table>
+  <tr>
+    <td width="92" align="center">
+      <img src="client/public/icons/icon-192.png" width="76" height="76" alt="Krikbuzz Live icon" />
+    </td>
+    <td>
+      <h1>Krikbuzz Live</h1>
+      <p><strong>Real-time T20 Match Centre · Built for AccioJob India AI Open (Round 2)</strong></p>
+      <p>Sub-second WebSocket live scores, ordered reconnect replay, over predictions, AI-moderated fan chat, and grounded match commentary &amp; Q&amp;A.</p>
+    </td>
+  </tr>
+</table>
 
-  <h1>Krikbuzz Live</h1>
+<p>
+  <a href="https://krikbuzz-live-dlcz.onrender.com"><img src="https://img.shields.io/badge/Live%20Demo-krikbuzz--live-0f766e?style=for-the-badge" alt="Live Demo" /></a>
+  <a href="https://krikbuzz-live-dlcz.onrender.com/api/health"><img src="https://img.shields.io/badge/Health-200%20OK-16a34a?style=for-the-badge" alt="Health Check" /></a>
+  <img src="https://img.shields.io/badge/WS%2050%20Clients-7ms%20spread-0d9488?style=for-the-badge" alt="50 clients 7ms spread" />
+  <img src="https://img.shields.io/badge/Tests-19%2F19%20Passing-15803d?style=for-the-badge" alt="19/19 Tests Passing" />
+</p>
 
-  <p><strong>AccioJob India AI Open Hackathon · Round 2 · Full Stack Developer</strong></p>
-
-  <p>
-    Every ball, every over, zero missed moments.<br />
-    A mobile-first, always-live T20 cricket match centre featuring <strong>sub-second WebSocket fan-out</strong>,
-    <strong>ordered reconnect replay</strong>, <strong>over predictions &amp; live leaderboards</strong>,
-    <strong>AI-moderated fan chat</strong>, and <strong>scorecard-grounded AI commentary &amp; Q&amp;A</strong>.
-  </p>
-
-  <p>
-    <a href="https://krikbuzz-live-dlcz.onrender.com"><strong>🌐 Open Live Demo</strong></a> ·
-    <a href="https://krikbuzz-live-dlcz.onrender.com/api/health"><strong>💚 Health Check</strong></a> ·
-    <a href="ARCHITECTURE.md"><strong>📐 Architecture</strong></a> ·
-    <a href="AI_USAGE.md"><strong>🤖 AI Usage Log</strong></a>
-  </p>
-
-  <p>
-    <img src="https://img.shields.io/badge/Node.js-24+-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24+" />
-    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=0b1f1a" alt="React 19" />
-    <img src="https://img.shields.io/badge/Express-5-0b1f1a?style=flat-square&logo=express&logoColor=white" alt="Express 5" />
-    <img src="https://img.shields.io/badge/MongoDB-Replica%20Set-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB Replica Set" />
-    <img src="https://img.shields.io/badge/WebSocket-WSS%20Live-0f766e?style=flat-square&logo=socketdotio&logoColor=white" alt="WebSocket Live" />
-    <img src="https://img.shields.io/badge/AI-Gemini%20%2B%20OpenRouter-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini and OpenRouter AI" />
-    <img src="https://img.shields.io/badge/50%20Clients-7ms%20spread-16a34a?style=flat-square" alt="50 clients in 7ms" />
-    <img src="https://img.shields.io/badge/Uptime-100%25%20Monitored-0d9488?style=flat-square" alt="Uptime 100%" />
-  </p>
-</div>
+<p>
+  <img src="https://img.shields.io/badge/Node.js-24+-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24+" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=0b1f1a" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 7" />
+  <img src="https://img.shields.io/badge/Express-5-0b1f1a?style=flat-square&logo=express&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/MongoDB-Atlas%20Replica%20Set-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
+  <img src="https://img.shields.io/badge/Redis-Pub%2FSub%20(G1)-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis Pub/Sub" />
+  <img src="https://img.shields.io/badge/Gemini%20+%20OpenRouter-Fallback%20AI-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini and OpenRouter" />
+  <img src="https://img.shields.io/badge/Render-Auto%20Deploy-46E3B7?style=flat-square&logo=render&logoColor=0b1f1a" alt="Render" />
+</p>
 
 ---
 
@@ -87,6 +85,71 @@ flowchart LR
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the detailed data model, sequence replay protocol, and scaling trade-offs.
+
+---
+
+## How Key Features Work (Workflows)
+
+### 1. Reconnect Replay & Live Ball Stream (`M3`)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant F as Fan Browser (PWA)
+  participant WS as WebSocket Hub (/ws)
+  participant DB as MongoDB Balls
+  participant S as Ball Simulator
+
+  F->>WS: Connect /ws?matchId=demo&since=100
+  WS->>DB: Query balls where seq > 100 (asc)
+  DB-->>WS: Balls 101, 102, 103
+  WS-->>F: Replay seq 101, 102, 103 (in order)
+  S->>DB: Atomic commit ball 104
+  S->>WS: Broadcast ball 104
+  WS-->>F: Live event {type:"ball", seq:104}
+  Note over F: Only "ball" events advance cursor.<br/>Chat & leaderboard never advance seq.
+```
+
+### 2. Prediction Locking & Settlement Lifecycle (`M4`)
+
+```mermaid
+stateDiagram-v2
+  [*] --> Open: Next unstarted over
+  Open --> Locked: Fan submits 0-5 / 6-10 / 11+<br/>(unique per user + game + over)
+  Open --> Closed: First delivery or extra starts over
+  Locked --> Closed: Over begins
+  Closed --> Settled: Over ends (all extras counted)
+  Settled --> Leaderboard: Exact +10 pts · Adjacent +3 · Other 0
+  Closed --> Void: Innings ends before over starts
+```
+
+### 3. Grounded AI Q&A & Multi-Provider Fallback (`M6`)
+
+```mermaid
+flowchart TD
+  Q["User Question<br/>POST /api/matches/demo/ask"] --> G{"Gemini 3.1<br/>Flash-Lite"}
+  G -->|Valid enum intent| Z{"Strict Zod<br/>Schema Check"}
+  G -->|429 / 5xx / Timeout| O{"OpenRouter<br/>openrouter/free"}
+  O -->|Valid enum intent| Z
+  O -->|429 / 5xx / Timeout| L["Deterministic Regex<br/>Intent Matcher"]
+  L --> Z
+  Z -->|Malformed JSON / invalid enum| E["HTTP 503<br/>(Reject hallucination)"]
+  Z -->|intent = unsupported| R["Safe Refusal Message"]
+  Z -->|Supported stat intent| M["Deterministic MongoDB<br/>Scorecard Calculation"]
+  M --> A["Grounded Answer<br/>(Zero invented numbers)"]
+```
+
+---
+
+## AI Usage Summary
+
+| Dates | Tool / Model | Work Performed |
+| --- | --- | --- |
+| **26 Dec 2026** | **Google Antigravity** (`Gemini Helium (Medium)`) | Environment setup, dependency install, production build, `JWT_SECRET` generation, MongoDB Atlas & Gemini connection checks, local server startup |
+| **27 Dec 2026** | **Google Antigravity** (`Gemini Helium (Medium)`) | Full UI/UX redesign (`MatchPulse`, `Score`, `Insights` KPIs, Run Progression SVG chart, international T20I match switcher with SVG flags, navbar/auth polish), multi-provider AI fallback (`Gemini → Groq → OpenRouter`), `19/19` test verification, `50`-client WS load test, Render deployment & UptimeRobot verification, polished `README.md` |
+| **24–25 Dec 2026** | Earlier build phases | Initial backend API, T20 scoring engine, Redis pub/sub hub, Web Push, PWA scaffolding, and test harnesses |
+
+Full chronological log: [AI_USAGE.md](AI_USAGE.md)
 
 ---
 

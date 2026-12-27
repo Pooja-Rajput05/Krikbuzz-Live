@@ -1,38 +1,30 @@
-import { useEffect, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { MatchProvider, useMatchData } from './context/MatchContext'
 import Header, { Footer } from './components/layout/Header'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
-import Home from './pages/Home'
 import MatchCentre from './pages/MatchCentre'
 import Leaderboard from './pages/Leaderboard'
+import ActionPage from './pages/ActionPage'
 
 function PageStart() {
-  const previous = useRef()
-  const { pathname, hash, key, search } = useLocation()
+  const { pathname } = useLocation()
   useEffect(() => {
-    const titles = {'/':'Live T20', '/match':'Match centre', '/leaderboard':'Fan rankings', '/login':'Sign in', '/signup':'Join'}
-    document.title = (titles[pathname] || 'Cricket') + ' | Krikbuzz Live'
-    const switchingTab = previous.current === '/match' && pathname === '/match' && search
-    previous.current = pathname
-    if (switchingTab && !hash) return
-    if (!hash) {
-      window.scrollTo({top:0, behavior:'instant'})
-      return
+    const titles = {
+      '/': 'Live T20 Match',
+      '/match': 'Match Centre',
+      '/predict': 'Predict the Over',
+      '/ask': 'Ask the Match',
+      '/chat': 'Fan Chat',
+      '/leaderboard': 'Leaderboard',
+      '/login': 'Sign in',
+      '/signup': 'Create account',
     }
-    const scroll = () => {
-      const section = document.getElementById(hash.slice(1))
-      section?.scrollIntoView()
-      return !!section
-    }
-    if (scroll()) return
-    const observer = new MutationObserver(() => { if (scroll()) observer.disconnect() })
-    observer.observe(document.querySelector('main'), {childList:true, subtree:true})
-    return () => observer.disconnect()
-  }, [pathname, hash, key, search])
+    document.title = (titles[pathname] || 'Live Cricket') + ' | Krikbuzz Live'
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname])
   return null
 }
 
@@ -44,31 +36,48 @@ function reopenUrl() {
 
 function LivePages() {
   const { match, issue, retry, status, siteAccess } = useMatchData()
-  return <>
-    {(issue || status === 'Reconnecting') && <div className="panel row mb-4" role="alert">
-      {issue || 'Reconnecting to live scores…'}{siteAccess
-        ? <a className="primary" href={reopenUrl()}>Reopen</a>
-        : <button onClick={retry}>Retry</button>}</div>}
-    {match ? <Outlet/> : issue ? null : <div className="panel h-64 motion-safe:animate-pulse" role="status">Loading match…</div>}
-  </>
+  return (
+    <>
+      {(issue || status === 'Reconnecting') && (
+        <div className="statusBanner row" role="alert">
+          <span>{issue || 'Reconnecting to live scores…'}</span>
+          {siteAccess
+            ? <a className="primary" href={reopenUrl()}>Reopen</a>
+            : <button className="primary" onClick={retry}>Retry</button>}
+        </div>
+      )}
+      {match ? <Outlet /> : issue ? null : (
+        <div className="card panelPad" style={{ height: 260 }} role="status">
+          Connecting to live match…
+        </div>
+      )}
+    </>
+  )
 }
 
 export default function App() {
-  return <BrowserRouter><AuthProvider>
-    <PageStart/>
-    <Header/>
-    <main className="wrap">
-      <Routes>
-        <Route path="/login" element={<Login/>}/>
-        <Route path="/signup" element={<Signup/>}/>
-        <Route element={<MatchProvider><LivePages/></MatchProvider>}>
-          <Route index element={<Home/>}/>
-          <Route path="/match" element={<MatchCentre/>}/>
-          <Route path="/leaderboard" element={<Leaderboard/>}/>
-        </Route>
-        <Route path="*" element={<Navigate to="/" replace/>}/>
-      </Routes>
-    </main>
-    <Footer/>
-  </AuthProvider></BrowserRouter>
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <PageStart />
+        <Header />
+        <main className="wrap">
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route element={<MatchProvider><LivePages /></MatchProvider>}>
+              <Route index element={<MatchCentre />} />
+              <Route path="/match" element={<MatchCentre />} />
+              <Route path="/predict" element={<ActionPage mode="predict" />} />
+              <Route path="/ask" element={<ActionPage mode="ask" />} />
+              <Route path="/chat" element={<ActionPage mode="chat" />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+        <Footer />
+      </AuthProvider>
+    </BrowserRouter>
+  )
 }

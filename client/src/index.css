@@ -569,8 +569,8 @@ tbody tr:hover { background: var(--brand-soft); }
 
 /* Insights */
 .runGraph { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
-.runGraph svg { width: 100%; height: auto; margin-top: 10px; overflow: visible; }
-.runGraph svg text { font: 600 11px var(--font-mono); fill: var(--muted); }
+.runGraph svg.runGraphSvg { width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+.runGraph svg.runGraphSvg text { font: 600 11.5px var(--font-mono); fill: var(--muted); }
 .graphLegend { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--muted); }
 .graphLegend span { display: inline-flex; align-items: center; gap: 6px; }
 .graphLegend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
@@ -809,3 +809,76 @@ th { font-size: 12px; }
 .inputWithIcon input { padding-left: 42px; margin-top: 0; font-size: 15px; }
 .inputWithIcon.password input { padding-right: 46px; }
 .inputWithIcon .pwToggle { position: absolute; right: 4px; width: 38px; height: 38px; color: var(--muted); }
+
+/* Enhanced Luminous Navbar & Glossy Sign-in Button */
+header.siteHeader {
+  background: linear-gradient(90deg, #0b241e 0%, #0e2e26 50%, #0b241e 100%);
+  border-bottom: 1px solid #34d39955;
+  box-shadow: 0 8px 30px -10px #061712aa, inset 0 -1px 0 #d4ef9922;
+}
+.pillNav {
+  background: #0a1f1a;
+  border: 1px solid #2e6357;
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+.pillNav a {
+  font-size: 15px;
+  padding: 9px 18px;
+  color: #cbe6de;
+}
+.pillNav a:hover { color: #ffffff; background: #ffffff14; }
+.pillNav a[aria-current="page"] {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  box-shadow: 0 4px 18px -2px #10b981aa, inset 0 1px 0 #ffffff44;
+}
+.headerLogin {
+  min-height: 44px; padding: 0 20px; border-radius: 12px;
+  background: linear-gradient(135deg, #e5ff9c 0%, #bef264 55%, #a3e635 100%);
+  color: #0b1f1a !important;
+  font-size: 15px; font-weight: 800;
+  box-shadow: 0 6px 20px -4px #a3e635aa, inset 0 1px 0 #ffffffcc;
+}
+.headerLogin:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -4px #bef264cc, inset 0 1px 0 #ffffff;
+}
+.headerUser {
+  min-height: 44px; padding: 0 15px; border-radius: 12px;
+  background: linear-gradient(135deg, #14362e, #0e2822);
+  border: 1px solid #34d39966;
+  color: #ecfdf5; font-size: 14.5px; font-weight: 700;
+  box-shadow: inset 0 1px 0 #ffffff1a;
+}
+.headerUser:hover { border-color: #d4ef99aa; transform: translateY(-1px); }
+
+/* Enhanced Glowing Auth Card */
+.authCard {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--line));
+  box-shadow: 0 28px 65px -24px #0c7f6240, 0 4px 14px #0000000c;
+}
+.authCard::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #0c7f62, #34d399, #d4ef99, #fbbf24);
+}
+.authCrest h1 { font-size: 30px; }
+.authCrest p { font-size: 15px; }
+
+/* Extra Comfortable Overall Font Scale */
+body { font-size: 17px; }
+small { font-size: 13.5px; }
+h2 { font-size: 24px; }
+h3 { font-size: 19px; }
+.tabs button { font-size: 15.5px; }
+.deliveryOv { font-size: 15px; }
+.deliveryBody strong { font-size: 17px; }
+.deliveryBody p { font-size: 15.5px; }
+.deliveryMeta b { font-size: 15.5px; }
+.fixtureTab { font-size: 14.5px; }
+table { font-size: 15.5px; }
+.bubble { font-size: 15.5px; }
+.promptGrid button { font-size: 15px; }
+.kpiCard strong { font-size: 32px; }
+.onfieldCardRow span { font-size: 17px; }
+.onfieldCardRow strong { font-size: 19px; }

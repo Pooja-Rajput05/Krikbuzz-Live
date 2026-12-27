@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Activity, Table2, ChartNoAxesCombined, Radio, RotateCcw, ArrowRight, Sparkles, Target, Zap } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useActiveMatch } from '../context/ActiveMatchContext'
 import { useMatchData } from '../context/MatchContext'
 import { api, demo } from '../services/api'
 import Score, { CompactScore, TeamCrest, Chip, useScore } from '../components/match/Score'
@@ -110,7 +111,7 @@ function IntlMatchView({ fixture }) {
             )}
 
             <div className="heroActions">
-              <Link className="heroCtaPrimary" to="/predict"><Target size={15} />Predict demo match <ArrowRight size={15} /></Link>
+              <Link className="heroCtaPrimary" to="/predict"><Target size={15} />Predict {fixture.label} <ArrowRight size={15} /></Link>
               <Link className="heroCtaGhost" to="/ask"><Sparkles size={15} />Ask AI</Link>
             </div>
           </div>
@@ -162,13 +163,12 @@ function IntlMatchView({ fixture }) {
 export default function MatchCentre() {
   const [params, setParams] = useSearchParams()
   const activeTab = tabs.find(t => t.id === params.get('view')) || tabs[0]
-  const [activeMatch, setActiveMatch] = useState('demo')
+  const { activeMatchId: activeMatch, setActiveMatchId: setActiveMatch, selectedIntl } = useActiveMatch()
   const [catchUpOpen, setCatchUpOpen] = useState(false)
   const heroRef = useRef(null)
   const { user } = useAuth()
   const { match, balls } = useMatchData()
   const { score: demoScore, team: demoTeam } = useScore()
-  const selectedIntl = INTL_MATCHES.find(m => m.id === activeMatch)
 
   return (
     <div className="matchMain">

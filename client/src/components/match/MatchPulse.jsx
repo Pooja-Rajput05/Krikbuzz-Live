@@ -188,62 +188,81 @@ export function RunGraph({ match, balls }) {
 
   return (
     <section className="runGraph" aria-label="Run progression">
-      <div className="row">
-        <h3><ChartNoAxesCombined size={18} aria-hidden="true" /> Run progression</h3>
+      <div className="row" style={{ flexWrap: 'wrap', gap: 10 }}>
+        <h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <ChartNoAxesCombined size={19} style={{ width: 19, height: 19, color: 'var(--brand)', flex: 'none' }} aria-hidden="true" />
+          Run progression
+        </h3>
         <div className="graphLegend">
           {paths.map(p => (
             <span key={p.team}>
               <i className={p.primary ? 'leg1' : 'leg2'} aria-hidden="true" />
-              {p.team} <b>{p.points.at(-1)?.runs ?? 0}</b>
+              <strong>{p.team}</strong> {p.points.at(-1)?.runs ?? 0}
             </span>
           ))}
+          <span style={{ color: 'var(--danger)' }}>
+            <i style={{ background: 'var(--danger)', borderRadius: '50%' }} aria-hidden="true" />
+            Wicket
+          </span>
         </div>
       </div>
       <svg
-        viewBox="0 0 560 198"
+        className="runGraphSvg"
+        viewBox="0 0 560 205"
         role="img"
         aria-label={`Run progression chart: ${paths.map(p => `${p.team} ${p.points.at(-1)?.runs ?? 0} runs`).join(', ')}`}
       >
+        <defs>
+          <linearGradient id="areaGrad1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#0c7f62" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#0c7f62" stopOpacity="0.01" />
+          </linearGradient>
+          <linearGradient id="areaGrad2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#d97706" stopOpacity="0.26" />
+            <stop offset="100%" stopColor="#d97706" stopOpacity="0.01" />
+          </linearGradient>
+        </defs>
         {[0, 1, 2, 3, 4].map(i => {
           const val = Math.round((peakRuns * i) / 4)
           return (
             <g key={i}>
-              <text x="32" y={y(val) + 4} textAnchor="end">{val}</text>
-              <line x1="40" y1={y(val)} x2="536" y2={y(val)} stroke="var(--line)" strokeDasharray={i ? '4 4' : undefined} />
+              <text x="34" y={y(val) + 4} textAnchor="end">{val}</text>
+              <line x1="42" y1={y(val)} x2="538" y2={y(val)} stroke="var(--line)" strokeWidth="1" strokeDasharray={i ? '4 4' : undefined} />
             </g>
           )
         })}
         {[0, 5, 10, 15, 20].map(ov => (
-          <text key={ov} x={x(ov * 6)} y="188" textAnchor="middle">{ov}</text>
+          <text key={ov} x={x(ov * 6)} y="192" textAnchor="middle">{ov} ov</text>
         ))}
         {paths.map(p => {
-          const stroke = p.primary ? 'var(--green)' : '#d98737'
+          const stroke = p.primary ? '#0c7f62' : '#d97706'
+          const fill = p.primary ? 'url(#areaGrad1)' : 'url(#areaGrad2)'
           const lastPt = p.points.at(-1)
+          const polyPts = p.points.map(pt => `${x(pt.legal)},${y(pt.runs)}`).join(' ')
+          const areaPts = `${x(p.points[0].legal)},168 ${polyPts} ${x(lastPt.legal)},168`
           return (
             <g key={p.team}>
+              <polygon points={areaPts} fill={fill} />
               <polyline
                 fill="none"
                 stroke={stroke}
-                strokeWidth="3"
+                strokeWidth="3.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                points={p.points.map(pt => `${x(pt.legal)},${y(pt.runs)}`).join(' ')}
+                points={polyPts}
               />
               {p.points.map((pt, idx) => pt.wicket ? (
-                <circle key={idx} cx={x(pt.legal)} cy={y(pt.runs)} r="4.2" fill="var(--red)" stroke="var(--surface)" strokeWidth="1.5">
+                <circle key={idx} cx={x(pt.legal)} cy={y(pt.runs)} r="5" fill="#dc2626" stroke="#ffffff" strokeWidth="2">
                   <title>{p.team} wicket at {pt.runs} runs</title>
                 </circle>
               ) : null)}
               {lastPt && (
-                <circle cx={x(lastPt.legal)} cy={y(lastPt.runs)} r="4.5" fill={lastPt.wicket ? 'var(--red)' : stroke} />
+                <circle cx={x(lastPt.legal)} cy={y(lastPt.runs)} r="5.5" fill={lastPt.wicket ? '#dc2626' : stroke} stroke="#ffffff" strokeWidth="2" />
               )}
             </g>
           )
         })}
       </svg>
-      <div className="row graphFoot">
-        <small>Overs · Red dots mark wickets</small>
-      </div>
       {comparison && <p className="parNote">{comparison}</p>}
     </section>
   )

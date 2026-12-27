@@ -21,6 +21,8 @@ export function useScore() {
 
 export default function Score() {
   const { score, team, recent, result, status, latest } = useScore()
+  const [overs, extraBalls] = String(score.overs).split('.')
+  const remaining = 120 - Number(overs)*6 - Number(extraBalls || 0)
   return <section className="hero panel">
     <div className="row">
       <small className="live">{status === 'Connected' ? '● LIVE' : status}</small>
@@ -35,6 +37,10 @@ export default function Score() {
       {score.target && <><span>Target <strong>{score.target}</strong></span>
         <span>RRR <strong>{score.requiredRate?.toFixed(2) ?? '—'}</strong></span></>}
     </div>
+    {score.target && !result && <div className="chase">
+      <strong>{team} need {score.target - score.runs} from {remaining} {remaining === 1 ? 'ball' : 'balls'}</strong>
+      <progress aria-label="Runs scored towards target" value={score.runs} max={score.target}/>
+    </div>}
     <div className="scoreFoot"><div className="recent"><small>Last six</small>{recent.map(b => <Chip key={b.seq} ball={b}/>)}</div>
     <WicketAlerts/></div>
     {result && <strong>{resultText(result)}</strong>}

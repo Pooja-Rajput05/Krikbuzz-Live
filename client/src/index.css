@@ -487,7 +487,7 @@ footer button:hover:not(:disabled) {color:#0b2a21}
 .overChart span:nth-child(3) {grid-column:10}
 .overChart span:nth-child(4) {grid-column:15}
 .overChart span:last-child {grid-column:20}
-.overChart li>div {height:40px;border-radius:4px;background:var(--tint);display:flex;align-items:end}
+.overChart li div {height:40px;border-radius:4px;background:var(--tint);display:flex;align-items:end}
 .overChart i {background:var(--green);width:100%;min-height:2px;border-radius:4px}
 .overChart i.newest {background:#d98737}
 .overChart b {height:18px;display:block;color:var(--ink)}
@@ -532,4 +532,40 @@ footer {background:linear-gradient(95deg,#09281ef0,#09281efc 64%),url('/images/s
   .sideplays a {gap:10px}
   .sideplays h3 {font-size:20px}
   .extras {padding:18px 0}
+}
+
+/* Review an over without pausing the live scoreboard. */
+.overChart .row span {font-size:12px;color:var(--muted)}
+.overChart a {display:block;color:inherit;font-size:inherit;border-radius:4px}
+.overChart .unplayed {margin-top:18px}
+.overChart a:hover i,.overChart a:focus-visible i {background:#d98737}
+.reviewTools,.reviewTools>div,.overBalls {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.reviewTools {justify-content:space-between;margin-bottom:16px;gap:10px}
+.reviewTools select,.review button {border:1px solid var(--line);border-radius:20px;padding:6px 12px;font:600 13px Arial;min-height:36px;color:var(--green);background:var(--surface)}
+.reviewTools select {cursor:pointer}
+.reviewTools button[aria-pressed=true] {background:var(--tint);border-color:var(--green)}
+.overReview,.comparison {background:var(--paper);padding:16px;border-radius:14px;margin-bottom:14px}
+.overBalls {margin:10px 0}
+.overReview p {font-size:12px}
+.comparison .row>div:last-child,.metric b:last-child {text-align:right}
+.comparison strong {display:block;font:700 26px var(--serif);margin:4px 0 10px}
+.metric {display:grid;grid-template-columns:42px 1fr 70px 1fr 42px;align-items:center;margin-top:9px;font-size:13px}
+.metric span {text-align:center;color:var(--muted)}
+.metric div,.metric i {display:block;border-radius:6px;height:7px;background:var(--tint)}
+.metric i {background:var(--green);margin-left:auto}
+.metric div:nth-of-type(2) i {margin:0;background:#d98737}
+.chase {margin-top:12px;color:var(--green);font-size:14px}
+.chase progress {appearance:none;display:block;width:100%;height:5px;border:none;border-radius:8px;overflow:hidden;margin-top:6px;background:var(--line)}
+.chase progress::-webkit-progress-bar {background:var(--line)}
+.chase progress::-webkit-progress-value {background:var(--green)}
+.chase progress::-moz-progress-bar {background:var(--green)}
+@media(max-width:540px){
+  .reviewTools>div {width:100%;gap:3px}
+  .reviewTools button {flex:auto;font-size:12px;padding:5px 4px}
+  .comparison,.overReview {padding:10px}
+  .comparison small {font-size:10px;letter-spacing:0}
+  .overChart .row {flex-wrap:wrap;gap:3px}
+  .overChart li {min-width:0}
+  .overChart ol,.overChart>.row:last-child {grid-template-columns:repeat(20,minmax(0,1fr))}
+  .hero:has(.chase) {position:static}
 }

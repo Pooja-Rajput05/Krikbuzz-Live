@@ -45,13 +45,15 @@ function OverChart({gameId, innings}) {
   if (!totals.size) return null
   const peak = Math.max(12, ...totals.values())
   return <div className="overChart">
-    <div className="row"><strong>Runs per over</strong><small>Innings {innings}</small></div>
+    <div className="row"><strong>Runs per over</strong><span>Choose a bar to review play</span></div>
     <ol aria-label="Runs by over">{Array.from({length:20}, (_,i) => {
       const runs = totals.get(i+1)
-      return <li key={i} title={'Over '+(i+1)+(runs == null ? ' · Not started' : ' · '+runs+' runs')}>
-        <span className="sr-only">Over {i+1}, </span>
-        <b>{runs ?? ''}</b>
-        <div>{runs != null && <i className={i+1 === totals.size ? 'newest' : ''} style={{height:100*runs/peak+'%'}}/>}</div>
+      const label = 'Over '+(i+1)+' · '+runs+' runs'
+      return <li key={i}>{runs == null ? <div className="unplayed"/> :
+        <Link aria-label={label} title={label} to={'/match?view=feed&game='+gameId+'&innings='+innings+'&over='+(i+1)+'#views'}>
+          <b>{runs}</b>
+          <div><i className={i+1 === totals.size ? 'newest' : ''} style={{height:100*runs/peak+'%'}}/></div>
+        </Link>}
       </li>
     })}</ol>
     <div className="row"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span></div>

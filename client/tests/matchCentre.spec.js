@@ -102,3 +102,17 @@ test('gateway sign-in preserves the fan session and lets the page reopen', async
   await page.getByRole('link',{name:'Reopen'}).click()
   await expect(page.getByLabel('Fan messages')).toBeVisible()
 })
+
+test('a runs chart bar opens the selected over and returns to live play', async ({page}) => {
+  await page.setViewportSize({width:320,height:740})
+  await page.goto('/')
+  await page.locator('.overChart a').first().click()
+  await expect(page.locator('.overBalls .chip').first()).toBeVisible()
+  await expect(page.getByLabel('Review an over')).toHaveValue('1-1')
+  await page.getByRole('button',{name:'Wickets',exact:true}).click()
+  await expect(page.getByRole('button',{name:'Wickets',exact:true})).toHaveAttribute('aria-pressed','true')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await page.getByRole('button',{name:'Back to live'}).click()
+  await expect(page.getByLabel('Review an over')).toHaveValue('')
+  await expect(page.locator('.delivery').first()).toBeVisible()
+})

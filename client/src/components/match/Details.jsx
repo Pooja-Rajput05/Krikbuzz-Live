@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useMatchData } from '../../context/MatchContext'
 import { Chip } from './Score'
 
@@ -15,10 +17,55 @@ export function Commentary({limit = 320}) {
   </section>
 }
 
-export function Feed({ limit = 320 }) {
+const filters = {
+  All: () => true,
+  Boundaries: ball => ball.outcome === 4 || ball.outcome === 6,
+  Wickets: ball => ball.wicket,
+  Extras: ball => !ball.legal
+}
+
+export function Feed({ limit }) {
   const { balls, match } = useMatchData()
-  const events = balls.filter(b => b.gameId === match.gameId).reverse().slice(0, limit)
-  if (!events.length) return <p>Waiting for the first delivery…</p>
+  const [params, setParams] = useSearchParams()
+  const [filter, setFilter] = useState('All')
+  const events = balls.filter(b => b.gameId === match.gameId)
+  if (limit) return <Deliveries events={events.slice(-limit).reverse()}/>
+  const groups = new Map()
+  for (const ball of events) {
+    const key = ball.innings + '-' + ball.over
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(ball)
+  }
+  const requested = params.get('innings') + '-' + params.get('over')
+  const selected = Number(params.get('game')) === match.gameId && groups.get(requested)
+  const shown = (selected || events).filter(filters[filter]).reverse()
+  function choose(value) {
+    const [innings, over] = value.split('-')
+    setFilter('All')
+    setParams(value ? {view:'feed', game:String(match.gameId), innings, over} : {view:'feed'}, {preventScrollReset:true})
+  }
+  return <div className="review">
+    <div className="reviewTools">
+      <select aria-label="Review an over" value={selected ? requested : ''} onChange={e => choose(e.target.value)}>
+        <option value="">All overs</option>
+        {Array.from(groups, ([key, list]) =>
+          <option key={key} value={key}>{list[0].innings === 1 ? 'Mumbai' : 'Chennai'} · Over {list[0].over}</option>).reverse()}
+      </select>
+      <div role="group" aria-label="Filter deliveries">{Object.keys(filters).map(name =>
+        <button key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}</div>
+    </div>
+    {selected && <div className="overReview">
+      <div className="row"><strong>{selected.reduce((total,b) => total + b.runs,0)} runs · {selected.filter(b => b.wicket).length} wkts</strong>
+        <button onClick={() => choose('')}>Back to live</button></div>
+      <div className="overBalls">{selected.map(b => <Chip key={b.seq} ball={b}/>)}</div>
+      <p>First to last · {selected.at(-1).overComplete || selected.at(-1).inningsComplete ? 'Complete' : 'In progress'}</p>
+    </div>}
+    <Deliveries key={requested+filter} events={shown} empty={events.length ? 'No deliveries match this filter yet.' : undefined}/>
+  </div>
+}
+
+function Deliveries({events, empty = 'Waiting for the first delivery…'}) {
+  if (!events.length) return <p>{empty}</p>
   return <ol className="scroll">{events.map(b => <li className="delivery" key={b.seq}>
     <span>{b.score.overs}</span><Chip ball={b}/>
     <div><strong>{b.bowler} to {b.batter}</strong>
@@ -27,9 +74,31 @@ export function Feed({ limit = 320 }) {
   </li>)}</ol>
 }
 
+function Comparison({cards}) {
+  const metrics = [
+    ['Fours', c => c.batting.reduce((n,p) => n+p.fours,0)],
+    ['Sixes', c => c.batting.reduce((n,p) => n+p.sixes,0)],
+    ['Extras', c => c.extras],
+    ['Run rate', c => Number(c.runRate || 0).toFixed(2)]
+  ]
+  return <section className="comparison">
+    <div className="row">{cards.map(c => <div key={c.team}><small>{c.team} · {c.overs} ov</small>
+      <strong>{c.runs}/{c.wickets}</strong></div>)}</div>
+    {metrics.map(([name, value]) => {
+      const [a,b] = cards.map(value)
+      const peak = Math.max(1,a,b)
+      return <div className="metric" key={name}>
+        <b>{a}</b><div><i style={{width:a*100/peak+'%'}}/></div>
+        <span>{name}</span>
+        <div><i style={{width:b*100/peak+'%'}}/></div><b>{b}</b>
+      </div>
+    })}
+  </section>
+}
+
 export function Scorecard() {
   const { match } = useMatchData()
-  return <div className="scroll">{[...match.cards].reverse().map(card =>
+  return <div className="scroll">{match.cards.length === 2 && <Comparison cards={match.cards}/>}{[...match.cards].reverse().map(card =>
     <section key={card.team} className="stack">
       <h3>{card.team} · {card.runs}/{card.wickets} ({card.overs})</h3>
       <table><thead><tr><th>Batting</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th title="Strike rate">SR</th></tr></thead>

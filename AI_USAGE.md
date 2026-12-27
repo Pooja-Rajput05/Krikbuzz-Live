@@ -104,3 +104,5 @@ Compared chart totals with the simulator score and reviewed both palettes.
 
 26 December · Codex diagnosed a preview loading report and added a browser
 test for a simulated HTML 401 followed by successful match recovery.
+
+Codex implemented and tested frontend match review, filters and chase visuals. The [reference project](https://github.com/ShanuPrajapati12005/krikbuzz-live) informed feature selection. The implementation uses our T20 data and existing design system.

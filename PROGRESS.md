@@ -111,3 +111,7 @@ Checked seven viewport widths from 320 to 1366 px.
 HTML access errors now preserve fan sessions and offer a network reload.
 Verified the local preview API and consecutive live deliveries. The original
 browser response was unavailable, so the exact trigger remains unconfirmed.
+
+### Interactive match review
+- Open an over from the home chart, inspect its deliveries, filter highlights and return to live play. Added chase progress and a two-innings scorecard comparison.
+- Production build and all 20 browser tests passed, including the 320px chart-to-feed flow.

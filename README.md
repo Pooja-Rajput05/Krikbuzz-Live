@@ -143,11 +143,13 @@ flowchart TD
 
 ## AI Usage Summary
 
-| Dates | Tool / Model | Work Performed |
+| Date | Tool / Model | Work Performed |
 | --- | --- | --- |
-| **26 Dec 2026** | **Google Antigravity** (`Gemini Helium (Medium)`) | Environment setup, dependency install, production build, `JWT_SECRET` generation, MongoDB Atlas & Gemini connection checks, local server startup |
-| **27 Dec 2026** | **Google Antigravity** (`Gemini Helium (Medium)`) | Full UI/UX redesign (`MatchPulse`, `Score`, `Insights` KPIs, Run Progression SVG chart, international T20I match switcher with SVG flags, navbar/auth polish), multi-provider AI fallback (`Gemini → Groq → OpenRouter`), `19/19` test verification, `50`-client WS load test, Render deployment & UptimeRobot verification, polished `README.md` |
-| **24–25 Dec 2026** | Earlier build phases | Initial backend API, T20 scoring engine, Redis pub/sub hub, Web Push, PWA scaffolding, and test harnesses |
+| **23 Dec 2026** | **OpenAI Codex** | Project scaffolding, Express API, MongoDB setup, JWT auth & RBAC, T20 scoring engine, WebSocket hub with `since=<seq>` replay, predictions, leaderboard, fan chat, rate limiting, and initial React UI |
+| **24 Dec 2026** | **OpenAI Codex** | PWA caching, IndexedDB offline scorecard, Web Speech voice Q&A, editorial UI redesign, stadium artwork, Groq → Gemini migration, chat retry fixes, and initial local test checks |
+| **25 Dec 2026** | **OpenAI Codex** | Commentary timing fix, expanded replay/ranking/accessibility tests, Redis pub/sub hub (`G1`), shared Lua chat rate limiter, encrypted Web Push wicket alerts, and multi-server load testing |
+| **26 Dec 2026** | **Google Antigravity** (`Gemini Helium (Medium)`) | Environment setup, dependency install, production build, `JWT_SECRET` generation, MongoDB Atlas & Gemini connectivity checks, local server verification on port `3001` |
+| **27 Dec 2026** | **Google Antigravity** (`Gemini Helium (Medium)`) | Full UI/UX redesign (`MatchPulse`, `Score`, `Insights` KPIs, Run Progression SVG chart, international T20I match switcher with SVG flags, navbar/auth polish), multi-provider AI fallback (`Gemini → Groq → OpenRouter`), `19/19` test verification, `50`-client WS fan-out test (`7ms`), Render deployment, UptimeRobot keep-alive, and polished `README.md` with workflow diagrams |
 
 Full chronological log: [AI_USAGE.md](AI_USAGE.md)
 

@@ -166,7 +166,7 @@ function IntlActionView({ mode, fixture }) {
           <span className="compactEq">{eq}</span>
           <span className="compactRight">
             {lastBall && <><span>Last ball</span><Chip ball={lastBall} /></>}
-            <span>Arena →</span>
+            <span>Match →</span>
           </span>
         </Link>
       </div>

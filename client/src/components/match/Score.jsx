@@ -77,7 +77,7 @@ export function CompactScore({ targetRef, alwaysShow = false }) {
       <span className="compactEq">{eq}</span>
       <span className="compactRight">
         {lastBall && <><span>Last ball</span><Chip ball={lastBall} /></>}
-        {alwaysShow ? <span>Arena →</span> : <ArrowUp size={16} aria-hidden="true" />}
+        {alwaysShow ? <span>Match →</span> : <ArrowUp size={16} aria-hidden="true" />}
       </span>
     </>
   )

@@ -4,7 +4,7 @@ import { Radio, Target, Sparkles, MessageSquare, Trophy, LogOut, Moon, Sun, Arro
 import { useAuth } from '../../context/AuthContext'
 
 const navItems = [
-  { to: '/', label: 'Arena', Icon: Radio, end: true },
+  { to: '/', label: 'Match centre', Icon: Radio, end: true },
   { to: '/predict', label: 'Predict', Icon: Target },
   { to: '/ask', label: 'Ask AI', Icon: Sparkles },
   { to: '/chat', label: 'Stand', Icon: MessageSquare },
@@ -170,7 +170,7 @@ export function Footer() {
           <span className="footerCopy">© {new Date().getFullYear()} Krikbuzz Live · Real-time T20 Match Centre</span>
         </div>
         <div className="footerLinks">
-          <Link to="/">Arena</Link>
+          <Link to="/">Match centre</Link>
           <Link to="/predict">Predict</Link>
           <Link to="/ask">Ask AI</Link>
           <Link to="/chat">Stand</Link>

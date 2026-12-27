@@ -810,47 +810,48 @@ th { font-size: 12px; }
 .inputWithIcon.password input { padding-right: 46px; }
 .inputWithIcon .pwToggle { position: absolute; right: 4px; width: 38px; height: 38px; color: var(--muted); }
 
-/* Enhanced Luminous Navbar & Glossy Sign-in Button */
+/* Clean Refined Navbar (no heavy glow shadows) */
 header.siteHeader {
-  background: linear-gradient(90deg, #0b241e 0%, #0e2e26 50%, #0b241e 100%);
-  border-bottom: 1px solid #34d39955;
-  box-shadow: 0 8px 30px -10px #061712aa, inset 0 -1px 0 #d4ef9922;
+  background: #0d241e;
+  border-bottom: 1px solid #21453b;
+  box-shadow: 0 1px 4px #00000024;
 }
 .pillNav {
-  background: #0a1f1a;
-  border: 1px solid #2e6357;
-  box-shadow: inset 0 1px 0 #ffffff12;
+  background: #0a1b17;
+  border: 1px solid #23493f;
+  box-shadow: none;
 }
 .pillNav a {
-  font-size: 15px;
-  padding: 9px 18px;
-  color: #cbe6de;
+  font-size: 14.5px;
+  padding: 8px 16px;
+  color: #c2dbd3;
 }
-.pillNav a:hover { color: #ffffff; background: #ffffff14; }
+.pillNav a:hover { color: #ffffff; background: #ffffff0e; }
 .pillNav a[aria-current="page"] {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: #0f766e;
   color: #ffffff;
-  box-shadow: 0 4px 18px -2px #10b981aa, inset 0 1px 0 #ffffff44;
+  box-shadow: none;
 }
 .headerLogin {
-  min-height: 44px; padding: 0 20px; border-radius: 12px;
-  background: linear-gradient(135deg, #e5ff9c 0%, #bef264 55%, #a3e635 100%);
+  min-height: 40px; padding: 0 18px; border-radius: 10px;
+  background: #d4ef99;
   color: #0b1f1a !important;
-  font-size: 15px; font-weight: 800;
-  box-shadow: 0 6px 20px -4px #a3e635aa, inset 0 1px 0 #ffffffcc;
+  font-size: 14.5px; font-weight: 700;
+  box-shadow: none;
 }
 .headerLogin:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px -4px #bef264cc, inset 0 1px 0 #ffffff;
+  background: #e1f6b2;
+  transform: translateY(-1px);
+  box-shadow: none;
 }
 .headerUser {
-  min-height: 44px; padding: 0 15px; border-radius: 12px;
-  background: linear-gradient(135deg, #14362e, #0e2822);
-  border: 1px solid #34d39966;
-  color: #ecfdf5; font-size: 14.5px; font-weight: 700;
-  box-shadow: inset 0 1px 0 #ffffff1a;
+  min-height: 40px; padding: 0 14px; border-radius: 10px;
+  background: #14322b;
+  border: 1px solid #285247;
+  color: #ecfdf5; font-size: 14px; font-weight: 600;
+  box-shadow: none;
 }
-.headerUser:hover { border-color: #d4ef99aa; transform: translateY(-1px); }
+.headerUser:hover { border-color: #4f8c7c; transform: none; }
 
 /* Enhanced Glowing Auth Card */
 .authCard {

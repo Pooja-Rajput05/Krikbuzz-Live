@@ -30,8 +30,9 @@ export async function answerQuestion(match, question) {
     )
     intent = classification.intent
   } catch (error) {
+    const hasProvider = Boolean(process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY || process.env.OPENROUTER_API_KEY || process.env.FALLBACK_API_KEY)
     const transient = /HTTP (429|500|502|503|504)\b/.test(error?.message || '') || error?.name === 'TimeoutError' || error?.name === 'AbortError' || error?.name === 'TypeError'
-    if (!process.env.GEMINI_API_KEY || !transient) return null
+    if (!hasProvider || !transient) return null
     intent = classifyLocally(question)
   }
   if (intent === 'unsupported') return refusal

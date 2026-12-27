@@ -55,7 +55,7 @@ export default function Chat() {
         <MessagesSquare />
         <div>
           <h2>Fan chat</h2>
-          <p>React with fans live. For instant match stats, <Link to="/ask">ask Krikbuzz AI</Link>.</p>
+          <p>Live fan-to-fan chatroom — syncs instantly with other fans online. For instant AI stats, <Link to="/ask">ask Krikbuzz AI →</Link></p>
         </div>
       </div>
 

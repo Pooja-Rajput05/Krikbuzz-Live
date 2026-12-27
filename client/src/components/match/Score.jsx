@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUp, Sparkles, Target, Zap } from 'lucide-react'
-import WicketAlerts from './WicketAlerts'
+import { ArrowRight, ArrowUp, Sparkles, Target } from 'lucide-react'
 import { OnField, OverExplorer } from './MatchPulse'
 import { useMatchData } from '../../context/MatchContext'
 import { outcome, resultText } from '../../utils/cricket'
@@ -45,7 +44,7 @@ export function matchEquation(score, team, result) {
     if (need <= 0) return `${team} reached the target`
     return `${team} need ${need} ${need === 1 ? 'run' : 'runs'} from ${ballsLeft} ${ballWord}`
   }
-  return `${team} batting first · ${ballsLeft} ${ballWord} left`
+  return `${team} batting first · ${ballsLeft} ${ballWord} remaining`
 }
 
 export function CompactScore({ targetRef, alwaysShow = false }) {
@@ -73,12 +72,12 @@ export function CompactScore({ targetRef, alwaysShow = false }) {
       <span className="compactScoreMain">
         <TeamCrest team={team} />
         <strong>{team} {score.runs}/{score.wickets}</strong>
-        <span className="mono" style={{ fontSize: 13, color: '#98b2aa' }}>({score.overs})</span>
+        <span className="mono" style={{ fontSize: 13.5, color: '#a7c4bc' }}>({score.overs} ov)</span>
       </span>
       <span className="compactEq">{eq}</span>
       <span className="compactRight">
-        {lastBall && <><span>Last</span><Chip ball={lastBall} /></>}
-        {alwaysShow ? <span>Arena →</span> : <ArrowUp size={15} aria-hidden="true" />}
+        {lastBall && <><span>Last ball</span><Chip ball={lastBall} /></>}
+        {alwaysShow ? <span>Arena →</span> : <ArrowUp size={16} aria-hidden="true" />}
       </span>
     </>
   )
@@ -97,80 +96,62 @@ export function CompactScore({ targetRef, alwaysShow = false }) {
 }
 
 export default function Score({ sectionRef }) {
-  const { score, card, firstCard, team, opponent, recent, result, status, latest, balls } = useScore()
+  const { score, card, firstCard, team, opponent, result, status, latest, balls } = useScore()
   const equation = matchEquation(score, team, result)
 
   return (
     <div className="stack" ref={sectionRef} style={{ gap: 14 }}>
       <section className="arenaHero" aria-label="Live scoreboard">
-        <div className="arenaTop">
-          <div className="arenaMeta">
-            <span className={'liveTag' + (status === 'Connected' ? '' : ' paused')}>
-              <i aria-hidden="true" />
-              {status === 'Connected' ? 'LIVE PLAY' : status}
-            </span>
-            <span>T20 · DEMO</span>
-            <span>·</span>
-            <span>INN {latest.innings}</span>
-            <span>·</span>
-            <span>GAME #{latest.gameId}</span>
-          </div>
-          <WicketAlerts />
-        </div>
-
         <div className="arenaBody">
-          <div>
-            <div className="versusRow">
-              <span className="crestPill batting">
-                <TeamCrest team={team} />
-                {team}
+          <div className="heroMainClean">
+            <div className="arenaMeta">
+              <span className={'liveTag' + (status === 'Connected' ? '' : ' paused')}>
+                <i aria-hidden="true" />
+                {status === 'Connected' ? 'LIVE' : status}
               </span>
-              <span className="vsChip">VS</span>
-              <span className="crestPill">
-                <TeamCrest team={opponent} />
-                {opponent}
-              </span>
+              <span>T20</span>
+              <span>· {latest.innings === 1 ? '1st' : '2nd'} innings</span>
+              <span>· Game #{latest.gameId}</span>
             </div>
 
             <div aria-live="polite" aria-atomic="true">
-              <div className="scoreLine">
-                <strong className="scoreBig" key={latest.seq}>{score.runs}/{score.wickets}</strong>
-                <span className="scoreOv">{score.overs} ov</span>
+              <div className="heroTeamRow">
+                <TeamCrest team={team} />
+                <span className="heroTeamName">{team}</span>
+                <strong className="heroScoreClean" key={latest.seq}>{score.runs}/{score.wickets}</strong>
+                <span className="heroOversClean">({score.overs} ov)</span>
               </div>
-              <p className="oppSummary">
-                {opponent}: {firstCard ? <strong>{firstCard.runs}/{firstCard.wickets} ({firstCard.overs} ov)</strong> : 'Yet to bat'}
-              </p>
+              <div className="heroOppRow">
+                <TeamCrest team={opponent} />
+                <span className="heroOppName">{opponent}</span>
+                {firstCard ? (
+                  <>
+                    <strong className="heroOppScore">{firstCard.runs}/{firstCard.wickets}</strong>
+                    <span className="heroOversClean">({firstCard.overs} ov)</span>
+                  </>
+                ) : (
+                  <span className="heroYetToBat">Yet to bat</span>
+                )}
+              </div>
             </div>
 
-            <div className="eqBadge">
-              <Zap size={15} aria-hidden="true" />
-              {equation}
-            </div>
+            <p className="heroEqClean">{equation}</p>
 
-            <div className="ratePills">
-              <span className="ratePill">CRR <strong>{score.runRate?.toFixed(2) ?? '—'}</strong></span>
+            <div className="heroRatesClean">
+              <span>Run rate <strong>{score.runRate?.toFixed(2) ?? '—'}</strong></span>
               {score.target != null && (
                 <>
-                  <span className="ratePill">RRR <strong>{score.requiredRate?.toFixed(2) ?? '—'}</strong></span>
-                  <span className="ratePill">TARGET <strong>{score.target}</strong></span>
+                  <span>Required <strong>{score.requiredRate?.toFixed(2) ?? '—'}</strong></span>
+                  <span>Target <strong>{score.target}</strong></span>
                 </>
               )}
-              <span className="ratePill">EXTRAS <strong>{card?.extras ?? 0}</strong></span>
+              <span>Extras <strong>{card?.extras ?? 0}</strong></span>
             </div>
-
-            {recent.length > 0 && (
-              <div className="heroLastSix" aria-label="Last six deliveries">
-                <small>LAST 6</small>
-                <div className="explorerChips" style={{ flex: 'none' }}>
-                  {recent.map(b => <Chip key={b.seq} ball={b} />)}
-                </div>
-              </div>
-            )}
 
             <div className="heroActions">
               <Link className="heroCtaPrimary" to="/predict">
                 <Target size={15} aria-hidden="true" />
-                Call next over
+                Predict over
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link className="heroCtaGhost" to="/ask">

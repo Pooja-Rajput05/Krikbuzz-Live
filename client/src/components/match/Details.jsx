@@ -243,9 +243,80 @@ export function Scorecard() {
 
 export function Insights() {
   const { match, balls } = useMatchData()
+  const cards = match.cards || []
+  const current = cards.at(-1)
+  const allBatters = cards.flatMap(c => c.batting.map(p => ({ ...p, team: c.team })))
+  const allBowlers = cards.flatMap(c => c.bowling.map(p => ({ ...p, team: c.team })))
+
+  const totalRuns = cards.reduce((s, c) => s + (c.runs || 0), 0)
+  const totalWickets = cards.reduce((s, c) => s + (c.wickets || 0), 0)
+  const totalFours = allBatters.reduce((s, p) => s + (p.fours || 0), 0)
+  const totalSixes = allBatters.reduce((s, p) => s + (p.sixes || 0), 0)
+
+  const topBatters = [...allBatters].sort((a, b) => b.runs - a.runs).filter(p => p.runs > 0).slice(0, 4)
+  const topBowlers = [...allBowlers].sort((a, b) => b.wickets - a.wickets || a.runs - b.runs).filter(p => p.balls > 0).slice(0, 4)
+  const maxRuns = Math.max(1, ...topBatters.map(p => p.runs))
+
   return (
-    <div className="stack">
+    <div className="stack insightsEnhanced">
+      <div className="kpiGrid" aria-label="Match summary stats">
+        <div className="kpiCard">
+          <small>Match Runs</small>
+          <strong>{totalRuns}</strong>
+          <span>{cards.length === 2 ? 'Across both innings' : '1st innings'}</span>
+        </div>
+        <div className="kpiCard">
+          <small>Wickets</small>
+          <strong>{totalWickets}</strong>
+          <span>{current?.overs ?? '0.0'} ov this innings</span>
+        </div>
+        <div className="kpiCard">
+          <small>Boundaries</small>
+          <strong>{totalFours + totalSixes}</strong>
+          <span>{totalFours} fours · {totalSixes} sixes</span>
+        </div>
+        <div className="kpiCard">
+          <small>Current RR</small>
+          <strong>{current?.runRate?.toFixed(2) ?? '—'}</strong>
+          <span>{current?.requiredRate != null ? `RRR ${current.requiredRate.toFixed(2)}` : 'Batting first'}</span>
+        </div>
+      </div>
+
       <RunGraph match={match} balls={balls} />
+
+      <div className="leadersGrid">
+        <section className="leaderCard stack">
+          <h3>Top batters</h3>
+          {topBatters.length ? topBatters.map(p => (
+            <div key={`${p.team}-${p.name}`} className="leaderBarRow">
+              <div className="row">
+                <strong>{p.name} <small>({p.team})</small></strong>
+                <span className="mono"><b>{p.runs}</b> ({p.balls})</span>
+              </div>
+              <div className="leaderBarTrack">
+                <i style={{ width: `${(p.runs / maxRuns) * 100}%` }} />
+              </div>
+            </div>
+          )) : <small>Waiting for runs on the board.</small>}
+        </section>
+
+        <section className="leaderCard stack">
+          <h3>Top bowlers</h3>
+          {topBowlers.length ? topBowlers.map(p => (
+            <div key={`${p.team}-${p.name}`} className="bowlerStatRow">
+              <div>
+                <strong>{p.name}</strong>
+                <small style={{ display: 'block' }}>{p.team} · {Math.floor(p.balls / 6)}.{p.balls % 6} ov</small>
+              </div>
+              <div className="mono" style={{ textAlign: 'right' }}>
+                <strong style={{ color: 'var(--brand)', fontSize: 16 }}>{p.wickets}/{p.runs}</strong>
+                <small style={{ display: 'block' }}>Econ {((p.runs * 6) / p.balls).toFixed(2)}</small>
+              </div>
+            </div>
+          )) : <small>Waiting for bowling figures.</small>}
+        </section>
+      </div>
+
       <InningsSummary embedded />
     </div>
   )

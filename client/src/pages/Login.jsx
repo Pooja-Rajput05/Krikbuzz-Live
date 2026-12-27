@@ -1,4 +1,4 @@
-import { Eye, EyeOff, ArrowRight } from 'lucide-react'
+import { Eye, EyeOff, ArrowRight, Mail, Lock, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -28,8 +28,9 @@ export default function Login({ signup = false }) {
       <div className="authCard">
         <div className="authCrest">
           <BrandMark />
-          <h1>{signup ? 'Join the Arena' : 'Welcome back'}</h1>
-          <p>{signup ? 'Create your fan profile to predict & chat live.' : 'Sign in to lock predictions and check your rank.'}</p>
+          <span className="authLivePill"><i aria-hidden="true" /> Live T20 Match Centre</span>
+          <h1>{signup ? 'Join Krikbuzz Live' : 'Welcome back'}</h1>
+          <p>{signup ? 'Create your fan account to predict overs and chat live.' : 'Sign in to lock predictions, earn points, and climb the ranks.'}</p>
         </div>
 
         <div className="authSwitcher" role="tablist" aria-label="Account mode">
@@ -41,16 +42,23 @@ export default function Login({ signup = false }) {
           {signup && (
             <label>
               Display name
-              <input name="name" placeholder="e.g. ViratFan18" autoComplete="nickname" maxLength={80} required />
+              <div className="inputWithIcon">
+                <UserRound size={17} aria-hidden="true" />
+                <input name="name" placeholder="e.g. ViratFan18" autoComplete="nickname" maxLength={80} required />
+              </div>
             </label>
           )}
           <label>
-            Email
-            <input name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
+            Email address
+            <div className="inputWithIcon">
+              <Mail size={17} aria-hidden="true" />
+              <input name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
+            </div>
           </label>
           <div>
             <label htmlFor="password">Password</label>
-            <div className="password">
+            <div className="inputWithIcon password">
+              <Lock size={17} aria-hidden="true" />
               <input
                 id="password"
                 type={visible ? 'text' : 'password'}
@@ -62,6 +70,7 @@ export default function Login({ signup = false }) {
               />
               <button
                 type="button"
+                className="pwToggle"
                 aria-label={visible ? 'Hide characters' : 'Show characters'}
                 aria-pressed={visible}
                 onClick={() => setVisible(v => !v)}
@@ -71,7 +80,7 @@ export default function Login({ signup = false }) {
             </div>
           </div>
           {error && <p role="alert">{error}</p>}
-          <button className="primary" style={{ width: '100%', marginTop: 4 }} disabled={busy}>
+          <button className="primary" style={{ width: '100%', marginTop: 6, minHeight: 48, fontSize: 15 }} disabled={busy}>
             {busy ? 'Please wait…' : signup ? 'Create fan account' : 'Sign in'}
             <ArrowRight size={17} />
           </button>

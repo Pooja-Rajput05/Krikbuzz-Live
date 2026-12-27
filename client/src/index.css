@@ -729,8 +729,95 @@ tbody tr:hover { background: var(--brand-soft); }
 @media (max-width: 480px) { .catchStats { grid-template-columns: repeat(2, 1fr); } }
 
 /* Footer */
-footer.siteFooter { background: var(--chrome); color: #b7cfc8; padding: 28px 0; border-top: 1px solid var(--chrome-border); }
-footer.siteFooter a { color: #d8ece6; font-size: 13px; font-weight: 500; }
+footer.siteFooter { background: var(--chrome); color: #b7cfc8; padding: 22px 0; border-top: 1px solid var(--chrome-border); }
+.footerRow { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.footerLeft { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.footerCopy { font-size: 13px; color: #8fb3a8; }
+.footerLinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+footer.siteFooter a { color: #d8ece6; font-size: 14px; font-weight: 500; }
 footer.siteFooter a:hover { color: var(--gold); }
-footer.siteFooter button { color: #fbbf24; font-size: 13px; gap: 5px; }
+footer.siteFooter button { color: #fbbf24; font-size: 14px; gap: 6px; }
 @media (max-width: 900px) { footer.siteFooter { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
+
+/* Navbar Alert Bell & Toast */
+.headerActions .round.alertOn { color: #fbbf24; border-color: #fbbf2466; background: #fbbf241c; }
+.navToast {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 40;
+  white-space: nowrap; padding: 8px 14px; border-radius: 10px;
+  background: var(--chrome-elev); color: #ecfdf5;
+  border: 1px solid #34d39955; box-shadow: 0 12px 28px #00000055;
+  font-size: 13px; font-weight: 600; animation: pageIn .2s ease-out;
+}
+
+/* Crisp Clean Hero Typography (readable at a glance) */
+.heroMainClean { display: flex; flex-direction: column; gap: 12px; }
+.heroTeamRow, .heroOppRow { display: flex; align-items: center; gap: 14px; }
+.heroTeamRow { margin-top: 4px; }
+.heroOppRow { margin-top: 6px; }
+.heroTeamName { font: 700 clamp(22px, 2.2vw, 30px)/1.1 var(--font-ui); color: #ffffff; min-width: 112px; letter-spacing: -.02em; }
+.heroOppName { font: 600 clamp(17px, 1.6vw, 21px)/1.1 var(--font-ui); color: #d8ede6; min-width: 112px; }
+.heroScoreClean {
+  font: 800 clamp(44px, 4.8vw, 62px)/1 var(--font-ui);
+  letter-spacing: -.035em; color: #ffffff;
+  animation: scoreTick .25s ease-out;
+}
+.heroOppScore { font: 700 clamp(19px, 1.9vw, 24px)/1 var(--font-mono); color: #f0fdf9; }
+.heroOversClean { font: 500 15.5px var(--font-mono); color: #b7ded3; white-space: nowrap; }
+.heroYetToBat { font-size: 14.5px; color: #9ec7bc; }
+.heroEqClean { font: 650 17px/1.35 var(--font-ui); color: #6ee7b7; margin: 4px 0 0; }
+.heroRatesClean { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #cdeae1; }
+.heroRatesClean strong { color: #ffffff; margin-left: 4px; font-family: var(--font-mono); }
+
+/* Comfortable Larger Typography Across Tabs, Feed & Tables */
+body { font-size: 16px; }
+.tabs button { font-size: 15px; padding: 9px 16px; }
+.delivery { padding: 17px 10px; }
+.deliveryOv { font-size: 14.5px; }
+.deliveryBody strong { font-size: 16px; }
+.deliveryBody p { font-size: 15px; line-height: 1.5; }
+.deliveryMeta b { font-size: 15px; }
+.deliveryMeta time { font-size: 12px; }
+.overDivider { font-size: 14px; padding: 10px 14px; }
+.filterPill { font-size: 13.5px; min-height: 36px; padding: 0 14px; }
+table { font-size: 15px; }
+th { font-size: 12px; }
+.bubble { font-size: 15px; }
+.promptGrid button { font-size: 14.5px; }
+.onfieldCardRow span { font-size: 16px; }
+.onfieldCardRow strong { font-size: 18px; }
+
+/* Enhanced Insights Dashboard */
+.kpiGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpiCard {
+  padding: 16px 18px; border-radius: 14px;
+  background: var(--surface-soft); border: 1px solid var(--line);
+  transition: transform .18s ease, border-color .18s ease;
+}
+.kpiCard:hover { transform: translateY(-2px); border-color: var(--brand); }
+.kpiCard small { font: 700 11.5px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--brand); }
+.kpiCard strong { display: block; font: 800 28px/1.15 var(--font-display); margin: 4px 0; color: var(--ink); }
+.kpiCard span { font-size: 13px; color: var(--muted); }
+@media (max-width: 780px) { .kpiGrid { grid-template-columns: repeat(2, 1fr); } }
+
+.leadersGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 780px) { .leadersGrid { grid-template-columns: 1fr; } }
+.leaderCard { padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.leaderBarRow { display: grid; gap: 6px; font-size: 14.5px; }
+.leaderBarTrack { height: 8px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+.leaderBarTrack i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), #34d399); transition: width .35s ease; }
+.bowlerStatRow { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.bowlerStatRow:first-of-type { border-top: 0; padding-top: 0; }
+
+/* Enhanced Sign In Card */
+.authLivePill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand);
+  font: 700 11px var(--font-mono); letter-spacing: .05em;
+}
+.authLivePill i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); animation: livePulse 1.8s infinite; }
+.inputWithIcon { position: relative; margin-top: 6px; display: flex; align-items: center; }
+.inputWithIcon > svg { position: absolute; left: 13px; color: var(--muted); pointer-events: none; }
+.inputWithIcon input { padding-left: 42px; margin-top: 0; font-size: 15px; }
+.inputWithIcon.password input { padding-right: 46px; }
+.inputWithIcon .pwToggle { position: absolute; right: 4px; width: 38px; height: 38px; color: var(--muted); }

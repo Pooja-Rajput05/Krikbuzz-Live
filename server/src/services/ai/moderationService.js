@@ -15,7 +15,9 @@ export async function moderate(text) {
       { text: text.normalize('NFKC') }, z.strictObject({ decision: z.enum(['allow', 'block']) })
     )
     return result.decision === 'allow'
-  } catch {
+  } catch (error) {
+    const transient = /HTTP (429|500|502|503|504)\b/.test(error?.message || '') || error?.name === 'TimeoutError' || error?.name === 'AbortError' || error?.name === 'TypeError'
+    if (!process.env.GEMINI_API_KEY || !transient) throw error
     return localModeration(text)
   }
 }

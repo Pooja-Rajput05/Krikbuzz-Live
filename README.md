@@ -1,8 +1,48 @@
-# Krikbuzz Live
+<div align="center">
+  <img src="client/public/icons/icon-192.png" width="76" height="76" alt="Krikbuzz Live icon" />
 
-Real-time, mobile-first T20 cricket match centre with AI commentary, grounded match Q&A, live over predictions, fan chat moderation, and sequence-based WebSocket reconnect replay.
+  <h1>Krikbuzz Live</h1>
 
-Built for the **AccioJob Full Stack Developer Challenge**.
+  <p><strong>AccioJob India AI Open Hackathon · Round 2 · Full Stack Developer</strong></p>
+
+  <p>
+    Every ball, every over, zero missed moments.<br />
+    A mobile-first, always-live T20 cricket match centre featuring <strong>sub-second WebSocket fan-out</strong>,
+    <strong>ordered reconnect replay</strong>, <strong>over predictions &amp; live leaderboards</strong>,
+    <strong>AI-moderated fan chat</strong>, and <strong>scorecard-grounded AI commentary &amp; Q&amp;A</strong>.
+  </p>
+
+  <p>
+    <a href="https://krikbuzz-live-dlcz.onrender.com"><strong>🌐 Open Live Demo</strong></a> ·
+    <a href="https://krikbuzz-live-dlcz.onrender.com/api/health"><strong>💚 Health Check</strong></a> ·
+    <a href="ARCHITECTURE.md"><strong>📐 Architecture</strong></a> ·
+    <a href="AI_USAGE.md"><strong>🤖 AI Usage Log</strong></a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Node.js-24+-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24+" />
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=0b1f1a" alt="React 19" />
+    <img src="https://img.shields.io/badge/Express-5-0b1f1a?style=flat-square&logo=express&logoColor=white" alt="Express 5" />
+    <img src="https://img.shields.io/badge/MongoDB-Replica%20Set-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB Replica Set" />
+    <img src="https://img.shields.io/badge/WebSocket-WSS%20Live-0f766e?style=flat-square&logo=socketdotio&logoColor=white" alt="WebSocket Live" />
+    <img src="https://img.shields.io/badge/AI-Gemini%20%2B%20OpenRouter-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini and OpenRouter AI" />
+    <img src="https://img.shields.io/badge/50%20Clients-7ms%20spread-16a34a?style=flat-square" alt="50 clients in 7ms" />
+    <img src="https://img.shields.io/badge/Uptime-100%25%20Monitored-0d9488?style=flat-square" alt="Uptime 100%" />
+  </p>
+</div>
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend & PWA** | React 19, Vite 7, React Router, Tailwind CSS 4, Lucide Icons, Workbox Service Worker, IndexedDB (offline scorecard), Web Speech API (`en-IN` voice input) |
+| **Backend & Realtime** | Node.js 24+, Express 5, native `ws` WebSocket hub (`?matchId=demo&since=<seq>`), UptimeRobot 5-min keep-alive |
+| **Persistence & Scale** | MongoDB Atlas (replica set transactions, sequenced balls, users, predictions, chat) + optional **Redis Pub/Sub** (`redisBus.js`) for multi-instance fan-out & shared Lua chat rate limiting |
+| **AI & Guardrails** | Multi-provider JSON-mode LLM client (`Gemini 3.1 Flash-Lite` → `OpenRouter` `openrouter/free` → optional `Groq`), strict Zod enum validation, deterministic MongoDB stats, grounded fallback on transient `429`/`503` outages |
+| **Auth & Security** | `bcryptjs` password hashing, 24h Bearer JWT auth, server-enforced `fan` / `admin` roles, sliding-window chat rate limit (`5/10s`), fail-closed AI moderation |
+| **Testing & Hosting** | Node Test Runner (`19/19` passing), Supertest, `mongodb-memory-server`, Playwright, Render Web Service (auto-deploy from `main`) |
 
 ---
 

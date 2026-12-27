@@ -24,7 +24,7 @@ function providers() {
       name: 'OpenRouter',
       url: 'https://openrouter.ai/api/v1/chat/completions',
       key: process.env.OPENROUTER_API_KEY,
-      model: process.env.OPENROUTER_MODEL || 'meta-llama/llama-3.1-8b-instruct:free',
+      model: process.env.OPENROUTER_MODEL || 'openrouter/free',
       extra: {},
     })
   }

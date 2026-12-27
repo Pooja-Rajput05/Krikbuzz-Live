@@ -1,10 +1,21 @@
 import { z } from 'zod'
 import { askJSON } from './aiClient.js'
 
+const BLOCK_PATTERN = /\b(fuck|shit|bitch|asshole|bastard|idiot|stupid|kill\s+yourself|die\b|rape|chutiya|madarchod|behenchod|bhosdike|gaandu|harami|kutta|kamine|saale|lund|randi|mc|bc)\b/i
+
+function localModeration(text) {
+  const normalized = String(text || '').normalize('NFKC').toLowerCase()
+  return !BLOCK_PATTERN.test(normalized)
+}
+
 export async function moderate(text) {
-  const result = await askJSON(
-    'Classify a cricket chat message including Hindi, Hinglish, English and obfuscated slang. Block abuse, threats, slurs, harassment and personal insults. Allow friendly rivalry and criticism of play. Output {"decision":"allow"} or {"decision":"block"}.',
-    { text: text.normalize('NFKC') }, z.strictObject({ decision: z.enum(['allow', 'block']) })
-  )
-  return result.decision === 'allow'
+  try {
+    const result = await askJSON(
+      'Classify a cricket chat message including Hindi, Hinglish, English and obfuscated slang. Block abuse, threats, slurs, harassment and personal insults. Allow friendly rivalry and criticism of play. Output {"decision":"allow"} or {"decision":"block"}.',
+      { text: text.normalize('NFKC') }, z.strictObject({ decision: z.enum(['allow', 'block']) })
+    )
+    return result.decision === 'allow'
+  } catch {
+    return localModeration(text)
+  }
 }

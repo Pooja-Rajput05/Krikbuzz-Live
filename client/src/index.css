@@ -2,30 +2,31 @@
 
 :root {
   --font-ui: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-display: "Syne", "Outfit", sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --page: #f4f3ee;
+  --page: #f4f9f7;
   --surface: #ffffff;
-  --surface-soft: #eef2ef;
-  --line: #dce2de;
-  --border: #c2cdc6;
-  --ink: #0f1f1c;
-  --muted: #52635d;
-  --brand: #0d7a5f;
-  --brand-hover: #0a634d;
-  --brand-soft: #e2f5ef;
+  --surface-soft: #eaf4f0;
+  --line: #d4e4dd;
+  --border: #b6d1c6;
+  --ink: #0f241f;
+  --muted: #4b655e;
+  --brand: #0c7f62;
+  --brand-hover: #096850;
+  --brand-soft: #dcf5ec;
   --gold: #d97706;
   --gold-soft: #fef3c7;
   --danger: #dc2626;
-  --chrome: #0d1d1a;
-  --chrome-elev: #152b26;
-  --chrome-border: #23423b;
-  --sky: #5eead4;
+  --chrome: #0b1f1a;
+  --chrome-elev: #133029;
+  --chrome-border: #255046;
+  --lime: #d4ef99;
+  --sky: #6ee7b7;
   --radius: 18px;
   --radius-sm: 12px;
-  --shadow: 0 4px 20px -4px #0d1d1a10, 0 1px 3px #0d1d1a08;
-  --shadow-hover: 0 14px 32px -10px #0d1d1a20, 0 2px 6px #0d1d1a10;
+  --shadow: 0 6px 24px -8px #0c332918, 0 1px 4px #0c33290a;
+  --shadow-hover: 0 16px 36px -12px #0c7f6233, 0 2px 8px #0c332912;
   --mast: 72px;
 
   font-family: var(--font-ui);
@@ -37,36 +38,37 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #08100f;
-  --surface: #101b19;
-  --surface-soft: #172724;
-  --line: #213631;
-  --border: #2f4b44;
-  --ink: #ecf7f3;
-  --muted: #98b2aa;
-  --brand: #34d399;
-  --brand-hover: #10b981;
-  --brand-soft: #10332b;
+  --page: #0c1a17;
+  --surface: #132622;
+  --surface-soft: #1a332d;
+  --line: #27473f;
+  --border: #365f55;
+  --ink: #f4fbf8;
+  --muted: #b0ccc4;
+  --brand: #d4ef99;
+  --brand-hover: #e1f8b0;
+  --brand-soft: #1e3d35;
   --gold: #fbbf24;
-  --gold-soft: #3b2a0a;
-  --danger: #fb7185;
-  --chrome: #081210;
-  --chrome-elev: #12231f;
-  --chrome-border: #1e3832;
-  --shadow: 0 6px 24px -6px #00000060;
-  --shadow-hover: 0 16px 38px -10px #00000080;
+  --gold-soft: #3f2f0d;
+  --danger: #ff8b94;
+  --chrome: #0b1c18;
+  --chrome-elev: #15312a;
+  --chrome-border: #275147;
+  --shadow: 0 10px 30px -10px #00000066;
+  --shadow-hover: 0 18px 42px -12px #00000088;
 }
 
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
 body {
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.55;
   background: var(--page);
   color: var(--ink);
   background-image:
-    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--brand) 6%, transparent), transparent 34%),
-    radial-gradient(circle at 90% 8%, color-mix(in srgb, var(--gold) 5%, transparent), transparent 30%);
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, #10b981 12%, transparent), transparent 36%),
+    radial-gradient(circle at 88% 4%, color-mix(in srgb, #d4ef99 16%, transparent), transparent 32%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, #0ea5e9 7%, transparent), transparent 40%);
   background-attachment: fixed;
 }
 button, input, select { font: inherit; color: inherit; }
@@ -144,38 +146,24 @@ header.siteHeader {
   font: 700 21px/1 var(--font-display); letter-spacing: -.04em;
   color: #fff !important; text-decoration: none !important; white-space: nowrap;
 }
-.brandMark {
-  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-  background: linear-gradient(135deg, #10b981, #047857);
-  box-shadow: 0 0 0 1px #6ee7b755, 0 6px 18px -4px #10b98188;
-  transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
-  position: relative; overflow: hidden;
+.brandBall {
+  display: inline-grid; place-items: center; flex: none;
+  filter: drop-shadow(0 0 10px #d4ef9966);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), filter .25s ease;
 }
-.brandMark::after {
-  content: ""; position: absolute; inset: -40%;
-  background: linear-gradient(120deg, transparent 35%, #ffffff45 50%, transparent 65%);
-  transform: translateX(-100%);
-  transition: transform .55s ease;
+.brand:hover .brandBall {
+  transform: rotate(22deg) scale(1.07);
+  filter: drop-shadow(0 0 16px #d4ef99aa);
 }
-.brand:hover .brandMark {
-  transform: rotate(-8deg) scale(1.08);
-  box-shadow: 0 0 0 2px #fbbf2488, 0 8px 24px -4px #10b981cc;
-}
-.brand:hover .brandMark::after { transform: translateX(100%); }
 .brandWord {
-  font: 800 22px/1 var(--font-display); letter-spacing: -.04em;
-  background: linear-gradient(95deg, #ffffff 30%, #a7f3d0 75%, #fbbf24 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font: italic 800 30px/1 var(--font-display); letter-spacing: -.045em;
+  color: #f7fff9;
+  text-shadow: 0 2px 14px #d4ef9944;
 }
-.brandBadge {
-  display: inline-flex; align-items: center; gap: 4px;
-  font: 700 9px/1 var(--font-mono); letter-spacing: .12em;
-  color: #fef08a; background: #f59e0b26; border: 1px solid #fbbf2466;
-  padding: 4px 7px; border-radius: 999px;
-}
-.brandBadge::before {
-  content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fbbf24;
-  animation: livePulse 1.8s infinite;
+.brandLiveSup {
+  font: 800 10px/1 var(--font-mono); letter-spacing: .1em;
+  color: #d4ef99; align-self: flex-start; margin-top: 3px; margin-left: -4px;
+  text-shadow: 0 0 10px #d4ef9988;
 }
 .pillNav {
   display: inline-flex; align-items: center; gap: 4px;

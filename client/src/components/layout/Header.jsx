@@ -13,11 +13,10 @@ const navItems = [
 
 export function BrandMark() {
   return (
-    <span className="brandMark" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
-        <circle cx="14" cy="14" r="9.5" stroke="#ecfdf5" strokeWidth="2" />
-        <path d="M8.5 8.5c3.5 3.2 7.5 7.8 11 11" stroke="#a7f3d0" strokeWidth="1.6" strokeDasharray="2 2.2" strokeLinecap="round" />
-        <path d="M15.8 5.2 11.4 13.8h4.8l-4 9" stroke="#fde047" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    <span className="brandBall" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="17" fill="#d4ef99" />
+        <path d="M3 25 Q20 23 25 3 M10 33 Q13 15 33 11" fill="none" stroke="#0b1f1a" strokeWidth="2.6" strokeLinecap="round" />
       </svg>
     </span>
   )
@@ -28,7 +27,7 @@ function Brand() {
     <Link className="brand" to="/" aria-label="Krikbuzz Live home">
       <BrandMark />
       <span className="brandWord">Krikbuzz</span>
-      <span className="brandBadge">LIVE</span>
+      <span className="brandLiveSup">LIVE</span>
     </Link>
   )
 }

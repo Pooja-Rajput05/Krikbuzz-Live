@@ -153,7 +153,7 @@ export default function Header() {
         {navItems.map(({ to, label, Icon, end }) => (
           <NavLink key={to} to={to} end={end}>
             <Icon size={19} aria-hidden="true" />
-            <span>{label}</span>
+            <span>{label === 'Match centre' ? 'Match' : label}</span>
           </NavLink>
         ))}
       </nav>
